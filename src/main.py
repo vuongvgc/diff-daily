@@ -237,8 +237,39 @@ def run_publish(
             date_str,
             folder_link,
         )
+        uploaded_by_name = {item.name: item for item in uploaded}
         for item in uploaded:
             logger.info("  - %s -> %s", item.name, item.web_view_link)
+
+        # Build catalog.json entries for external player apps (e.g. Minimal-Offline-Audio-)
+        catalog_entries = []
+        for mf in meta_files:
+            meta = json.loads(mf.read_text(encoding="utf-8"))
+            mp3_name = meta.get("mp3_file", "")
+            md_name = meta.get("md_file", "")
+            mp3_info = uploaded_by_name.get(mp3_name)
+            md_info = uploaded_by_name.get(md_name)
+            if not mp3_info:
+                continue
+            catalog_entries.append(
+                {
+                    "id": f"{meta['date']}-ep{meta['episode_num']}",
+                    "date": meta["date"],
+                    "day_vn": meta.get("day_vn", ""),
+                    "episode_num": int(meta["episode_num"]),
+                    "title": f"Tập {meta['episode_num']}/3 ({meta['date']}) - {meta['title']}",
+                    "raw_title": meta["title"],
+                    "summary_bullets": meta.get("summary_bullets", []),
+                    "duration_seconds": int(meta.get("duration_seconds", 0)),
+                    "file_size_mb": float(meta.get("file_size_mb", 0)),
+                    "mp3_file_id": mp3_info.file_id,
+                    "mp3_filename": mp3_info.name,
+                    "md_file_id": md_info.file_id if md_info else "",
+                    "md_filename": md_info.name if md_info else "",
+                }
+            )
+        if catalog_entries:
+            uploader.update_catalog(catalog_entries)
     else:
         logger.info("Skipping Google Drive upload (--skip-drive). Files ready in %s", day_out_dir)
 

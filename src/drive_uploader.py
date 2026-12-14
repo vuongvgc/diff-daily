@@ -3,20 +3,24 @@
 from __future__ import annotations
 
 import base64
+import io
 import json
 import logging
 import mimetypes
 import os
 import re
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
+from typing import Any
+from zoneinfo import ZoneInfo
 
 from google.auth.transport.requests import Request
 from google.oauth2 import service_account
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
-from googleapiclient.http import MediaFileUpload
+from googleapiclient.http import MediaFileUpload, MediaIoBaseUpload
 from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
 
 logger = logging.getLogger(__name__)
@@ -251,3 +255,101 @@ class GoogleDriveUploader:
             info = self.upload_or_update_file(fpath, folder_id=daily_folder_id)
             uploaded.append(info)
         return folder_link, uploaded
+
+    @retry(
+        reraise=True,
+        stop=stop_after_attempt(4),
+        wait=wait_exponential(multiplier=1.5, min=2, max=20),
+        retry=retry_if_exception(_is_retryable_http_error),
+    )
+    def update_catalog(
+        self,
+        new_episodes: list[dict[str, Any]],
+        max_episodes: int = 60,
+    ) -> UploadedFileInfo:
+        """Upsert catalog.json in the root cron-cast Drive folder for external player apps."""
+        root_id = self._resolve_accessible_root_folder()
+        catalog_name = "catalog.json"
+
+        query = f"name = '{catalog_name}' and '{root_id}' in parents and trashed = false"
+        existing = (
+            self.service.files()
+            .list(
+                q=query,
+                spaces="drive",
+                fields="files(id, name)",
+                supportsAllDrives=True,
+                includeItemsFromAllDrives=True,
+            )
+            .execute()
+            .get("files", [])
+        )
+
+        existing_episodes: list[dict[str, Any]] = []
+        existing_file_id: str | None = None
+        if existing:
+            existing_file_id = existing[0]["id"]
+            try:
+                raw_bytes = self.service.files().get_media(fileId=existing_file_id).execute()
+                parsed = json.loads(raw_bytes.decode("utf-8"))
+                existing_episodes = parsed.get("episodes", [])
+            except Exception as exc:
+                logger.warning("Could not parse existing catalog.json (%s); rebuilding.", exc)
+
+        by_id: dict[str, dict[str, Any]] = {
+            ep["id"]: ep for ep in existing_episodes if ep.get("id")
+        }
+        for ep in new_episodes:
+            if ep.get("id"):
+                by_id[ep["id"]] = ep
+
+        # Sort newest date first, then episode 1 -> 2 -> 3
+        merged = sorted(
+            by_id.values(),
+            key=lambda x: (x.get("date", ""), -int(x.get("episode_num", 0))),
+            reverse=True,
+        )[:max_episodes]
+
+        tz_name = os.getenv("TIMEZONE", "Asia/Ho_Chi_Minh")
+        payload = {
+            "updated_at": datetime.now(ZoneInfo(tz_name)).isoformat(timespec="seconds"),
+            "root_folder_id": root_id,
+            "episodes": merged,
+        }
+        buf = io.BytesIO(json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8"))
+        media = MediaIoBaseUpload(buf, mimetype="application/json", resumable=False)
+
+        if existing_file_id:
+            updated = (
+                self.service.files()
+                .update(
+                    fileId=existing_file_id,
+                    media_body=media,
+                    fields="id, name, webViewLink",
+                    supportsAllDrives=True,
+                )
+                .execute()
+            )
+            logger.info("Updated Drive catalog.json (%d episodes total)", len(merged))
+            return UploadedFileInfo(
+                file_id=updated["id"],
+                name=updated["name"],
+                web_view_link=updated.get("webViewLink", ""),
+            )
+
+        created = (
+            self.service.files()
+            .create(
+                body={"name": catalog_name, "parents": [root_id]},
+                media_body=media,
+                fields="id, name, webViewLink",
+                supportsAllDrives=True,
+            )
+            .execute()
+        )
+        logger.info("Created Drive catalog.json (%d episodes total)", len(merged))
+        return UploadedFileInfo(
+            file_id=created["id"],
+            name=created["name"],
+            web_view_link=created.get("webViewLink", ""),
+        )
