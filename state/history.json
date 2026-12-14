@@ -20,6 +20,27 @@
       "day_name": "Monday",
       "title": "Tập 3: Daily Standup Không Góc Chết & Thảm Họa Deploy Ngày Thứ Hai",
       "topic": "Báo cáo tiến độ Daily Standup, xử lý Blocker khéo léo và câu chuyện Monday deploy"
+    },
+    {
+      "date": "2026-12-15",
+      "episode_num": 1,
+      "day_name": "Tuesday",
+      "title": "Cron-Cast Morning: Perplexity $35B, Đột Phá AI Agent Của Salesforce, Thương Mại Đối Ứng Việt-Mỹ Và Sự Hỗn Lộn Tại Premier League",
+      "topic": "Bản tin tổng hợp nóng 24h: AI Agent enterprise, định giá Perplexity, hiệp định thương mại Việt-Mỹ và biến động Ngoại hạng Anh"
+    },
+    {
+      "date": "2026-12-15",
+      "episode_num": 2,
+      "day_name": "Tuesday",
+      "title": "Tập 1: Storage Engine 101 — Giải Mã Pages, Heap Files, Buffer Pool và Chi Phí Disk I/O",
+      "topic": "Storage Engine 101: Pages, Heap Files, Buffer Pool và chi phí Disk I/O trong PostgreSQL và MySQL"
+    },
+    {
+      "date": "2026-12-15",
+      "episode_num": 3,
+      "day_name": "Tuesday",
+      "title": "Tập 3: Code Review Sắc Sảo Mà Vẫn Giữ Được Tình Đồng Chí",
+      "topic": "Phân biệt Nitpick và Blocking Comment trong Code Review, cách phản hồi lịch sự và chuyên nghiệp cho Software Engineer B1-B2"
     }
   ]
 }

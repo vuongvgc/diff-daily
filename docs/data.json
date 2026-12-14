@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14 16:24 ICT",
+  "generated_at": "2026-12-15 06:43 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 1,
+    "ep2_done": 2,
     "ep2_total": 72,
-    "ep2_percent": 1,
-    "ep3_done": 1,
+    "ep2_percent": 3,
+    "ep3_done": 2,
     "ep3_total": 20,
-    "ep3_percent": 5,
+    "ep3_percent": 10,
     "queue_count": 0,
-    "episodes_generated": 3,
+    "episodes_generated": 6,
     "rss_count": 25
   },
   "weekly_schedule": [
@@ -85,14 +85,14 @@
         "description": "Cơ chế lưu trữ, indexing, replication, consensus và xử lý dữ liệu lớn.",
         "is_weekly_review": false,
         "track_id": "db",
-        "completed_count": 0,
+        "completed_count": 1,
         "total_count": 12,
         "next_lesson": {
-          "index": 1,
-          "id": "db-01",
+          "index": 2,
+          "id": "db-02",
           "level": "L1",
-          "title": "Storage Engine 101: Pages, Heap Files, Buffer Pool và chi phí Disk I/O",
-          "focus": "Cách PostgreSQL/MySQL thực sự đọc ghi dữ liệu xuống SSD/NVMe.",
+          "title": "B-Tree Internals: Cấu trúc Index kinh điển & tối ưu truy vấn",
+          "focus": "Page split, B+Tree leaf nodes, Clustered vs Non-Clustered Index.",
           "status": "next",
           "completed_date": ""
         }
@@ -103,14 +103,14 @@
         "focus": "Cách góp ý code review lịch sự nhưng sắc bén, phản hồi khi không đồng ý với reviewer và đề xuất refactor (level B1-B2).",
         "relax_theme": "Hài lập trình (từ điển thuật ngữ code review kiểu 'nitpick', 'LGTM') & 1 nghịch lý toán học/tâm lý học thú vị.",
         "track_id": "eng-pr",
-        "completed_count": 0,
+        "completed_count": 1,
         "total_count": 4,
         "next_lesson": {
-          "index": 1,
-          "id": "eng-tue-01",
+          "index": 2,
+          "id": "eng-tue-02",
           "level": "B1",
-          "title": "Viết & nói góp ý Code Review lịch sự (Nitpick vs Blocking Comment)",
-          "focus": "Phân biệt câu góp ý nhẹ nhàng ('Could we consider...') với lỗi nghiêm trọng.",
+          "title": "Phản hồi khi bạn không đồng ý với nhận xét của Reviewer",
+          "focus": "Cách bảo vệ giải pháp kỹ thuật bằng dữ liệu/trade-offs mà vẫn giữ hòa khí.",
           "status": "next",
           "completed_date": ""
         }
@@ -474,15 +474,15 @@
       "episode_num": 2,
       "track_id": "db",
       "name": "Database Internals & Distributed Systems",
-      "completed_count": 0,
+      "completed_count": 1,
       "total_count": 12,
-      "percent": 0,
+      "percent": 8,
       "next_lesson": {
-        "index": 1,
-        "id": "db-01",
+        "index": 2,
+        "id": "db-02",
         "level": "L1",
-        "title": "Storage Engine 101: Pages, Heap Files, Buffer Pool và chi phí Disk I/O",
-        "focus": "Cách PostgreSQL/MySQL thực sự đọc ghi dữ liệu xuống SSD/NVMe.",
+        "title": "B-Tree Internals: Cấu trúc Index kinh điển & tối ưu truy vấn",
+        "focus": "Page split, B+Tree leaf nodes, Clustered vs Non-Clustered Index.",
         "status": "next",
         "completed_date": ""
       },
@@ -493,8 +493,8 @@
           "level": "L1",
           "title": "Storage Engine 101: Pages, Heap Files, Buffer Pool và chi phí Disk I/O",
           "focus": "Cách PostgreSQL/MySQL thực sự đọc ghi dữ liệu xuống SSD/NVMe.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-15"
         },
         {
           "index": 2,
@@ -502,7 +502,7 @@
           "level": "L1",
           "title": "B-Tree Internals: Cấu trúc Index kinh điển & tối ưu truy vấn",
           "focus": "Page split, B+Tree leaf nodes, Clustered vs Non-Clustered Index.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1178,15 +1178,15 @@
       "episode_num": 3,
       "track_id": "eng-pr",
       "name": "Pull Request & Code Review Discussions",
-      "completed_count": 0,
+      "completed_count": 1,
       "total_count": 4,
-      "percent": 0,
+      "percent": 25,
       "next_lesson": {
-        "index": 1,
-        "id": "eng-tue-01",
+        "index": 2,
+        "id": "eng-tue-02",
         "level": "B1",
-        "title": "Viết & nói góp ý Code Review lịch sự (Nitpick vs Blocking Comment)",
-        "focus": "Phân biệt câu góp ý nhẹ nhàng ('Could we consider...') với lỗi nghiêm trọng.",
+        "title": "Phản hồi khi bạn không đồng ý với nhận xét của Reviewer",
+        "focus": "Cách bảo vệ giải pháp kỹ thuật bằng dữ liệu/trade-offs mà vẫn giữ hòa khí.",
         "status": "next",
         "completed_date": ""
       },
@@ -1197,8 +1197,8 @@
           "level": "B1",
           "title": "Viết & nói góp ý Code Review lịch sự (Nitpick vs Blocking Comment)",
           "focus": "Phân biệt câu góp ý nhẹ nhàng ('Could we consider...') với lỗi nghiêm trọng.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-15"
         },
         {
           "index": 2,
@@ -1206,7 +1206,7 @@
           "level": "B1",
           "title": "Phản hồi khi bạn không đồng ý với nhận xét của Reviewer",
           "focus": "Cách bảo vệ giải pháp kỹ thuật bằng dữ liệu/trade-offs mà vẫn giữ hòa khí.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1403,6 +1403,27 @@
   ],
   "topic_queue": [],
   "history": [
+    {
+      "date": "2026-12-15",
+      "episode_num": 3,
+      "day_name": "Tuesday",
+      "title": "Tập 3: Code Review Sắc Sảo Mà Vẫn Giữ Được Tình Đồng Chí",
+      "topic": "Phân biệt Nitpick và Blocking Comment trong Code Review, cách phản hồi lịch sự và chuyên nghiệp cho Software Engineer B1-B2"
+    },
+    {
+      "date": "2026-12-15",
+      "episode_num": 2,
+      "day_name": "Tuesday",
+      "title": "Tập 1: Storage Engine 101 — Giải Mã Pages, Heap Files, Buffer Pool và Chi Phí Disk I/O",
+      "topic": "Storage Engine 101: Pages, Heap Files, Buffer Pool và chi phí Disk I/O trong PostgreSQL và MySQL"
+    },
+    {
+      "date": "2026-12-15",
+      "episode_num": 1,
+      "day_name": "Tuesday",
+      "title": "Cron-Cast Morning: Perplexity $35B, Đột Phá AI Agent Của Salesforce, Thương Mại Đối Ứng Việt-Mỹ Và Sự Hỗn Lộn Tại Premier League",
+      "topic": "Bản tin tổng hợp nóng 24h: AI Agent enterprise, định giá Perplexity, hiệp định thương mại Việt-Mỹ và biến động Ngoại hạng Anh"
+    },
     {
       "date": "2026-12-14",
       "episode_num": 3,
