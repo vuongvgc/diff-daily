@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 import wave
 from dataclasses import dataclass
 from pathlib import Path
@@ -242,11 +243,23 @@ class GeminiTTSRenderer:
             "Andrew": hosts_cfg["andrew"].get("gemini_voice", "Puck"),
             "Ava": hosts_cfg["ava"].get("gemini_voice", "Kore"),
         }
+        # Free Tier is 3 RPM -> enforce >= 21s between request starts to avoid 429
+        self.min_interval_sec = float(os.getenv("GEMINI_TTS_MIN_INTERVAL_SEC", "21"))
+        self._last_request_ts: float = 0.0
+
+    def _wait_for_rpm_slot(self) -> None:
+        if self._last_request_ts <= 0:
+            return
+        elapsed = time.monotonic() - self._last_request_ts
+        if elapsed < self.min_interval_sec:
+            sleep_sec = self.min_interval_sec - elapsed
+            logger.info("Pacing Gemini TTS (3 RPM Free Tier): waiting %.1fs...", sleep_sec)
+            time.sleep(sleep_sec)
 
     @retry(
         reraise=True,
-        stop=stop_after_attempt(3),
-        wait=wait_exponential(multiplier=2, min=3, max=30),
+        stop=stop_after_attempt(5),
+        wait=wait_exponential(multiplier=3, min=20, max=65),
     )
     def _synthesize_chunk(
         self,
@@ -254,6 +267,8 @@ class GeminiTTSRenderer:
         out_wav_path: Path,
         sample_rate: int = 24000,
     ) -> None:
+        self._wait_for_rpm_slot()
+        self._last_request_ts = time.monotonic()
         # Determine the 2 speakers in this chunk (Gemini multi-speaker supports 2 speakers per call)
         speakers = sorted({spk for spk, _, _ in chunk_turns})
         lang = chunk_turns[0][1]
@@ -338,7 +353,7 @@ class GeminiTTSRenderer:
                 if not clean_text:
                     continue
                 words = len(clean_text.split())
-                if current_chunk and (turn.lang != current_lang or current_words + words > 320):
+                if current_chunk and (turn.lang != current_lang or current_words + words > 650):
                     chunks.append(current_chunk)
                     current_chunk = []
                     current_words = 0

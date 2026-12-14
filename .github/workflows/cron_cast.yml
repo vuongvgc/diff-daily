@@ -32,9 +32,10 @@ jobs:
   generate:
     name: Generate Episode ${{ matrix.episode }}/3
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
+      max-parallel: ${{ (inputs.tts_engine || vars.TTS_ENGINE || 'edge') == 'gemini' && 1 || 3 }}
       matrix:
         episode: [1, 2, 3]
 
