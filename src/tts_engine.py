@@ -79,6 +79,34 @@ def _generate_silence_wav(out_path: Path, duration_ms: int, sample_rate: int = 2
     )
 
 
+def _generate_chapter_chime_wav(out_path: Path, sample_rate: int = 24000) -> None:
+    """Synthesize a soft, warm two-note (C5 -> G5) podcast chapter-transition chime (~1.25s total)."""
+    # Soft attack + exponential decay perfect fifth (C5 523.25Hz -> G5 783.99Hz) at gentle volume
+    expr = (
+        "0.09*min(1,t/0.015)*exp(-6.5*t)*(sin(2*PI*523.25*t)+0.22*sin(2*PI*1046.5*t))"
+        "+0.08*gte(t,0.16)*min(1,(t-0.16)/0.015)*exp(-5.8*(t-0.16))*sin(2*PI*783.99*(t-0.16))"
+    )
+    _run_ffmpeg(
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            f"aevalsrc='{expr}':s={sample_rate}:d=0.65",
+            "-af",
+            "adelay=280:all=1,apad=pad_dur=0.32,afade=t=out:st=0.85:d=0.12",
+            "-ar",
+            str(sample_rate),
+            "-ac",
+            "1",
+            "-c:a",
+            "pcm_s16le",
+            str(out_path),
+        ]
+    )
+
+
 @dataclass
 class RenderedSegment:
     wav_path: Path
@@ -687,6 +715,16 @@ async def build_episode_audio(
         section_silence = work_dir / "silence_section.wav"
         _generate_silence_wav(section_silence, section_pause_ms, sample_rate=sample_rate)
 
+        section_transition = section_silence
+        if audio_cfg.get("chapter_chime", True):
+            chime_wav = work_dir / "chapter_chime.wav"
+            try:
+                _generate_chapter_chime_wav(chime_wav, sample_rate=sample_rate)
+                if chime_wav.exists() and chime_wav.stat().st_size > 0:
+                    section_transition = chime_wav
+            except Exception as exc:
+                logger.warning("Could not synthesize chapter chime (%s); using silence.", exc)
+
         # Build FFmpeg concat list with dynamic pauses
         concat_lines: list[str] = []
         for s_idx, segs in enumerate(section_wavs):
@@ -696,7 +734,7 @@ async def build_episode_audio(
                     pause_wav = silence_map.get(seg.pause_after, silence_map["turn"])
                     concat_lines.append(f"file '{pause_wav.as_posix()}'")
             if s_idx < len(section_wavs) - 1:
-                concat_lines.append(f"file '{section_silence.as_posix()}'")
+                concat_lines.append(f"file '{section_transition.as_posix()}'")
 
         concat_list_path = work_dir / "concat_list.txt"
         concat_list_path.write_text("\n".join(concat_lines), encoding="utf-8")

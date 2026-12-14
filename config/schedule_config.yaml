@@ -40,6 +40,7 @@ podcast:
     interjection_pause_ms: 220
     subsegment_pause_ms: 140
     section_pause_ms: 1000
+    chapter_chime: true
     loudnorm_filter: "loudnorm=I=-16:TP=-1.5:LRA=7"
 
 # High-signal RSS feeds (24h window, with automatic fallback if any feed fails)
