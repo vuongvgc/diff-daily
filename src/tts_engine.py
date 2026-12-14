@@ -263,12 +263,20 @@ class GeminiTTSRenderer:
             speakers.append(partner)
 
         style_hint = (
-            "Speak clearly and slightly slowly at a natural B1-B2 English teaching pace:"
+            "clear, natural, slightly slow B1-B2 English speaking pace"
             if lang == "en"
-            else "Đọc đoạn hội thoại podcast tiếng Việt sau với giọng tự nhiên, ấm áp, trò chuyện như hai người bạn kỹ sư:"
+            else "warm, natural, conversational Vietnamese podcast discussion"
         )
-        transcript = "\n".join(f"{spk}: {txt}" for spk, _, txt in chunk_turns)
-        prompt = f"{style_hint}\n\n{transcript}"
+        parts = [
+            types.Part(
+                text=txt,
+                speech_metadata=types.SpeechMetadata(
+                    speaker=spk,
+                    style=style_hint,
+                ),
+            )
+            for spk, _, txt in chunk_turns
+        ]
 
         speaker_configs = [
             types.SpeakerVoiceConfig(
@@ -284,7 +292,7 @@ class GeminiTTSRenderer:
 
         response = self.client.models.generate_content(
             model=self.model_name,
-            contents=prompt,
+            contents=[types.Content(role="user", parts=parts)],
             config=types.GenerateContentConfig(
                 response_modalities=["AUDIO"],
                 speech_config=types.SpeechConfig(
