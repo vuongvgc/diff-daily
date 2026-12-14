@@ -32,8 +32,8 @@ podcast:
     sample_rate: 24000
     channels: 1
     bitrate: "96k"
-    turn_pause_ms: 350
-    section_pause_ms: 800
+    turn_pause_ms: 220
+    section_pause_ms: 750
     loudnorm_filter: "loudnorm=I=-16:TP=-1.5:LRA=7"
 
 # High-signal RSS feeds (24h window, with automatic fallback if any feed fails)

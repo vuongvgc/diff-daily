@@ -422,11 +422,14 @@ Nhân vật:
 - Andrew (`speaker: "Andrew"`, `lang: "en"`): {hosts_cfg['andrew']['role']} (CHỈ dùng khi chương có `contains_english_dialogue: true`).
 - Ava (`speaker: "Ava"`, `lang: "en"`): {hosts_cfg['ava']['role']} (CHỈ dùng khi chương có `contains_english_dialogue: true`).
 
-Quy tắc BẮT BUỘC cho lời thoại TTS:
-1. Viết hoàn toàn theo văn nói tự nhiên, sinh động, có tương tác qua lại (ví dụ: "Ờ đúng rồi đó Minh", "Khoan đã, nghe hấp dẫn nhưng thực tế có bị... không?", "Chính xác luôn!").
+Quy tắc BẮT BUỘC cho lời thoại TTS tự nhiên (KHÔNG bị giống máy đọc tin):
+1. Viết hoàn toàn theo văn nói đời thường giữa 2 người bạn đồng nghiệp thân thiết (dùng các từ đệm tự nhiên như: "Ủa khoan nha", "Đúng rồi đó", "Nghe tới đây là thấy căng rồi ha", "À mà nhắc mới nhớ", "Thật ra thì..."). Tránh câu văn viết quá dài hoặc trang trọng kiểu bản tin thời sự.
 2. KHÔNG dùng ký tự markdown (`*`, `**`, `#`, `-`, `` ` ``), KHÔNG dùng emoji, KHÔNG viết chỉ dẫn sân khấu như `[cười]`, `(ngừng 2 giây)`.
-3. Các lượt thoại có độ dài đa dạng (từ 1 câu phản hồi ngắn đến 3-5 câu phân tích sâu), tránh độc thoại quá dài > 120 từ một lượt.
+3. Ngắt câu ngắn, dùng dấu phẩy và dấu chấm hợp lý để giọng đọc có nhịp thở tự nhiên. Tránh độc thoại dài > 90 từ một lượt — hãy để người kia chen lời hỏi ngắn hoặc xác nhận.
 4. Viết ĐỦ độ dài mục tiêu (~550-700 từ mỗi chương) bằng cách đào sâu ví dụ thực tế, phân tích trade-offs và hỏi đáp tự nhiên — KHÔNG tóm tắt qua loa.
+5. QUY TẮC TÁCH GIỌNG ANH - VIỆT TUYỆT ĐỐI (CỰC KỲ QUAN TRỌNG):
+   - Trong lượt thoại `lang: "vi"` của Minh/Linh, KHÔNG ĐƯỢC viết nguyên câu hoặc cụm từ tiếng Anh dài (>= 3 từ tiếng Anh liên tiếp).
+   - Bất cứ khi nào Minh hoặc Linh muốn trích dẫn một cụm từ hoặc câu mẫu tiếng Anh để giải thích, HÃY DỪNG lượt thoại tiếng Việt ngay trước câu tiếng Anh đó (ví dụ: Minh `vi`: "Cụm từ đầu tiên rất lịch sự khi góp ý code là:"), rồi tạo một lượt thoại RIÊNG cho `Andrew` hoặc `Ava` (`lang: "en"`) đọc câu tiếng Anh đó (ví dụ: Andrew `en`: "Could we consider extracting this into a helper function?"), sau đó Minh/Linh (`lang: "vi"`) mới giải thích tiếp ở lượt sau!
 """
 
         generated_sections: list[SectionScript] = []

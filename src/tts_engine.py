@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -103,8 +104,41 @@ def _write_pcm_to_wav(pcm_bytes: bytes, out_path: Path, sample_rate: int = 24000
         wf.writeframes(pcm_bytes)
 
 
+# Detects quoted or standalone English phrases (>= 3 ASCII words) embedded inside a Vietnamese turn
+_EMBEDDED_EN_RE = re.compile(
+    r'(["“]([A-Za-z][A-Za-z0-9\'\-,?!.: ]{8,}[A-Za-z0-9?!.])["”])'
+)
+_VI_DIACRITICS_RE = re.compile(r"[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]", re.IGNORECASE)
+
+
+def split_embedded_english(text: str, lang: str) -> list[tuple[str, str]]:
+    """Split quoted English phrases (>= 3 words, no Vietnamese diacritics) out of a Vietnamese turn
+    so edge-tts switches to an English voice automatically instead of mispronouncing English in Vietnamese."""
+    if lang != "vi":
+        return [(text, lang)]
+
+    segments: list[tuple[str, str]] = []
+    last_end = 0
+    for match in _EMBEDDED_EN_RE.finditer(text):
+        inner = match.group(2).strip()
+        words = inner.split()
+        # Only switch to English voice if it has >= 3 words and zero Vietnamese diacritics
+        if len(words) >= 3 and not _VI_DIACRITICS_RE.search(inner):
+            before = text[last_end : match.start()].strip()
+            if before:
+                segments.append((before, "vi"))
+            segments.append((inner, "en"))
+            last_end = match.end()
+
+    tail = text[last_end:].strip()
+    if tail:
+        segments.append((tail, "vi"))
+
+    return segments or [(text, lang)]
+
+
 class EdgeTTSRenderer:
-    """Async edge-tts renderer with concurrency throttling and retry."""
+    """Async edge-tts renderer with concurrency throttling, retry, and inline EN/VI code-switching."""
 
     def __init__(self, hosts_cfg: dict[str, Any], max_concurrency: int = 4) -> None:
         self.voice_map = {
@@ -112,6 +146,12 @@ class EdgeTTSRenderer:
             "Linh": hosts_cfg["linh"]["edge_voice"],
             "Andrew": hosts_cfg["andrew"]["edge_voice"],
             "Ava": hosts_cfg["ava"]["edge_voice"],
+        }
+        self.rate_map = {
+            "Minh": "+2%",
+            "Linh": "+4%",
+            "Andrew": "-6%",
+            "Ava": "-6%",
         }
         self.semaphore = asyncio.Semaphore(max_concurrency)
 
@@ -137,27 +177,33 @@ class EdgeTTSRenderer:
         work_dir: Path,
         sample_rate: int = 24000,
     ) -> list[list[Path]]:
-        """Render all sections & turns into standardized WAV files."""
+        """Render all sections & turns into standardized WAV files (auto-switching voice for embedded English)."""
         tasks = []
         plan: list[list[tuple[Path, Path]]] = []
 
         for s_idx, section in enumerate(episode.sections):
             sec_pairs: list[tuple[Path, Path]] = []
             for t_idx, turn in enumerate(section.turns):
-                clean_text = normalize_for_tts(turn.text, lang=turn.lang)
-                if not clean_text:
-                    continue
-                voice = self.voice_map.get(turn.speaker, self.voice_map["Minh"])
-                # Slightly slower rate for English B1-B2 learning dialogues so it's crystal clear while driving
-                rate = "-8%" if turn.lang == "en" else "+0%"
+                sub_segments = split_embedded_english(turn.text, turn.lang)
+                for sub_idx, (seg_text, seg_lang) in enumerate(sub_segments):
+                    clean_text = normalize_for_tts(seg_text, lang=seg_lang)
+                    if not clean_text:
+                        continue
+                    if seg_lang == "en" and turn.speaker in ("Minh", "Linh"):
+                        eff_speaker = "Andrew" if turn.speaker == "Minh" else "Ava"
+                    else:
+                        eff_speaker = turn.speaker
 
-                raw_mp3 = work_dir / f"s{s_idx:02d}_t{t_idx:03d}.mp3"
-                std_wav = work_dir / f"s{s_idx:02d}_t{t_idx:03d}.wav"
-                sec_pairs.append((raw_mp3, std_wav))
-                tasks.append(self._synthesize_one(clean_text, voice, rate, raw_mp3))
+                    voice = self.voice_map.get(eff_speaker, self.voice_map["Minh"])
+                    rate = self.rate_map.get(eff_speaker, "+0%")
+
+                    raw_mp3 = work_dir / f"s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}.mp3"
+                    std_wav = work_dir / f"s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}.wav"
+                    sec_pairs.append((raw_mp3, std_wav))
+                    tasks.append(self._synthesize_one(clean_text, voice, rate, raw_mp3))
             plan.append(sec_pairs)
 
-        logger.info("[Ep %d] Rendering %d dialogue turns via edge-tts...", episode.episode_num, len(tasks))
+        logger.info("[Ep %d] Rendering %d dialogue segments via edge-tts...", episode.episode_num, len(tasks))
         await asyncio.gather(*tasks)
 
         section_wavs: list[list[Path]] = []

@@ -1,6 +1,7 @@
 """Unit tests for TTS text & pronunciation normalizer."""
 
 from src.normalizer import normalize_for_tts
+from src.tts_engine import split_embedded_english
 
 
 def test_vietnamese_acronyms_and_symbols() -> None:
@@ -39,3 +40,15 @@ def test_english_keeps_native_terms() -> None:
     assert "**" not in result
     assert "`" not in result
     assert "[smiles]" not in result
+
+
+def test_split_embedded_english_in_vietnamese_turn() -> None:
+    text = 'Bạn có thể nói nhẹ nhàng là "Could we consider extracting this helper?" thay vì chê thẳng.'
+    segs = split_embedded_english(text, "vi")
+
+    assert segs == [
+        ("Bạn có thể nói nhẹ nhàng là", "vi"),
+        ("Could we consider extracting this helper?", "en"),
+        ("thay vì chê thẳng.", "vi"),
+    ]
+
