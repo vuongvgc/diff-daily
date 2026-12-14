@@ -79,22 +79,52 @@ def _generate_silence_wav(out_path: Path, duration_ms: int, sample_rate: int = 2
     )
 
 
-def _convert_to_standard_wav(src_path: Path, dst_path: Path, sample_rate: int = 24000) -> None:
-    _run_ffmpeg(
-        [
-            "ffmpeg",
-            "-y",
-            "-i",
-            str(src_path),
-            "-ar",
-            str(sample_rate),
-            "-ac",
-            "1",
-            "-c:a",
-            "pcm_s16le",
-            str(dst_path),
-        ]
-    )
+@dataclass
+class RenderedSegment:
+    wav_path: Path
+    pause_after: str = "turn"  # "subsegment" | "interjection" | "turn" | "thinking"
+
+
+_INTERJECTION_PREFIXES = (
+    "khoan",
+    "ủa",
+    "chưa chắc",
+    "ơ",
+    "đúng rồi",
+    "này",
+    "thôi",
+    "không hẳn",
+    "chờ chút",
+    "ê",
+    "khoan đã",
+)
+
+
+def _classify_turn_pause(current_text: str, next_text: str | None) -> str:
+    """Choose a natural conversational pause after a dialogue turn."""
+    if next_text:
+        nxt_low = next_text.strip().lower()
+        nxt_words = len(nxt_low.split())
+        if nxt_words <= 14 and any(nxt_low.startswith(p) for p in _INTERJECTION_PREFIXES):
+            return "interjection"
+    cur = current_text.strip()
+    if cur.endswith("?") or len(cur.split()) >= 35:
+        return "thinking"
+    return "turn"
+
+
+def _convert_to_standard_wav(
+    src_path: Path,
+    dst_path: Path,
+    sample_rate: int = 24000,
+    tempo: float = 1.0,
+) -> None:
+    cmd = ["ffmpeg", "-y", "-i", str(src_path)]
+    if abs(tempo - 1.0) > 0.005:
+        clamped = max(0.75, min(1.35, tempo))
+        cmd.extend(["-af", f"atempo={clamped:.3f}"])
+    cmd.extend(["-ar", str(sample_rate), "-ac", "1", "-c:a", "pcm_s16le", str(dst_path)])
+    _run_ffmpeg(cmd)
 
 
 def _write_pcm_to_wav(pcm_bytes: bytes, out_path: Path, sample_rate: int = 24000) -> None:
@@ -149,8 +179,8 @@ class EdgeTTSRenderer:
             "Ava": hosts_cfg["ava"]["edge_voice"],
         }
         self.rate_map = {
-            "Minh": "+2%",
-            "Linh": "+4%",
+            "Minh": "-4%",
+            "Linh": "-2%",
             "Andrew": "-6%",
             "Ava": "-6%",
         }
@@ -177,19 +207,25 @@ class EdgeTTSRenderer:
         episode: EpisodeContent,
         work_dir: Path,
         sample_rate: int = 24000,
-    ) -> list[list[Path]]:
+    ) -> list[list[RenderedSegment]]:
         """Render all sections & turns into standardized WAV files (auto-switching voice for embedded English)."""
         tasks = []
-        plan: list[list[tuple[Path, Path]]] = []
+        plan: list[list[tuple[Path, Path, str]]] = []
 
         for s_idx, section in enumerate(episode.sections):
-            sec_pairs: list[tuple[Path, Path]] = []
-            for t_idx, turn in enumerate(section.turns):
+            sec_pairs: list[tuple[Path, Path, str]] = []
+            turns = section.turns
+            for t_idx, turn in enumerate(turns):
+                next_text = turns[t_idx + 1].text if t_idx + 1 < len(turns) else None
+                turn_pause = _classify_turn_pause(turn.text, next_text)
                 sub_segments = split_embedded_english(turn.text, turn.lang)
-                for sub_idx, (seg_text, seg_lang) in enumerate(sub_segments):
-                    clean_text = normalize_for_tts(seg_text, lang=seg_lang)
-                    if not clean_text:
-                        continue
+                cleaned_subs: list[tuple[str, str]] = []
+                for seg_text, seg_lang in sub_segments:
+                    ct = normalize_for_tts(seg_text, lang=seg_lang)
+                    if ct:
+                        cleaned_subs.append((ct, seg_lang))
+
+                for sub_idx, (clean_text, seg_lang) in enumerate(cleaned_subs):
                     if seg_lang == "en" and turn.speaker in ("Minh", "Linh"):
                         eff_speaker = "Andrew" if turn.speaker == "Minh" else "Ava"
                     else:
@@ -197,25 +233,26 @@ class EdgeTTSRenderer:
 
                     voice = self.voice_map.get(eff_speaker, self.voice_map["Minh"])
                     rate = self.rate_map.get(eff_speaker, "+0%")
+                    pause_kind = "subsegment" if sub_idx < len(cleaned_subs) - 1 else turn_pause
 
                     raw_mp3 = work_dir / f"s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}.mp3"
                     std_wav = work_dir / f"s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}.wav"
-                    sec_pairs.append((raw_mp3, std_wav))
+                    sec_pairs.append((raw_mp3, std_wav, pause_kind))
                     tasks.append(self._synthesize_one(clean_text, voice, rate, raw_mp3))
             plan.append(sec_pairs)
 
         logger.info("[Ep %d] Rendering %d dialogue segments via edge-tts...", episode.episode_num, len(tasks))
         await asyncio.gather(*tasks)
 
-        section_wavs: list[list[Path]] = []
+        section_wavs: list[list[RenderedSegment]] = []
         for sec_pairs in plan:
-            wavs: list[Path] = []
-            for raw_mp3, std_wav in sec_pairs:
+            segs: list[RenderedSegment] = []
+            for raw_mp3, std_wav, pause_kind in sec_pairs:
                 if raw_mp3.exists() and raw_mp3.stat().st_size > 0:
                     _convert_to_standard_wav(raw_mp3, std_wav, sample_rate=sample_rate)
-                    wavs.append(std_wav)
-            if wavs:
-                section_wavs.append(wavs)
+                    segs.append(RenderedSegment(wav_path=std_wav, pause_after=pause_kind))
+            if segs:
+                section_wavs.append(segs)
         return section_wavs
 
 
@@ -247,7 +284,12 @@ class VieNeuTTSRenderer:
         sr = int(getattr(tts, "sample_rate", 48000))
         try:
             for idx, (text, voice, raw_wav_path) in enumerate(vi_jobs, 1):
-                audio = tts.infer(text=text, voice=voice)
+                audio = tts.infer(
+                    text=text,
+                    voice=voice,
+                    silence_p=0.28,
+                    temperature=0.85,
+                )
                 sf.write(str(raw_wav_path), np.asarray(audio, dtype=np.float32), sr)
                 if idx % 10 == 0 or idx == len(vi_jobs):
                     logger.info("VieNeu-TTS rendered %d/%d Vietnamese segments...", idx, len(vi_jobs))
@@ -262,22 +304,29 @@ class VieNeuTTSRenderer:
         episode: EpisodeContent,
         work_dir: Path,
         sample_rate: int = 24000,
-    ) -> list[list[Path]]:
+        vi_tempo: float = 0.94,
+    ) -> list[list[RenderedSegment]]:
         """Render Vietnamese segments via VieNeu-TTS and English segments via native edge-tts."""
         vi_jobs: list[tuple[str, str, Path]] = []
         en_tasks = []
-        plan: list[list[tuple[Path, Path]]] = []
+        plan: list[list[tuple[Path, Path, bool, str]]] = []
 
         for s_idx, section in enumerate(episode.sections):
-            sec_pairs: list[tuple[Path, Path]] = []
-            for t_idx, turn in enumerate(section.turns):
+            sec_pairs: list[tuple[Path, Path, bool, str]] = []
+            turns = section.turns
+            for t_idx, turn in enumerate(turns):
+                next_text = turns[t_idx + 1].text if t_idx + 1 < len(turns) else None
+                turn_pause = _classify_turn_pause(turn.text, next_text)
                 sub_segments = split_embedded_english(turn.text, turn.lang)
-                for sub_idx, (seg_text, seg_lang) in enumerate(sub_segments):
-                    clean_text = normalize_for_tts(seg_text, lang=seg_lang)
-                    if not clean_text:
-                        continue
+                cleaned_subs: list[tuple[str, str]] = []
+                for seg_text, seg_lang in sub_segments:
+                    ct = normalize_for_tts(seg_text, lang=seg_lang)
+                    if ct:
+                        cleaned_subs.append((ct, seg_lang))
 
+                for sub_idx, (clean_text, seg_lang) in enumerate(cleaned_subs):
                     is_english = seg_lang == "en" or turn.speaker in ("Andrew", "Ava")
+                    pause_kind = "subsegment" if sub_idx < len(cleaned_subs) - 1 else turn_pause
                     std_wav = work_dir / f"vn_s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}.wav"
 
                     if is_english:
@@ -289,12 +338,12 @@ class VieNeuTTSRenderer:
                         voice = self.edge_en_renderer.voice_map.get(eff_speaker, self.edge_en_renderer.voice_map["Andrew"])
                         rate = self.edge_en_renderer.rate_map.get(eff_speaker, "-6%")
                         raw_en = work_dir / f"vn_s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}_en.mp3"
-                        sec_pairs.append((raw_en, std_wav))
+                        sec_pairs.append((raw_en, std_wav, True, pause_kind))
                         en_tasks.append(self.edge_en_renderer._synthesize_one(clean_text, voice, rate, raw_en))
                     else:
                         voice = self.vieneu_voice_map.get(turn.speaker, self.vieneu_voice_map["Minh"])
                         raw_vi = work_dir / f"vn_s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}_vi.raw.wav"
-                        sec_pairs.append((raw_vi, std_wav))
+                        sec_pairs.append((raw_vi, std_wav, False, pause_kind))
                         vi_jobs.append((clean_text, voice, raw_vi))
             plan.append(sec_pairs)
 
@@ -314,15 +363,20 @@ class VieNeuTTSRenderer:
         if coros:
             await asyncio.gather(*coros)
 
-        section_wavs: list[list[Path]] = []
+        section_wavs: list[list[RenderedSegment]] = []
         for sec_pairs in plan:
-            wavs: list[Path] = []
-            for raw_file, std_wav in sec_pairs:
+            segs: list[RenderedSegment] = []
+            for raw_file, std_wav, is_english, pause_kind in sec_pairs:
                 if raw_file.exists() and raw_file.stat().st_size > 0:
-                    _convert_to_standard_wav(raw_file, std_wav, sample_rate=sample_rate)
-                    wavs.append(std_wav)
-            if wavs:
-                section_wavs.append(wavs)
+                    _convert_to_standard_wav(
+                        raw_file,
+                        std_wav,
+                        sample_rate=sample_rate,
+                        tempo=1.0 if is_english else vi_tempo,
+                    )
+                    segs.append(RenderedSegment(wav_path=std_wav, pause_after=pause_kind))
+            if segs:
+                section_wavs.append(segs)
         return section_wavs
 
 
@@ -496,9 +550,9 @@ class GeminiTTSRenderer:
         episode: EpisodeContent,
         work_dir: Path,
         sample_rate: int = 24000,
-    ) -> list[list[Path]]:
-        """Group consecutive same-language turns into chunks (max ~350 words) and render."""
-        section_wavs: list[list[Path]] = []
+    ) -> list[list[RenderedSegment]]:
+        """Group consecutive same-language turns into chunks (max ~750 words) and render."""
+        section_wavs: list[list[RenderedSegment]] = []
         for s_idx, section in enumerate(episode.sections):
             chunks: list[list[tuple[str, str, str]]] = []
             current_chunk: list[tuple[str, str, str]] = []
@@ -521,7 +575,7 @@ class GeminiTTSRenderer:
             if current_chunk:
                 chunks.append(current_chunk)
 
-            wavs: list[Path] = []
+            segs: list[RenderedSegment] = []
             for c_idx, chunk in enumerate(chunks):
                 out_wav = work_dir / f"gem_s{s_idx:02d}_c{c_idx:02d}.wav"
                 logger.info(
@@ -532,9 +586,9 @@ class GeminiTTSRenderer:
                     len(chunks),
                 )
                 self._synthesize_chunk(chunk, out_wav, sample_rate=sample_rate)
-                wavs.append(out_wav)
-            if wavs:
-                section_wavs.append(wavs)
+                segs.append(RenderedSegment(wav_path=out_wav, pause_after="turn"))
+            if segs:
+                section_wavs.append(segs)
         return section_wavs
 
 
@@ -554,8 +608,12 @@ async def build_episode_audio(
 
     sample_rate = int(audio_cfg.get("sample_rate", 24000))
     bitrate = str(audio_cfg.get("bitrate", "96k"))
-    turn_pause_ms = int(audio_cfg.get("turn_pause_ms", 350))
-    section_pause_ms = int(audio_cfg.get("section_pause_ms", 800))
+    vi_tempo = float(audio_cfg.get("vi_tempo", 0.94))
+    turn_pause_ms = int(audio_cfg.get("turn_pause_ms", 420))
+    thinking_pause_ms = int(audio_cfg.get("thinking_pause_ms", 600))
+    interjection_pause_ms = int(audio_cfg.get("interjection_pause_ms", 220))
+    subsegment_pause_ms = int(audio_cfg.get("subsegment_pause_ms", 140))
+    section_pause_ms = int(audio_cfg.get("section_pause_ms", 1000))
     loudnorm_filter = str(audio_cfg.get("loudnorm_filter", "loudnorm=I=-16:TP=-1.5:LRA=7"))
 
     chosen_engine = (engine or os.getenv("TTS_ENGINE", "vieneu")).strip().lower()
@@ -563,7 +621,7 @@ async def build_episode_audio(
 
     with tempfile.TemporaryDirectory(prefix=f"croncast_ep{episode.episode_num}_") as tmp:
         work_dir = Path(tmp)
-        section_wavs: list[list[Path]] = []
+        section_wavs: list[list[RenderedSegment]] = []
         engine_used = chosen_engine
 
         if chosen_engine == "vieneu":
@@ -571,7 +629,7 @@ async def build_episode_audio(
                 engine_used = "vieneu (hybrid)"
                 vieneu_renderer = VieNeuTTSRenderer(hosts_cfg=hosts_cfg)
                 section_wavs = await vieneu_renderer.render_turns(
-                    episode, work_dir, sample_rate=sample_rate
+                    episode, work_dir, sample_rate=sample_rate, vi_tempo=vi_tempo
                 )
             except Exception as exc:
                 logger.warning(
@@ -614,19 +672,29 @@ async def build_episode_audio(
         if not section_wavs:
             raise RuntimeError(f"[Ep {episode.episode_num}] No audio segments were generated.")
 
-        # Generate reusable silence tracks
-        turn_silence = work_dir / "silence_turn.wav"
+        # Generate reusable silence tracks for natural conversational pacing
+        silence_map = {
+            "subsegment": work_dir / "silence_subsegment.wav",
+            "interjection": work_dir / "silence_interjection.wav",
+            "turn": work_dir / "silence_turn.wav",
+            "thinking": work_dir / "silence_thinking.wav",
+        }
+        _generate_silence_wav(silence_map["subsegment"], subsegment_pause_ms, sample_rate=sample_rate)
+        _generate_silence_wav(silence_map["interjection"], interjection_pause_ms, sample_rate=sample_rate)
+        _generate_silence_wav(silence_map["turn"], turn_pause_ms, sample_rate=sample_rate)
+        _generate_silence_wav(silence_map["thinking"], thinking_pause_ms, sample_rate=sample_rate)
+
         section_silence = work_dir / "silence_section.wav"
-        _generate_silence_wav(turn_silence, turn_pause_ms, sample_rate=sample_rate)
         _generate_silence_wav(section_silence, section_pause_ms, sample_rate=sample_rate)
 
-        # Build FFmpeg concat list
+        # Build FFmpeg concat list with dynamic pauses
         concat_lines: list[str] = []
-        for s_idx, wavs in enumerate(section_wavs):
-            for w_idx, wav_file in enumerate(wavs):
-                concat_lines.append(f"file '{wav_file.as_posix()}'")
-                if w_idx < len(wavs) - 1:
-                    concat_lines.append(f"file '{turn_silence.as_posix()}'")
+        for s_idx, segs in enumerate(section_wavs):
+            for w_idx, seg in enumerate(segs):
+                concat_lines.append(f"file '{seg.wav_path.as_posix()}'")
+                if w_idx < len(segs) - 1:
+                    pause_wav = silence_map.get(seg.pause_after, silence_map["turn"])
+                    concat_lines.append(f"file '{pause_wav.as_posix()}'")
             if s_idx < len(section_wavs) - 1:
                 concat_lines.append(f"file '{section_silence.as_posix()}'")
 

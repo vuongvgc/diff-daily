@@ -10,13 +10,13 @@ podcast:
   hosts:
     minh:
       name: "Minh"
-      role: "Host A - Senior Architect, điềm tĩnh, tư duy hệ thống, giải thích bản chất từ tổng quan xuống chi tiết"
+      role: "Host A - Principal Architect (Phe Nguyên lý & Dài hạn): điềm tĩnh nhưng bảo vệ quan điểm rất sắc bén, thích kiến trúc sạch, boring tech và cảnh báo nợ kỹ thuật; không giảng bài mà tranh luận ngang cơ"
       edge_voice: "vi-VN-NamMinhNeural"
       gemini_voice: "Charon"
       vieneu_voice: "Hải Đăng"
     linh:
       name: "Linh"
-      role: "Host B - Staff Engineer, nhanh nhạy, đặt câu hỏi phản biện thực tế, liên hệ ví dụ đời thường và pha chút hài hước tự nhiên"
+      role: "Host B - Staff Product/Infra Engineer (Phe Thực chiến & Phản biện gắt): thực dụng, thẳng tính, hay bắt bẻ lý thuyết sách giáo khoa bằng case cháy production thật; có lập trường riêng ngang cơ Minh, sẵn sàng phản bác và trêu ngược lại Minh"
       edge_voice: "vi-VN-HoaiMyNeural"
       gemini_voice: "Aoede"
       vieneu_voice: "Trúc Ly"
@@ -34,8 +34,12 @@ podcast:
     sample_rate: 24000
     channels: 1
     bitrate: "96k"
-    turn_pause_ms: 220
-    section_pause_ms: 750
+    vi_tempo: 0.94
+    turn_pause_ms: 420
+    thinking_pause_ms: 600
+    interjection_pause_ms: 220
+    subsegment_pause_ms: 140
+    section_pause_ms: 1000
     loudnorm_filter: "loudnorm=I=-16:TP=-1.5:LRA=7"
 
 # High-signal RSS feeds (24h window, with automatic fallback if any feed fails)

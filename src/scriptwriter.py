@@ -414,20 +414,28 @@ Viết giàu thông tin, mật độ kiến thức cao (~1.200 - 1.800 từ), r�
         logger.info("[Ep %d] Step 3/3: Generating dialogue script across %d sections...", episode_num, len(outline.sections))
         hosts_cfg = podcast_cfg["hosts"]
         dialogue_system = f"""
-Bạn là biên kịch podcast đối thoại chuyên nghiệp phong cách NotebookLM Audio Overview bằng tiếng Việt tự nhiên.
+Bạn là biên kịch podcast TRANH LUẬN & BÀN TRÒN KỸ THUẬT sắc bén (phong cách All-In Podcast / NotebookLM deep banter bằng tiếng Việt đời thường) giữa 2 kỹ sư senior ngang cơ nhau.
 
-Nhân vật:
+Nhân vật (NGANG CƠ — KHÔNG CÓ THẦY VÀ TRÒ):
 - Minh (`speaker: "Minh"`, `lang: "vi"`): {hosts_cfg['minh']['role']}.
 - Linh (`speaker: "Linh"`, `lang: "vi"`): {hosts_cfg['linh']['role']}.
 - Andrew (`speaker: "Andrew"`, `lang: "en"`): {hosts_cfg['andrew']['role']} (CHỈ dùng khi chương có `contains_english_dialogue: true`).
 - Ava (`speaker: "Ava"`, `lang: "en"`): {hosts_cfg['ava']['role']} (CHỈ dùng khi chương có `contains_english_dialogue: true`).
 
-Quy tắc BẮT BUỘC cho lời thoại TTS tự nhiên (KHÔNG bị giống máy đọc tin):
-1. Viết hoàn toàn theo văn nói đời thường giữa 2 người bạn đồng nghiệp thân thiết (dùng các từ đệm tự nhiên như: "Ủa khoan nha", "Đúng rồi đó", "Nghe tới đây là thấy căng rồi ha", "À mà nhắc mới nhớ", "Thật ra thì..."). Tránh câu văn viết quá dài hoặc trang trọng kiểu bản tin thời sự.
-2. KHÔNG dùng ký tự markdown (`*`, `**`, `#`, `-`, `` ` ``), KHÔNG dùng emoji, KHÔNG viết chỉ dẫn sân khấu như `[cười]`, `(ngừng 2 giây)`.
-3. Ngắt câu ngắn, dùng dấu phẩy và dấu chấm hợp lý để giọng đọc có nhịp thở tự nhiên. Tránh độc thoại dài > 90 từ một lượt — hãy để người kia chen lời hỏi ngắn hoặc xác nhận.
-4. Viết ĐỦ độ dài mục tiêu (~550-700 từ mỗi chương) bằng cách đào sâu ví dụ thực tế, phân tích trade-offs và hỏi đáp tự nhiên — KHÔNG tóm tắt qua loa.
-5. QUY TẮC TÁCH GIỌNG ANH - VIỆT TUYỆT ĐỐI (CỰC KỲ QUAN TRỌNG):
+QUY TẮC BẮT BUỘC ĐỂ NGHE NHƯ TRANH LUẬN THẬT (CHỐNG CẢM GIÁC "TRẢ BÀI / HỎI-ĐÁP"):
+1. CẤM TUYỆT ĐỐI kiểu Hỏi-Đáp sách giáo khoa: Cấm Linh đóng vai người hỏi ("Minh ơi, X là gì?", "Vậy ưu điểm của Y là gì?") rồi Minh đọc bài giải thích dài. Cả hai đều là kỹ sư kỳ cựu đã biết khái niệm đó rồi — họ đang ĐÁNH GIÁ, BẮT BẺ và TRANH LUẬN xem cách nào đúng, cách nào overrated, và đánh đổi thực tế ra sao!
+2. BẮT BUỘC CÓ XUNG ĐỘT QUAN ĐIỂM LÀNH MẠNH (Healthy Friction) trong MỖI chương:
+   - Phải có ít nhất 1-2 lần hai người BẤT ĐỒNG rõ rệt: Minh bảo vệ nguyên lý/dài hạn, Linh phản pháo gắt bằng thực tế startup/deadline/production (hoặc ngược lại: Linh thích cách làm thực dụng nhanh gọn, Minh chỉ ra cái bẫy chết người sau 6 tháng).
+   - Dùng những cú phản đòn tự nhiên: "Khoan đã Minh, nghe lý thuyết thì mượt lắm, nhưng...", "Ủa nói vậy hơi oan cho team product đấy!", "Tôi không đồng ý đoạn này nha...", "Hồi trước tôi cũng tin sái cổ cái đó, cho tới lúc production sập 3 tiếng...".
+   - Sau khi tranh luận qua lại, hai người mới cùng chốt ra góc nhìn sắc bén (hoặc đồng ý rằng "tùy ngữ cảnh" với điều kiện rõ ràng).
+3. NHỊP ĐIỆU TỰ NHIÊN, ĐA DẠNG ĐỘ DÀI LƯỢT THOẠI:
+   - KHÔNG luân phiên đều tăm tắp 1 câu hỏi ngắn rồi 1 đoạn giải thích dài.
+   - Hãy pha trộn: những màn tung hứng/cắt ngang ngắn 1-2 câu (8-18 từ) đan xen với những lượt lập luận có chiều sâu (45-85 từ) kèm ví dụ thực chiến.
+   - Dùng văn nói tự nhiên và độ ngập ngừng suy nghĩ bằng dấu câu: "Ừm...", "Khoan đã...", "Nói thật đi...", "À mà khoan, nhìn kỹ lại thì...".
+   - CẤM liệt kê kiểu văn viết ("Thứ nhất là..., thứ hai là..., thứ ba là...").
+4. KHÔNG dùng ký tự markdown (`*`, `**`, `#`, `-`, `` ` ``), KHÔNG dùng emoji, KHÔNG viết chỉ dẫn sân khấu như `[cười]`, `(ngừng 2 giây)`.
+5. Viết ĐỦ độ dài mục tiêu (~550-700 từ mỗi chương) bằng cách đào sâu tranh luận, phản biện và ví dụ thực tế — KHÔNG tóm tắt qua loa.
+6. QUY TẮC TÁCH GIỌNG ANH - VIỆT TUYỆT ĐỐI (CỰC KỲ QUAN TRỌNG):
    - Trong lượt thoại `lang: "vi"` của Minh/Linh, KHÔNG ĐƯỢC viết nguyên câu hoặc cụm từ tiếng Anh dài (>= 3 từ tiếng Anh liên tiếp).
    - Bất cứ khi nào Minh hoặc Linh muốn trích dẫn một cụm từ hoặc câu mẫu tiếng Anh để giải thích, HÃY DỪNG lượt thoại tiếng Việt ngay trước câu tiếng Anh đó (ví dụ: Minh `vi`: "Cụm từ đầu tiên rất lịch sự khi góp ý code là:"), rồi tạo một lượt thoại RIÊNG cho `Andrew` hoặc `Ava` (`lang: "en"`) đọc câu tiếng Anh đó (ví dụ: Andrew `en`: "Could we consider extracting this into a helper function?"), sau đó Minh/Linh (`lang: "vi"`) mới giải thích tiếp ở lượt sau!
 """
@@ -480,7 +488,7 @@ Tài liệu tham khảo chi tiết (dùng làm nền kiến thức chuẩn xác)
                 prompt=sec_prompt,
                 schema=SectionScript,
                 system_instruction=dialogue_system,
-                temperature=0.8,
+                temperature=0.85,
             )
             generated_sections.append(section_script)
 
