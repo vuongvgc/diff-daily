@@ -17,9 +17,12 @@ from dotenv import load_dotenv
 from src.config_loader import (
     consume_topic_queue_item,
     get_local_now,
+    get_next_curriculum_lesson,
     get_recent_topics,
+    get_spaced_repetition_lesson,
     get_this_week_ep2_topics,
     load_schedule_config,
+    mark_lesson_completed,
     peek_topic_queue,
     pick_rotated_seed_topic,
     save_history_entry,
@@ -74,7 +77,10 @@ async def run_generate(
         news_digest = ""
         selected_seed_topic = ""
         weekly_ep2_topics: list[str] = []
-        recent_topics = get_recent_topics(episode_num=ep_num, day_name=day_name)
+        curriculum_lesson: dict | None = None
+        previous_lesson: dict | None = None
+        spaced_rep_lesson: dict | None = None
+        recent_topics = get_recent_topics(episode_num=ep_num, day_name=day_name, limit=30)
         queued_item = peek_topic_queue(episode_num=ep_num) if ep_num in (2, 3) else None
 
         if ep_num == 1:
@@ -92,13 +98,30 @@ async def run_generate(
                 if queued_item.get("notes"):
                     selected_seed_topic += f" (Ghi chú ưu tiên từ người nghe: {queued_item['notes']})"
                 logger.info("[Ep 2] Using priority queued topic: %s", queued_item["topic"])
-            else:
+            elif day_name == "Saturday":
+                weekly_ep2_topics = get_this_week_ep2_topics()
+                spaced_rep_lesson = get_spaced_repetition_lesson(now=now)
                 ep2_cfg = day_cfg["episode_2"]
                 selected_seed_topic = pick_rotated_seed_topic(
                     ep2_cfg.get("seed_topics", []), now=now, recent_topics=recent_topics
                 )
-                if day_name == "Saturday":
-                    weekly_ep2_topics = get_this_week_ep2_topics()
+                if spaced_rep_lesson:
+                    logger.info("[Ep 2] Saturday Spaced Repetition target: %s", spaced_rep_lesson.get("lesson_id"))
+            else:
+                curriculum_lesson, previous_lesson, completed_titles = get_next_curriculum_lesson(
+                    day_name=day_name, episode_num=2
+                )
+                recent_topics = list(dict.fromkeys(completed_titles + recent_topics))
+                if curriculum_lesson:
+                    logger.info(
+                        "[Ep 2] Curriculum lesson %s/%s: [%s] %s",
+                        curriculum_lesson["lesson_index"],
+                        curriculum_lesson["total_lessons"],
+                        curriculum_lesson["id"],
+                        curriculum_lesson["title"],
+                    )
+                else:
+                    logger.info("[Ep 2] Track %s completed all predefined lessons -> Level 4 deep dive.", day_name)
 
         elif ep_num == 3:
             if queued_item:
@@ -106,6 +129,19 @@ async def run_generate(
                 if queued_item.get("notes"):
                     selected_seed_topic += f" (Ghi chú ưu tiên từ người nghe: {queued_item['notes']})"
                 logger.info("[Ep 3] Using priority queued topic: %s", queued_item["topic"])
+            else:
+                curriculum_lesson, previous_lesson, completed_titles = get_next_curriculum_lesson(
+                    day_name=day_name, episode_num=3
+                )
+                recent_topics = list(dict.fromkeys(completed_titles + recent_topics))
+                if curriculum_lesson:
+                    logger.info(
+                        "[Ep 3] English curriculum lesson %s/%s: [%s] %s",
+                        curriculum_lesson["lesson_index"],
+                        curriculum_lesson["total_lessons"],
+                        curriculum_lesson["id"],
+                        curriculum_lesson["title"],
+                    )
             ep3_cfg = day_cfg["episode_3"]
             if ep3_cfg.get("mode") == "weekend_relax":
                 items = await fetch_news_for_categories(
@@ -123,6 +159,9 @@ async def run_generate(
             recent_topics=recent_topics,
             selected_seed_topic=selected_seed_topic,
             weekly_ep2_topics=weekly_ep2_topics,
+            curriculum_lesson=curriculum_lesson,
+            previous_lesson=previous_lesson,
+            spaced_rep_lesson=spaced_rep_lesson,
         )
 
         # Clean, sortable filenames for Google Drive & NotebookLM
@@ -140,6 +179,10 @@ async def run_generate(
         if queued_item:
             metadata["from_queue"] = True
             metadata["queued_topic"] = queued_item["topic"]
+        if curriculum_lesson:
+            metadata["curriculum_lesson_id"] = curriculum_lesson["id"]
+            metadata["curriculum_track_id"] = curriculum_lesson["track_id"]
+            metadata["curriculum_lesson_title"] = curriculum_lesson["title"]
 
         if not skip_audio:
             audio_res = await build_episode_audio(
@@ -213,6 +256,15 @@ def run_publish(
             if meta.get("from_queue") and meta.get("queued_topic"):
                 if consume_topic_queue_item(meta["queued_topic"], episode_num=ep_num):
                     logger.info("Consumed queued topic for Ep %d: %s", ep_num, meta["queued_topic"])
+            if meta.get("curriculum_lesson_id") and meta.get("curriculum_track_id"):
+                mark_lesson_completed(
+                    lesson_id=meta["curriculum_lesson_id"],
+                    track_id=meta["curriculum_track_id"],
+                    date_str=meta["date"],
+                    title=meta.get("curriculum_lesson_title") or meta["title"],
+                    episode_num=ep_num,
+                )
+                logger.info("Marked curriculum lesson completed: %s", meta["curriculum_lesson_id"])
         logger.info("Updated state/history.json with %d episode entries.", len(meta_files))
 
 

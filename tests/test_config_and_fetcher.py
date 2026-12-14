@@ -6,8 +6,11 @@ from zoneinfo import ZoneInfo
 
 from src.config_loader import (
     consume_topic_queue_item,
+    get_next_curriculum_lesson,
     get_recent_topics,
+    get_spaced_repetition_lesson,
     load_schedule_config,
+    mark_lesson_completed,
     peek_topic_queue,
     pick_rotated_seed_topic,
     save_history_entry,
@@ -71,4 +74,34 @@ def test_topic_queue_peek_and_consume(tmp_path: Path) -> None:
     second = peek_topic_queue(episode_num=2, queue_path=queue_file)
     assert second is not None
     assert second["topic"] == "Kafka Internals"
+
+
+def test_curriculum_progression_and_spaced_repetition(tmp_path: Path) -> None:
+    prog_file = tmp_path / "progress.json"
+
+    # First Monday lesson should be arch-01 with no previous lesson
+    lesson1, prev1, completed1 = get_next_curriculum_lesson("Monday", 2, progress_path=prog_file)
+    assert lesson1 is not None
+    assert lesson1["id"] == "arch-01"
+    assert prev1 is None
+    assert completed1 == []
+
+    # Mark arch-01 completed 21 days ago
+    mark_lesson_completed("arch-01", "arch", "2026-11-23", lesson1["title"], 2, progress_path=prog_file)
+    # Idempotent duplicate call should not duplicate
+    mark_lesson_completed("arch-01", "arch", "2026-11-23", lesson1["title"], 2, progress_path=prog_file)
+
+    # Next Monday lesson should be arch-02 bridging from arch-01
+    lesson2, prev2, completed2 = get_next_curriculum_lesson("Monday", 2, progress_path=prog_file)
+    assert lesson2 is not None
+    assert lesson2["id"] == "arch-02"
+    assert prev2 is not None and prev2["lesson_id"] == "arch-01"
+    assert len(completed2) == 1
+
+    # Spaced repetition on 2026-12-14 (21 days after 2026-11-23) should pick arch-01
+    now = datetime(2026, 12, 14, 6, 0, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
+    review = get_spaced_repetition_lesson(now, progress_path=prog_file)
+    assert review is not None
+    assert review["lesson_id"] == "arch-01"
+
 

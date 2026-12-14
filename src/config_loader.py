@@ -13,7 +13,9 @@ import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "config" / "schedule_config.yaml"
+DEFAULT_CURRICULUM_PATH = PROJECT_ROOT / "config" / "curriculum.yaml"
 DEFAULT_HISTORY_PATH = PROJECT_ROOT / "state" / "history.json"
+DEFAULT_PROGRESS_PATH = PROJECT_ROOT / "state" / "progress.json"
 DEFAULT_QUEUE_PATH = PROJECT_ROOT / "config" / "topic_queue.yaml"
 
 
@@ -199,4 +201,143 @@ def consume_topic_queue_item(
     dumped = yaml.safe_dump({"queue": remaining}, allow_unicode=True, sort_keys=False)
     path.write_text(header + dumped, encoding="utf-8")
     return True
+
+
+# --- Systematic Curriculum & Progress Tracking ---
+
+def load_curriculum(curriculum_path: Path | None = None) -> dict[str, Any]:
+    """Load structured progressive tracks from config/curriculum.yaml."""
+    path = curriculum_path or DEFAULT_CURRICULUM_PATH
+    if not path.exists():
+        return {}
+    with path.open("r", encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
+
+
+def load_progress(progress_path: Path | None = None) -> list[dict[str, Any]]:
+    """Load completed curriculum lessons from state/progress.json."""
+    path = progress_path or DEFAULT_PROGRESS_PATH
+    if not path.exists():
+        return []
+    try:
+        with path.open("r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data.get("completed_lessons", [])
+    except (json.JSONDecodeError, OSError):
+        return []
+
+
+def mark_lesson_completed(
+    lesson_id: str,
+    track_id: str,
+    date_str: str,
+    title: str,
+    episode_num: int,
+    progress_path: Path | None = None,
+) -> None:
+    """Idempotently record a completed curriculum lesson after successful publish."""
+    path = progress_path or DEFAULT_PROGRESS_PATH
+    path.parent.mkdir(parents=True, exist_ok=True)
+    completed = load_progress(path)
+
+    if any(item.get("lesson_id") == lesson_id for item in completed):
+        return
+
+    completed.append(
+        {
+            "lesson_id": lesson_id,
+            "track_id": track_id,
+            "date": date_str,
+            "title": title,
+            "episode_num": episode_num,
+        }
+    )
+    with path.open("w", encoding="utf-8") as f:
+        json.dump({"completed_lessons": completed}, f, ensure_ascii=False, indent=2)
+
+
+def get_next_curriculum_lesson(
+    day_name: str,
+    episode_num: int,
+    curriculum_path: Path | None = None,
+    progress_path: Path | None = None,
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None, list[str]]:
+    """Return (next_lesson, previous_completed_lesson_in_track, all_completed_titles_in_track).
+
+    - Enforces strict progression (L1 -> L2 -> L3) without skipping or duplicating lesson_ids.
+    - Returns previous_completed_lesson so the scriptwriter can bridge from last week's concept.
+    - When all predefined lessons in a track are completed, next_lesson is None and
+      all_completed_titles_in_track lists every covered topic for Level 4 generation.
+    """
+    curriculum = load_curriculum(curriculum_path)
+    section_key = "episode_2_tracks" if episode_num == 2 else "episode_3_english_tracks"
+    track = (curriculum.get(section_key) or {}).get(day_name)
+    if not track:
+        return None, None, []
+
+    track_id = track["track_id"]
+    lessons = track.get("lessons") or []
+    completed = load_progress(progress_path)
+    completed_ids = {item.get("lesson_id") for item in completed}
+    track_completed = [item for item in completed if item.get("track_id") == track_id]
+
+    previous_lesson = track_completed[-1] if track_completed else None
+    completed_titles = [item.get("title", "") for item in track_completed if item.get("title")]
+
+    for idx, lesson in enumerate(lessons, start=1):
+        if lesson["id"] not in completed_ids:
+            enriched = dict(lesson)
+            enriched["track_id"] = track_id
+            enriched["track_name"] = track.get("name", track_id)
+            enriched["lesson_index"] = idx
+            enriched["total_lessons"] = len(lessons)
+            return enriched, previous_lesson, completed_titles
+
+    return None, previous_lesson, completed_titles
+
+
+def get_spaced_repetition_lesson(
+    now: datetime,
+    min_days_ago: int = 14,
+    max_days_ago: int = 45,
+    progress_path: Path | None = None,
+) -> dict[str, Any] | None:
+    """Pick one completed Episode 2 lesson from 2-6 weeks ago for Saturday Active Recall."""
+    completed = load_progress(progress_path)
+    today = now.date()
+    candidates: list[tuple[int, dict[str, Any]]] = []
+
+    for item in completed:
+        if item.get("episode_num") != 2 or not item.get("date"):
+            continue
+        try:
+            d = datetime.strptime(item["date"], "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        age_days = (today - d).days
+        if min_days_ago <= age_days <= max_days_ago:
+            candidates.append((age_days, item))
+
+    if not candidates:
+        # Fallback: if the user is in weeks 1-2, pick the oldest completed ep2 lesson (>= 5 days ago)
+        older = []
+        for item in completed:
+            if item.get("episode_num") != 2 or not item.get("date"):
+                continue
+            try:
+                d = datetime.strptime(item["date"], "%Y-%m-%d").date()
+            except ValueError:
+                continue
+            age_days = (today - d).days
+            if age_days >= 5:
+                older.append((age_days, item))
+        if not older:
+            return None
+        older.sort(key=lambda x: x[0], reverse=True)
+        return older[0][1]
+
+    # Pick deterministically by ISO week so re-runs on the same Saturday stay consistent
+    candidates.sort(key=lambda x: x[0], reverse=True)
+    return candidates[now.isocalendar().week % len(candidates)][1]
+
 

@@ -15,6 +15,7 @@ Bạn có thể:
 ├── .github/workflows/cron_cast.yml   # Pipeline chạy song song 3 tập + upload Google Drive
 ├── config/
 │   ├── schedule_config.yaml          # Lịch xoay vòng 7 ngày + nguồn RSS chất lượng cao
+│   ├── curriculum.yaml               # Lộ trình học 12 tuần (L1 -> L2 -> L3) + Track Tiếng Anh B1-B2
 │   └── topic_queue.yaml              # Hàng đợi đặt hàng chủ đề ưu tiên (phát xong tự xóa)
 ├── scripts/get_gdrive_token.py       # Script lấy OAuth2 Refresh Token 1 lần cho Gmail cá nhân
 ├── src/
@@ -25,7 +26,9 @@ Bạn có thể:
 │   ├── tts_engine.py                 # Pluggable TTS (edge-tts & gemini-tts) + FFmpeg post-processing
 │   ├── drive_uploader.py             # Upload & upsert .mp3 + .md lên Google Drive theo ngày
 │   └── main.py                       # CLI entry point (generate / publish / run-all)
-├── state/history.json                # Lịch sử các chủ đề đã phát (tránh lặp qua các tuần)
+├── state/
+│   ├── history.json                  # Lịch sử các chủ đề đã phát (tránh lặp ngữ nghĩa)
+│   └── progress.json                 # Tiến độ lộ trình học (chống trùng theo lesson_id & Spaced Repetition)
 └── tests/                            # Unit tests cho normalizer, config & RSS
 ```
 

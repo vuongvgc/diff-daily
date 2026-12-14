@@ -178,6 +178,9 @@ class ScriptWriter:
         recent_topics: list[str],
         selected_seed_topic: str,
         weekly_ep2_topics: list[str],
+        curriculum_lesson: dict[str, Any] | None = None,
+        previous_lesson: dict[str, Any] | None = None,
+        spaced_rep_lesson: dict[str, Any] | None = None,
     ) -> tuple[str, str]:
         day_name = now.strftime("%A")
         day_cfg = schedule_cfg["days"][day_name]
@@ -211,25 +214,56 @@ Nguồn tin RSS thu thập trong 24-36h qua:
         if episode_num == 2:
             ep2_cfg = day_cfg["episode_2"]
             weekly_context = ""
-            if day_name == "Saturday" and weekly_ep2_topics:
-                weekly_context = (
-                    "\nCác chủ đề Tập 2 đã phát trong tuần (Thứ 2 - Thứ 6) cần kết nối:\n"
-                    + "\n".join(f"- {t}" for t in weekly_ep2_topics)
+            if day_name == "Saturday":
+                if weekly_ep2_topics:
+                    weekly_context += (
+                        "\nCác chủ đề Tập 2 đã phát trong tuần (Thứ 2 - Thứ 6) cần kết nối:\n"
+                        + "\n".join(f"- {t}" for t in weekly_ep2_topics)
+                    )
+                if spaced_rep_lesson:
+                    weekly_context += (
+                        f"\n\nÔn tập giãn cách (Spaced Repetition — dành ~3 phút ở Chương 4 hoặc 5): "
+                        f"Hãy nhắc lại ngắn gọn các nguyên lý cốt lõi của bài đã học ngày {spaced_rep_lesson.get('date', '')}: "
+                        f"'{spaced_rep_lesson.get('title', '')}' (ID: {spaced_rep_lesson.get('lesson_id', '')}) "
+                        f"và đặt 2 câu hỏi tự kiểm tra (Active Recall) cho người lái xe."
+                    )
+
+            curriculum_block = ""
+            if curriculum_lesson:
+                bridge_note = (
+                    f"\n- Bài học liền trước trong cùng lộ trình (cần nhắc lại ~30-45 giây ở đầu Chương 1 để móc nối kiến thức cũ -> mới): "
+                    f"[{previous_lesson.get('lesson_id')}] {previous_lesson.get('title')} (học ngày {previous_lesson.get('date')})"
+                    if previous_lesson
+                    else "\n- Đây là bài mở đầu của lộ trình này: hãy giới thiệu ngắn gọn bản đồ kiến thức tổng quan của track trước khi đi sâu."
+                )
+                curriculum_block = f"""
+Lộ trình học có hệ thống (Curriculum):
+- Track: {curriculum_lesson.get('track_name')} (Bài {curriculum_lesson.get('lesson_index')}/{curriculum_lesson.get('total_lessons')} — Cấp độ {curriculum_lesson.get('level')})
+- Mã bài: {curriculum_lesson.get('id')}
+- Chủ đề chính hôm nay (BẮT BUỘC bám sát): {curriculum_lesson.get('title')}
+- Trọng tâm kỹ thuật cần làm rõ: {curriculum_lesson.get('focus')}{bridge_note}
+"""
+            elif selected_seed_topic:
+                curriculum_block = f"\nChủ đề ưu tiên cho hôm nay: {selected_seed_topic}\n"
+            else:
+                curriculum_block = (
+                    "\nNgười học đã hoàn thành toàn bộ lộ trình cơ bản của Track này. "
+                    "Hãy thiết kế một bài **Level 4 (Advanced Production Case Study / Staff-level Deep Dive)** "
+                    "hoàn toàn mới, không trùng khái niệm với các bài đã học bên dưới.\n"
                 )
 
             system_msg = (
                 "Bạn là Principal Software Architect & Systems Engineer. "
-                "Bạn thiết kế nội dung chuyên sâu, rõ ràng về nguyên lý gốc (first-principles), "
-                "trade-offs thực tế trong production, không nói lý thuyết suông."
+                "Bạn dạy theo lộ trình có hệ thống (từ nguyên lý gốc đến trade-offs thực tế trong production), "
+                "biết móc nối bài cũ với bài mới để người nghe xây dựng mental model vững chắc."
             )
             brief = f"""
 Ngày phát sóng: {day_vn}, {date_str}
 Tập 2/3 — Chuyên đề: {ep2_cfg['theme']}
 Mô tả: {ep2_cfg['description']}
-Chủ đề gợi ý cho hôm nay: {selected_seed_topic}
-{weekly_context}
+{curriculum_block}{weekly_context}
 
-Các chủ đề đã phát gần đây (TUYỆT ĐỐI KHÔNG LẶP LẠI):
+Các chủ đề đã phát trước đây (TUYỆT ĐỐI KHÔNG LẶP LẠI NỘI DUNG CŨ):
 {avoid_str}
 """
             return system_msg, brief
@@ -237,11 +271,20 @@ Các chủ đề đã phát gần đây (TUYỆT ĐỐI KHÔNG LẶP LẠI):
         # Episode 3
         ep3_cfg = day_cfg["episode_3"]
         mode = ep3_cfg.get("mode", "english_workplace_and_relax")
-        priority_override = (
-            f"\nChủ đề ưu tiên người nghe đặt hàng cho hôm nay: {selected_seed_topic}\n"
-            if selected_seed_topic
-            else ""
-        )
+        priority_override = ""
+        if selected_seed_topic:
+            priority_override = f"\nChủ đề ưu tiên người nghe đặt hàng cho hôm nay: {selected_seed_topic}\n"
+        elif curriculum_lesson:
+            bridge_note = (
+                f"\n- Bài tiếng Anh liền trước cùng ngày: {previous_lesson.get('title')} (học ngày {previous_lesson.get('date')}) — có thể nhắc nhanh 1-2 cụm từ cũ để ôn tập."
+                if previous_lesson
+                else ""
+            )
+            priority_override = (
+                f"\nLộ trình Tiếng Anh Công Sở (Bài {curriculum_lesson.get('lesson_index')}/{curriculum_lesson.get('total_lessons')} — Level {curriculum_lesson.get('level')}):\n"
+                f"- Tình huống cụ thể hôm nay: {curriculum_lesson.get('title')}\n"
+                f"- Trọng tâm mẫu câu & sắc thái: {curriculum_lesson.get('focus')}{bridge_note}\n"
+            )
         if mode == "english_workplace_and_relax":
             system_msg = (
                 "Bạn là chuyên gia đào tạo tiếng Anh công sở cho Software Engineers (level B1-B2) "
@@ -292,6 +335,9 @@ Các chủ đề đã phát gần đây (tránh lặp lại):
         recent_topics: list[str] | None = None,
         selected_seed_topic: str = "",
         weekly_ep2_topics: list[str] | None = None,
+        curriculum_lesson: dict[str, Any] | None = None,
+        previous_lesson: dict[str, Any] | None = None,
+        spaced_rep_lesson: dict[str, Any] | None = None,
     ) -> EpisodeContent:
         """Run 3-step pipeline: 1) Outline -> 2) NotebookLM Source Doc -> 3) Multi-Section Dialogue."""
         recent_topics = recent_topics or []
@@ -310,6 +356,9 @@ Các chủ đề đã phát gần đây (tránh lặp lại):
             recent_topics=recent_topics,
             selected_seed_topic=selected_seed_topic,
             weekly_ep2_topics=weekly_ep2_topics,
+            curriculum_lesson=curriculum_lesson,
+            previous_lesson=previous_lesson,
+            spaced_rep_lesson=spaced_rep_lesson,
         )
 
         # STEP 1: Generate Outline
