@@ -219,8 +219,14 @@ class EdgeTTSRenderer:
         return section_wavs
 
 
+FALLBACK_GEMINI_TTS_MODELS = [
+    "gemini-3.8-flash-tts",
+    "gemini-3.8-flash-lite-tts",
+]
+
+
 class GeminiTTSRenderer:
-    """Gemini Multi-Speaker TTS renderer (chunks dialogue by 2-speaker groups, PCM -> WAV)."""
+    """Gemini Multi-Speaker TTS renderer with 2-model RPD rotation (20 RPD total) & 3 RPM pacing."""
 
     def __init__(
         self,
@@ -231,7 +237,9 @@ class GeminiTTSRenderer:
         self.api_key = api_key or os.getenv("GEMINI_API_KEY")
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY is required for gemini-tts.")
-        self.model_name = model_name or os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
+        primary = model_name or os.getenv("GEMINI_TTS_MODEL", FALLBACK_GEMINI_TTS_MODELS[0])
+        self.models: list[str] = [primary] + [m for m in FALLBACK_GEMINI_TTS_MODELS if m != primary]
+        self.model_idx = 0
         # speechConfig is only available on the v1beta Gemini API endpoint
         self.client = genai.Client(
             api_key=self.api_key,
@@ -243,9 +251,13 @@ class GeminiTTSRenderer:
             "Andrew": hosts_cfg["andrew"].get("gemini_voice", "Puck"),
             "Ava": hosts_cfg["ava"].get("gemini_voice", "Kore"),
         }
-        # Free Tier is 3 RPM -> enforce >= 21s between request starts to avoid 429
+        # Free Tier is 3 RPM -> enforce >= 21s between request starts to avoid RPM 429
         self.min_interval_sec = float(os.getenv("GEMINI_TTS_MIN_INTERVAL_SEC", "21"))
         self._last_request_ts: float = 0.0
+
+    @property
+    def current_model(self) -> str:
+        return self.models[self.model_idx]
 
     def _wait_for_rpm_slot(self) -> None:
         if self._last_request_ts <= 0:
@@ -256,24 +268,16 @@ class GeminiTTSRenderer:
             logger.info("Pacing Gemini TTS (3 RPM Free Tier): waiting %.1fs...", sleep_sec)
             time.sleep(sleep_sec)
 
-    @retry(
-        reraise=True,
-        stop=stop_after_attempt(5),
-        wait=wait_exponential(multiplier=3, min=20, max=65),
-    )
     def _synthesize_chunk(
         self,
         chunk_turns: list[tuple[str, str, str]],
         out_wav_path: Path,
         sample_rate: int = 24000,
     ) -> None:
-        self._wait_for_rpm_slot()
-        self._last_request_ts = time.monotonic()
         # Determine the 2 speakers in this chunk (Gemini multi-speaker supports 2 speakers per call)
         speakers = sorted({spk for spk, _, _ in chunk_turns})
         lang = chunk_turns[0][1]
         if len(speakers) == 1:
-            # Add partner speaker to keep multi-speaker config valid
             partner = "Linh" if speakers[0] == "Minh" else ("Minh" if lang == "vi" else ("Ava" if speakers[0] == "Andrew" else "Andrew"))
             speakers.append(partner)
 
@@ -305,18 +309,64 @@ class GeminiTTSRenderer:
             for spk in speakers[:2]
         ]
 
-        response = self.client.models.generate_content(
-            model=self.model_name,
-            contents=[types.Content(role="user", parts=parts)],
-            config=types.GenerateContentConfig(
-                response_modalities=["AUDIO"],
-                speech_config=types.SpeechConfig(
-                    multi_speaker_voice_config=types.MultiSpeakerVoiceConfig(
-                        speaker_voice_configs=speaker_configs
-                    )
-                ),
+        config = types.GenerateContentConfig(
+            response_modalities=["AUDIO"],
+            speech_config=types.SpeechConfig(
+                multi_speaker_voice_config=types.MultiSpeakerVoiceConfig(
+                    speaker_voice_configs=speaker_configs
+                )
             ),
         )
+
+        # Try current model; rotate immediately on daily RPD exhaustion or 404, retry on RPM 429
+        response = None
+        last_err: Exception | None = None
+        for attempt in range(6):
+            self._wait_for_rpm_slot()
+            model_name = self.current_model
+            self._last_request_ts = time.monotonic()
+            try:
+                response = self.client.models.generate_content(
+                    model=model_name,
+                    contents=[types.Content(role="user", parts=parts)],
+                    config=config,
+                )
+                break
+            except Exception as exc:
+                last_err = exc
+                err_str = str(exc)
+                is_daily_limit = "PerDay" in err_str or "per day" in err_str.lower()
+                is_not_found = "404" in err_str or "NOT_FOUND" in err_str
+                is_rate_limit = "429" in err_str or "RESOURCE_EXHAUSTED" in err_str
+
+                if (is_daily_limit or is_not_found) and self.model_idx + 1 < len(self.models):
+                    self.model_idx += 1
+                    self._last_request_ts = 0.0  # Fresh model has its own RPM bucket
+                    logger.warning(
+                        "Gemini TTS model '%s' exhausted/unavailable -> rotating to '%s'!",
+                        model_name,
+                        self.current_model,
+                    )
+                    continue
+
+                if is_rate_limit and not is_daily_limit and attempt < 5:
+                    # Wait for RPM window to clear
+                    wait_sec = 22.0 + attempt * 5.0
+                    logger.warning(
+                        "Gemini TTS '%s' hit RPM limit (attempt %d/5). Waiting %.0fs...",
+                        model_name,
+                        attempt + 1,
+                        wait_sec,
+                    )
+                    time.sleep(wait_sec)
+                    self._last_request_ts = 0.0
+                    continue
+
+                # If daily limit and no more models left, or non-retryable error -> abort to edge-tts fallback
+                raise
+
+        if response is None:
+            raise last_err or RuntimeError("Gemini TTS failed after retries.")
 
         audio_bytes = None
         for cand in response.candidates or []:
@@ -353,7 +403,7 @@ class GeminiTTSRenderer:
                 if not clean_text:
                     continue
                 words = len(clean_text.split())
-                if current_chunk and (turn.lang != current_lang or current_words + words > 650):
+                if current_chunk and (turn.lang != current_lang or current_words + words > 750):
                     chunks.append(current_chunk)
                     current_chunk = []
                     current_words = 0
