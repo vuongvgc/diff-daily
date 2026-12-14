@@ -7,6 +7,7 @@ import json
 import logging
 import mimetypes
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -14,12 +15,29 @@ from google.auth.transport.requests import Request
 from google.oauth2 import service_account
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
-from tenacity import retry, stop_after_attempt, wait_exponential
+from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
 
 logger = logging.getLogger(__name__)
 
 DRIVE_SCOPES = ["https://www.googleapis.com/auth/drive.file"]
+
+
+def _is_retryable_http_error(exc: BaseException) -> bool:
+    if isinstance(exc, HttpError):
+        return exc.resp.status in (429, 500, 502, 503, 504)
+    return True
+
+
+def _extract_folder_id(raw: str | None) -> str:
+    if not raw:
+        return ""
+    val = raw.strip()
+    m = re.search(r"/folders/([a-zA-Z0-9_-]+)", val)
+    if m:
+        return m.group(1)
+    return val.split("?")[0].strip()
 
 
 @dataclass
@@ -33,9 +51,7 @@ class GoogleDriveUploader:
     """Uploads episode .mp3 and .md files into a structured YYYY-MM-DD folder in Google Drive."""
 
     def __init__(self, root_folder_id: str | None = None) -> None:
-        self.root_folder_id = root_folder_id or os.getenv("GDRIVE_FOLDER_ID")
-        if not self.root_folder_id:
-            raise ValueError("GDRIVE_FOLDER_ID is required for Google Drive upload.")
+        self.root_folder_id = _extract_folder_id(root_folder_id or os.getenv("GDRIVE_FOLDER_ID"))
         self.creds = self._build_credentials()
         self.service = build("drive", "v3", credentials=self.creds, cache_discovery=False)
 
@@ -74,15 +90,17 @@ class GoogleDriveUploader:
         reraise=True,
         stop=stop_after_attempt(4),
         wait=wait_exponential(multiplier=1.5, min=2, max=20),
+        retry=retry_if_exception(_is_retryable_http_error),
     )
     def get_or_create_folder(self, folder_name: str, parent_id: str | None = None) -> tuple[str, str]:
-        """Find an existing subfolder by name under parent_id, or create it. Returns (id, webViewLink)."""
-        parent = parent_id or self.root_folder_id
+        """Find an existing subfolder by name under parent_id (or My Drive root), or create it."""
+        parent = parent_id if parent_id is not None else self.root_folder_id
         escaped_name = folder_name.replace("'", "\\'")
+        parent_clause = f"'{parent}' in parents and " if parent else ""
         query = (
             f"name = '{escaped_name}' and "
             f"mimeType = 'application/vnd.google-apps.folder' and "
-            f"'{parent}' in parents and trashed = false"
+            f"{parent_clause}trashed = false"
         )
         res = (
             self.service.files()
@@ -99,11 +117,12 @@ class GoogleDriveUploader:
         if files:
             return files[0]["id"], files[0].get("webViewLink", "")
 
-        metadata = {
+        metadata: dict = {
             "name": folder_name,
             "mimeType": "application/vnd.google-apps.folder",
-            "parents": [parent],
         }
+        if parent:
+            metadata["parents"] = [parent]
         created = (
             self.service.files()
             .create(
@@ -115,6 +134,32 @@ class GoogleDriveUploader:
         )
         logger.info("Created Google Drive folder '%s' (id=%s)", folder_name, created["id"])
         return created["id"], created.get("webViewLink", "")
+
+    def _resolve_accessible_root_folder(self) -> str:
+        """Ensure root_folder_id is accessible; if 404 (e.g. manually created folder under drive.file scope),
+        auto-create/reuse an app-owned 'cron-cast' folder in My Drive root."""
+        if self.root_folder_id:
+            try:
+                self.service.files().get(
+                    fileId=self.root_folder_id,
+                    fields="id, name",
+                    supportsAllDrives=True,
+                ).execute()
+                return self.root_folder_id
+            except HttpError as exc:
+                if exc.resp.status == 404:
+                    logger.warning(
+                        "Configured GDRIVE_FOLDER_ID '%s' is not accessible under drive.file scope (404). "
+                        "Auto-creating/reusing app-owned 'cron-cast' folder in My Drive root.",
+                        self.root_folder_id,
+                    )
+                else:
+                    raise
+
+        app_root_id, app_root_link = self.get_or_create_folder("cron-cast", parent_id="")
+        logger.info("Using app-owned root folder 'cron-cast' (id=%s, link=%s)", app_root_id, app_root_link)
+        self.root_folder_id = app_root_id
+        return app_root_id
 
     @retry(
         reraise=True,
@@ -199,7 +244,8 @@ class GoogleDriveUploader:
         files_to_upload: list[Path],
     ) -> tuple[str, list[UploadedFileInfo]]:
         """Create/reuse YYYY-MM-DD folder in Drive and upload all episode MP3 + MD files."""
-        daily_folder_id, folder_link = self.get_or_create_folder(date_str)
+        root_id = self._resolve_accessible_root_folder()
+        daily_folder_id, folder_link = self.get_or_create_folder(date_str, parent_id=root_id)
         uploaded: list[UploadedFileInfo] = []
         for fpath in sorted(files_to_upload):
             info = self.upload_or_update_file(fpath, folder_id=daily_folder_id)
