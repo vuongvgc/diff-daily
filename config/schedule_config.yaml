@@ -13,11 +13,13 @@ podcast:
       role: "Host A - Senior Architect, điềm tĩnh, tư duy hệ thống, giải thích bản chất từ tổng quan xuống chi tiết"
       edge_voice: "vi-VN-NamMinhNeural"
       gemini_voice: "Charon"
+      vieneu_voice: "Hải Đăng"
     linh:
       name: "Linh"
       role: "Host B - Staff Engineer, nhanh nhạy, đặt câu hỏi phản biện thực tế, liên hệ ví dụ đời thường và pha chút hài hước tự nhiên"
       edge_voice: "vi-VN-HoaiMyNeural"
       gemini_voice: "Aoede"
+      vieneu_voice: "Trúc Ly"
     andrew:
       name: "Andrew"
       role: "Native English Male Speaker (slow, clear B1-B2 software engineering dialogue)"

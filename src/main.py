@@ -312,7 +312,7 @@ def parse_args() -> argparse.Namespace:
         help="Episode number (1, 2, 3) or 'all'",
     )
     gen_p.add_argument("--date", type=str, default=None, help="Override date (YYYY-MM-DD)")
-    gen_p.add_argument("--tts-engine", type=str, default=None, choices=["edge", "gemini"])
+    gen_p.add_argument("--tts-engine", type=str, default=None, choices=["vieneu", "gemini", "edge"])
     gen_p.add_argument("--skip-audio", action="store_true", help="Only generate NotebookLM .md docs")
     gen_p.add_argument("--output-dir", type=Path, default=Path(os.getenv("OUTPUT_DIR", "output")))
 
@@ -326,7 +326,7 @@ def parse_args() -> argparse.Namespace:
     # run-all (convenience for local runs)
     all_p = sub.add_parser("run-all", help="Generate all 3 episodes and upload to Google Drive")
     all_p.add_argument("--date", type=str, default=None, help="Override date (YYYY-MM-DD)")
-    all_p.add_argument("--tts-engine", type=str, default=None, choices=["edge", "gemini"])
+    all_p.add_argument("--tts-engine", type=str, default=None, choices=["vieneu", "gemini", "edge"])
     all_p.add_argument("--skip-audio", action="store_true")
     all_p.add_argument("--skip-drive", action="store_true")
     all_p.add_argument("--output-dir", type=Path, default=Path(os.getenv("OUTPUT_DIR", "output")))

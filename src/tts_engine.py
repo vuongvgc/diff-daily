@@ -1,4 +1,4 @@
-"""Pluggable TTS engine (edge-tts & Gemini Multi-Speaker TTS) + FFmpeg post-processing."""
+"""Pluggable TTS engine (VieNeu-TTS Hybrid, Gemini Multi-Speaker TTS, edge-tts) + FFmpeg post-processing."""
 
 from __future__ import annotations
 
@@ -213,6 +213,113 @@ class EdgeTTSRenderer:
             for raw_mp3, std_wav in sec_pairs:
                 if raw_mp3.exists() and raw_mp3.stat().st_size > 0:
                     _convert_to_standard_wav(raw_mp3, std_wav, sample_rate=sample_rate)
+                    wavs.append(std_wav)
+            if wavs:
+                section_wavs.append(wavs)
+        return section_wavs
+
+
+class VieNeuTTSRenderer:
+    """Hybrid TTS renderer: VieNeu-TTS v3 Turbo (48kHz local ONNX) for Vietnamese turns
+    + edge-tts native US English (Andrew/Ava) for English turns & embedded English phrases."""
+
+    def __init__(self, hosts_cfg: dict[str, Any], max_concurrency: int = 4) -> None:
+        self.vieneu_voice_map = {
+            "Minh": hosts_cfg["minh"].get("vieneu_voice", "Hải Đăng"),
+            "Linh": hosts_cfg["linh"].get("vieneu_voice", "Trúc Ly"),
+        }
+        self.edge_en_renderer = EdgeTTSRenderer(hosts_cfg=hosts_cfg, max_concurrency=max_concurrency)
+
+    def _render_vietnamese_batch(
+        self,
+        vi_jobs: list[tuple[str, str, Path]],
+    ) -> None:
+        """Render all Vietnamese segments sequentially using a single warm VieNeu-TTS v3turbo instance."""
+        if not vi_jobs:
+            return
+        import numpy as np
+        import soundfile as sf
+        from vieneu import Vieneu
+
+        mode = os.getenv("VIENEU_MODE", "v3turbo").strip() or "v3turbo"
+        logger.info("Loading VieNeu-TTS (mode=%s) for %d Vietnamese segments...", mode, len(vi_jobs))
+        tts = Vieneu(mode=mode)
+        sr = int(getattr(tts, "sample_rate", 48000))
+        try:
+            for idx, (text, voice, raw_wav_path) in enumerate(vi_jobs, 1):
+                audio = tts.infer(text=text, voice=voice)
+                sf.write(str(raw_wav_path), np.asarray(audio, dtype=np.float32), sr)
+                if idx % 10 == 0 or idx == len(vi_jobs):
+                    logger.info("VieNeu-TTS rendered %d/%d Vietnamese segments...", idx, len(vi_jobs))
+        finally:
+            try:
+                tts.close()
+            except Exception:
+                pass
+
+    async def render_turns(
+        self,
+        episode: EpisodeContent,
+        work_dir: Path,
+        sample_rate: int = 24000,
+    ) -> list[list[Path]]:
+        """Render Vietnamese segments via VieNeu-TTS and English segments via native edge-tts."""
+        vi_jobs: list[tuple[str, str, Path]] = []
+        en_tasks = []
+        plan: list[list[tuple[Path, Path]]] = []
+
+        for s_idx, section in enumerate(episode.sections):
+            sec_pairs: list[tuple[Path, Path]] = []
+            for t_idx, turn in enumerate(section.turns):
+                sub_segments = split_embedded_english(turn.text, turn.lang)
+                for sub_idx, (seg_text, seg_lang) in enumerate(sub_segments):
+                    clean_text = normalize_for_tts(seg_text, lang=seg_lang)
+                    if not clean_text:
+                        continue
+
+                    is_english = seg_lang == "en" or turn.speaker in ("Andrew", "Ava")
+                    std_wav = work_dir / f"vn_s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}.wav"
+
+                    if is_english:
+                        eff_speaker = (
+                            turn.speaker
+                            if turn.speaker in ("Andrew", "Ava")
+                            else ("Andrew" if turn.speaker == "Minh" else "Ava")
+                        )
+                        voice = self.edge_en_renderer.voice_map.get(eff_speaker, self.edge_en_renderer.voice_map["Andrew"])
+                        rate = self.edge_en_renderer.rate_map.get(eff_speaker, "-6%")
+                        raw_en = work_dir / f"vn_s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}_en.mp3"
+                        sec_pairs.append((raw_en, std_wav))
+                        en_tasks.append(self.edge_en_renderer._synthesize_one(clean_text, voice, rate, raw_en))
+                    else:
+                        voice = self.vieneu_voice_map.get(turn.speaker, self.vieneu_voice_map["Minh"])
+                        raw_vi = work_dir / f"vn_s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}_vi.raw.wav"
+                        sec_pairs.append((raw_vi, std_wav))
+                        vi_jobs.append((clean_text, voice, raw_vi))
+            plan.append(sec_pairs)
+
+        logger.info(
+            "[Ep %d] Rendering hybrid audio: %d Vietnamese segments (VieNeu-TTS) + %d English segments (edge-tts)...",
+            episode.episode_num,
+            len(vi_jobs),
+            len(en_tasks),
+        )
+
+        # Run English edge-tts async tasks concurrently with local VieNeu-TTS CPU thread
+        coros = []
+        if en_tasks:
+            coros.append(asyncio.gather(*en_tasks))
+        if vi_jobs:
+            coros.append(asyncio.to_thread(self._render_vietnamese_batch, vi_jobs))
+        if coros:
+            await asyncio.gather(*coros)
+
+        section_wavs: list[list[Path]] = []
+        for sec_pairs in plan:
+            wavs: list[Path] = []
+            for raw_file, std_wav in sec_pairs:
+                if raw_file.exists() and raw_file.stat().st_size > 0:
+                    _convert_to_standard_wav(raw_file, std_wav, sample_rate=sample_rate)
                     wavs.append(std_wav)
             if wavs:
                 section_wavs.append(wavs)
@@ -451,7 +558,7 @@ async def build_episode_audio(
     section_pause_ms = int(audio_cfg.get("section_pause_ms", 800))
     loudnorm_filter = str(audio_cfg.get("loudnorm_filter", "loudnorm=I=-16:TP=-1.5:LRA=7"))
 
-    chosen_engine = (engine or os.getenv("TTS_ENGINE", "edge")).strip().lower()
+    chosen_engine = (engine or os.getenv("TTS_ENGINE", "vieneu")).strip().lower()
     output_mp3_path.parent.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(prefix=f"croncast_ep{episode.episode_num}_") as tmp:
@@ -459,7 +566,25 @@ async def build_episode_audio(
         section_wavs: list[list[Path]] = []
         engine_used = chosen_engine
 
-        if chosen_engine == "gemini":
+        if chosen_engine == "vieneu":
+            try:
+                engine_used = "vieneu (hybrid)"
+                vieneu_renderer = VieNeuTTSRenderer(hosts_cfg=hosts_cfg)
+                section_wavs = await vieneu_renderer.render_turns(
+                    episode, work_dir, sample_rate=sample_rate
+                )
+            except Exception as exc:
+                logger.warning(
+                    "[Ep %d] VieNeu-TTS failed (%s). Falling back automatically to edge-tts!",
+                    episode.episode_num,
+                    exc,
+                )
+                engine_used = "edge (fallback)"
+                edge_renderer = EdgeTTSRenderer(hosts_cfg=hosts_cfg)
+                section_wavs = await edge_renderer.render_turns(
+                    episode, work_dir, sample_rate=sample_rate
+                )
+        elif chosen_engine == "gemini":
             try:
                 gemini_renderer = GeminiTTSRenderer(hosts_cfg=hosts_cfg)
                 section_wavs = await asyncio.to_thread(
