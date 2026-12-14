@@ -1,3 +1,18 @@
 {
-  "completed_lessons": []
+  "completed_lessons": [
+    {
+      "lesson_id": "arch-01",
+      "track_id": "arch",
+      "date": "2026-12-14",
+      "title": "Coupling, Cohesion & ranh giới Module trong hệ thống phần mềm",
+      "episode_num": 2
+    },
+    {
+      "lesson_id": "eng-mon-01",
+      "track_id": "eng-standup",
+      "date": "2026-12-14",
+      "title": "Báo cáo tiến độ Standup ngắn gọn & nêu rõ Blocker",
+      "episode_num": 3
+    }
+  ]
 }

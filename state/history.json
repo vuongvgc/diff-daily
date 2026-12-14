@@ -1,3 +1,25 @@
 {
-  "episodes": []
+  "episodes": [
+    {
+      "date": "2026-12-14",
+      "episode_num": 1,
+      "day_name": "Monday",
+      "title": "Cron-Cast Morning: Cloudflare Infire & Rust, Hạ Tầng GTA VI, Và Kỷ Lục Của Mourinho Tại Real Madrid",
+      "topic": "Bản tin tổng hợp công nghệ, hạ tầng phần mềm, kinh tế vĩ mô và bóng đá đỉnh cao ngày 14/12/2026"
+    },
+    {
+      "date": "2026-12-14",
+      "episode_num": 2,
+      "day_name": "Monday",
+      "title": "Tập 1: Coupling, Cohesion & Ranh Giới Module - Tại Sao Hệ Thống Lại Thối Rữa?",
+      "topic": "Coupling, Cohesion & Ranh giới Module trong hệ thống phần mềm"
+    },
+    {
+      "date": "2026-12-14",
+      "episode_num": 3,
+      "day_name": "Monday",
+      "title": "Tập 3: Daily Standup Không Góc Chết & Thảm Họa Deploy Ngày Thứ Hai",
+      "topic": "Báo cáo tiến độ Daily Standup, xử lý Blocker khéo léo và câu chuyện Monday deploy"
+    }
+  ]
 }
