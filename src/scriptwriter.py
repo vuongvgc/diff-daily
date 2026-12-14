@@ -73,11 +73,11 @@ class EpisodeContent:
     metadata: dict[str, Any] = field(default_factory=dict)
 
 
-DEFAULT_GEMINI_MODEL = "gemini-flash-latest"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 FALLBACK_GEMINI_MODELS = [
-    "gemini-flash-latest",
     "gemini-3.5-flash-lite",
     "gemini-3.5-flash",
+    "gemini-flash-latest",
 ]
 
 

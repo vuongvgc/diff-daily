@@ -60,7 +60,7 @@ jobs:
       - name: Generate Episode ${{ matrix.episode }} (MD + MP3)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts' }}
           TTS_ENGINE: ${{ inputs.tts_engine || vars.TTS_ENGINE || 'edge' }}
           TIMEZONE: "Asia/Ho_Chi_Minh"
