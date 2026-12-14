@@ -80,6 +80,7 @@ class EpisodeContent:
 
 
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+DEEP_DIVE_GEMINI_MODEL = "gemini-3.6-flash"
 FALLBACK_GEMINI_MODELS = [
     "gemini-3.5-flash-lite",
     "gemini-3.5-flash",
@@ -98,7 +99,9 @@ class ScriptWriter:
         self.api_key = api_key or os.getenv("GEMINI_API_KEY")
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY is required.")
-        self.model_name = model_name or os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
+        self.default_model = model_name or os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
+        self.ep2_model = os.getenv("GEMINI_EP2_MODEL", DEEP_DIVE_GEMINI_MODEL)
+        self.model_name = self.default_model
         self.client = genai.Client(api_key=self.api_key)
 
     def _candidate_models(self) -> list[str]:
@@ -119,7 +122,9 @@ class ScriptWriter:
         config: types.GenerateContentConfig,
     ) -> Any:
         last_err: Exception | None = None
-        for model in self._candidate_models():
+        candidates = self._candidate_models()
+        for idx, model in enumerate(candidates):
+            has_next = idx < len(candidates) - 1
             try:
                 resp = self.client.models.generate_content(
                     model=model,
@@ -136,8 +141,16 @@ class ScriptWriter:
                     logger.warning("Gemini model '%s' not available (404), trying next fallback...", model)
                     last_err = exc
                     continue
+                if has_next and ("429" in err_str or "RESOURCE_EXHAUSTED" in err_str):
+                    logger.warning(
+                        "Gemini model '%s' hit rate/daily quota (429), switching to fallback '%s'...",
+                        model,
+                        candidates[idx + 1],
+                    )
+                    last_err = exc
+                    continue
                 raise
-        raise last_err or RuntimeError("All candidate Gemini models failed with 404.")
+        raise last_err or RuntimeError("All candidate Gemini models failed.")
 
     def _call_gemini_structured(
         self,
@@ -381,6 +394,10 @@ Các chủ đề đã phát gần đây (tránh lặp lại):
         podcast_cfg = schedule_cfg["podcast"]
         sections_count = int(podcast_cfg.get("sections_per_episode", 5))
 
+        # Route Episode 2 (technical deep dive) to stronger model with automatic fallback to flash-lite
+        self.model_name = self.ep2_model if episode_num == 2 else self.default_model
+        logger.info("[Ep %d] Active Gemini model: %s", episode_num, self.model_name)
+
         system_msg, brief = self._build_episode_brief_prompt(
             episode_num=episode_num,
             now=now,
@@ -608,5 +625,6 @@ Tài liệu tham khảo chi tiết (dùng làm nền kiến thức chuẩn xác 
                 "summary_bullets": outline.summary_bullets,
                 "word_count": total_words,
                 "sections_count": len(generated_sections),
+                "llm_model_used": self.model_name,
             },
         )
