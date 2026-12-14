@@ -137,6 +137,16 @@ async def run_generate(
                 else:
                     logger.info("[Ep 2] Track %s completed all predefined lessons -> Level 4 deep dive.", day_name)
 
+            # Ground Wednesday's Salesforce Enterprise Architecture & Agentforce episode with fresh Salesforce Blog RSS
+            if day_name == "Wednesday" and "salesforce" in cfg.get("rss_feeds", {}):
+                sf_items = await fetch_news_for_categories(
+                    rss_config=cfg["rss_feeds"],
+                    categories=["salesforce"],
+                    max_age_hours=168,
+                )
+                if sf_items:
+                    news_digest = format_news_digest(sf_items, max_items_per_cat=10)
+
         elif ep_num == 3:
             if queued_item:
                 selected_seed_topic = queued_item["topic"]

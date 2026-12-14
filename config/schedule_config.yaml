@@ -86,9 +86,20 @@ rss_feeds:
     - name: "Stripe Blog"
       url: "https://stripe.com/blog/feed.rss"
       max_items: 3
-    - name: "Salesforce Developers Blog"
-      url: "https://developer.salesforce.com/blogs/feed"
+
+  salesforce:
+    - name: "Salesforce Architects"
+      url: "https://www.salesforce.com/blog/category/architects/feed/"
+      max_items: 4
+    - name: "Salesforce Agentic AI"
+      url: "https://www.salesforce.com/blog/category/agentic-ai/feed/"
+      max_items: 4
+    - name: "Salesforce AI Research"
+      url: "https://www.salesforce.com/blog/category/ai-research/feed/"
       max_items: 3
+    - name: "Salesforce Recent Stories"
+      url: "https://www.salesforce.com/blog/feed/"
+      max_items: 4
 
   world_economy:
     - name: "BBC Business"
@@ -118,7 +129,7 @@ rss_feeds:
 # Episode 1 is fixed daily (24h News & Tech Pulse)
 episode_1_daily:
   title_prefix: "Tin Nóng 24h & Nhịp Đập Công Nghệ"
-  categories: ["tech_ai", "software_engineering", "world_economy", "football"]
+  categories: ["tech_ai", "software_engineering", "salesforce", "world_economy", "football"]
   max_age_hours: 36
   instructions: >
     Chọn lọc 5 đến 7 tin đắt giá và có tác động thực tế nhất trong 24 giờ qua

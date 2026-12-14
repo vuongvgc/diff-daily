@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-14 15:27 ICT",
+  "generated_at": "2026-12-14 15:35 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -15,7 +15,7 @@ window.__DASHBOARD_DATA__ = {
     "ep3_percent": 5,
     "queue_count": 0,
     "episodes_generated": 3,
-    "rss_count": 21
+    "rss_count": 24
   },
   "weekly_schedule": [
     {
@@ -26,6 +26,7 @@ window.__DASHBOARD_DATA__ = {
         "categories": [
           "tech_ai",
           "software_engineering",
+          "salesforce",
           "world_economy",
           "football"
         ]
@@ -74,6 +75,7 @@ window.__DASHBOARD_DATA__ = {
         "categories": [
           "tech_ai",
           "software_engineering",
+          "salesforce",
           "world_economy",
           "football"
         ]
@@ -122,6 +124,7 @@ window.__DASHBOARD_DATA__ = {
         "categories": [
           "tech_ai",
           "software_engineering",
+          "salesforce",
           "world_economy",
           "football"
         ]
@@ -170,6 +173,7 @@ window.__DASHBOARD_DATA__ = {
         "categories": [
           "tech_ai",
           "software_engineering",
+          "salesforce",
           "world_economy",
           "football"
         ]
@@ -218,6 +222,7 @@ window.__DASHBOARD_DATA__ = {
         "categories": [
           "tech_ai",
           "software_engineering",
+          "salesforce",
           "world_economy",
           "football"
         ]
@@ -266,6 +271,7 @@ window.__DASHBOARD_DATA__ = {
         "categories": [
           "tech_ai",
           "software_engineering",
+          "salesforce",
           "world_economy",
           "football"
         ]
@@ -298,6 +304,7 @@ window.__DASHBOARD_DATA__ = {
         "categories": [
           "tech_ai",
           "software_engineering",
+          "salesforce",
           "world_economy",
           "football"
         ]
@@ -1493,11 +1500,32 @@ window.__DASHBOARD_DATA__ = {
           "name": "Stripe Blog",
           "url": "https://stripe.com/blog/feed.rss",
           "max_items": 3
+        }
+      ]
+    },
+    {
+      "key": "salesforce",
+      "label": "salesforce",
+      "feeds": [
+        {
+          "name": "Salesforce Architects",
+          "url": "https://www.salesforce.com/blog/category/architects/feed/",
+          "max_items": 4
         },
         {
-          "name": "Salesforce Developers Blog",
-          "url": "https://developer.salesforce.com/blogs/feed",
+          "name": "Salesforce Agentic AI",
+          "url": "https://www.salesforce.com/blog/category/agentic-ai/feed/",
+          "max_items": 4
+        },
+        {
+          "name": "Salesforce AI Research",
+          "url": "https://www.salesforce.com/blog/category/ai-research/feed/",
           "max_items": 3
+        },
+        {
+          "name": "Salesforce Recent Stories",
+          "url": "https://www.salesforce.com/blog/feed/",
+          "max_items": 4
         }
       ]
     },

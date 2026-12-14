@@ -284,11 +284,16 @@ Lộ trình học có hệ thống (Curriculum):
                 "Bạn dạy theo lộ trình có hệ thống (từ nguyên lý gốc đến trade-offs thực tế trong production), "
                 "biết móc nối bài cũ với bài mới để người nghe xây dựng mental model vững chắc."
             )
+            rss_grounding = (
+                f"\nCác bài viết mới nhất từ blog chuyên ngành (chọn 2-4 URL liên quan nhất đưa vào `selected_urls` để tải toàn văn và lồng ghép ví dụ thực tế mới nhất vào bài):\n{news_digest}\n"
+                if news_digest
+                else ""
+            )
             brief = f"""
 Ngày phát sóng: {day_vn}, {date_str}
 Tập 2/3 — Chuyên đề: {ep2_cfg['theme']}
 Mô tả: {ep2_cfg['description']}
-{curriculum_block}{weekly_context}
+{curriculum_block}{weekly_context}{rss_grounding}
 
 Các chủ đề đã phát trước đây (TUYỆT ĐỐI KHÔNG LẶP LẠI NỘI DUNG CŨ):
 {avoid_str}
