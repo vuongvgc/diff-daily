@@ -10,6 +10,9 @@
 # queue:
 #   - topic: "Salesforce Flow vs Apex Trigger: Khi nào nên dùng cái nào ở quy mô Enterprise?"
 #     notes: "Phân tích rõ governor limits, maintainability và hiệu năng khi bulk insert 100k records"
+#     urls:
+#       - "https://developer.salesforce.com/blogs/..."
+#       - "https://www.youtube.com/watch?v=..."
 #   - "Redis Distributed Lock (Redlock) và các tranh cãi kinh điển trong hệ thống phân tán"
 
 queue: []

@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-14 14:25 ICT",
+  "generated_at": "2026-12-14 15:17 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -15,7 +15,7 @@ window.__DASHBOARD_DATA__ = {
     "ep3_percent": 5,
     "queue_count": 0,
     "episodes_generated": 3,
-    "rss_count": 18
+    "rss_count": 21
   },
   "weekly_schedule": [
     {
@@ -1429,6 +1429,11 @@ window.__DASHBOARD_DATA__ = {
           "max_items": 8
         },
         {
+          "name": "Simon Willison's Weblog",
+          "url": "https://simonwillison.net/atom/everything/",
+          "max_items": 5
+        },
+        {
           "name": "TechCrunch AI",
           "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
           "max_items": 6
@@ -1436,7 +1441,7 @@ window.__DASHBOARD_DATA__ = {
         {
           "name": "The Verge Tech",
           "url": "https://www.theverge.com/rss/index.xml",
-          "max_items": 6
+          "max_items": 5
         },
         {
           "name": "Ars Technica",
@@ -1465,16 +1470,6 @@ window.__DASHBOARD_DATA__ = {
           "max_items": 5
         },
         {
-          "name": "ByteByteGo / High Scalability",
-          "url": "https://highscalability.com/rss/",
-          "max_items": 4
-        },
-        {
-          "name": "Martin Fowler",
-          "url": "https://martinfowler.com/feed.atom",
-          "max_items": 3
-        },
-        {
           "name": "Cloudflare Blog",
           "url": "https://blog.cloudflare.com/rss/",
           "max_items": 4
@@ -1483,6 +1478,26 @@ window.__DASHBOARD_DATA__ = {
           "name": "GitHub Blog Engineering",
           "url": "https://github.blog/engineering/feed/",
           "max_items": 4
+        },
+        {
+          "name": "Martin Fowler",
+          "url": "https://martinfowler.com/feed.atom",
+          "max_items": 3
+        },
+        {
+          "name": "Netflix TechBlog",
+          "url": "https://netflixtechblog.com/feed",
+          "max_items": 3
+        },
+        {
+          "name": "Stripe Blog",
+          "url": "https://stripe.com/blog/feed.rss",
+          "max_items": 3
+        },
+        {
+          "name": "Salesforce Developers Blog",
+          "url": "https://developer.salesforce.com/blogs/feed",
+          "max_items": 3
         }
       ]
     },

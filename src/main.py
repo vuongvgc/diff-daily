@@ -28,7 +28,12 @@ from src.config_loader import (
     save_history_entry,
 )
 from src.drive_uploader import GoogleDriveUploader
-from src.fetcher import fetch_news_for_categories, format_news_digest
+from src.fetcher import (
+    fetch_news_for_categories,
+    fetch_urls_content,
+    format_extracted_documents,
+    format_news_digest,
+)
 from src.scriptwriter import ScriptWriter
 from src.tts_engine import build_episode_audio
 
@@ -82,6 +87,15 @@ async def run_generate(
         spaced_rep_lesson: dict | None = None
         recent_topics = get_recent_topics(episode_num=ep_num, day_name=day_name, limit=30)
         queued_item = peek_topic_queue(episode_num=ep_num) if ep_num in (2, 3) else None
+        extra_reference_docs = ""
+        if queued_item and queued_item.get("urls"):
+            logger.info("[Ep %d] Fetching %d user-provided reference URLs from topic_queue...", ep_num, len(queued_item["urls"]))
+            user_docs = await fetch_urls_content(
+                queued_item["urls"],
+                max_chars_per_url=4500,
+                max_urls=5,
+            )
+            extra_reference_docs = format_extracted_documents(user_docs)
 
         if ep_num == 1:
             ep1_cfg = cfg["episode_1_daily"]
@@ -151,7 +165,7 @@ async def run_generate(
                 )
                 news_digest = format_news_digest(items)
 
-        content = writer.generate_episode(
+        content = await writer.generate_episode(
             episode_num=ep_num,
             now=now,
             schedule_cfg=cfg,
@@ -162,6 +176,7 @@ async def run_generate(
             curriculum_lesson=curriculum_lesson,
             previous_lesson=previous_lesson,
             spaced_rep_lesson=spaced_rep_lesson,
+            extra_reference_docs=extra_reference_docs,
         )
 
         # Clean, sortable filenames for Google Drive & NotebookLM

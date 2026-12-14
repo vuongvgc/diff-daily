@@ -128,12 +128,20 @@ def pick_rotated_seed_topic(
 
 def _normalize_queue_item(raw: Any) -> dict[str, Any] | None:
     if isinstance(raw, str) and raw.strip():
-        return {"topic": raw.strip(), "notes": "", "episode": 2}
+        return {"topic": raw.strip(), "notes": "", "episode": 2, "urls": []}
     if isinstance(raw, dict) and str(raw.get("topic", "")).strip():
+        raw_urls = raw.get("urls") or raw.get("url") or []
+        if isinstance(raw_urls, str):
+            urls = [raw_urls.strip()] if raw_urls.strip() else []
+        elif isinstance(raw_urls, list):
+            urls = [str(u).strip() for u in raw_urls if str(u).strip()]
+        else:
+            urls = []
         return {
             "topic": str(raw["topic"]).strip(),
             "notes": str(raw.get("notes", "")).strip(),
             "episode": int(raw.get("episode", 2)),
+            "urls": urls,
         }
     return None
 

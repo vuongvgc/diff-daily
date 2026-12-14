@@ -105,3 +105,58 @@ def test_curriculum_progression_and_spaced_repetition(tmp_path: Path) -> None:
     assert review["lesson_id"] == "arch-01"
 
 
+def test_topic_queue_preserves_urls(tmp_path: Path) -> None:
+    queue_file = tmp_path / "topic_queue.yaml"
+    queue_file.write_text(
+        'queue:\n'
+        '  - topic: "Agentforce Deep Dive"\n'
+        '    urls:\n'
+        '      - "https://developer.salesforce.com/blogs/test"\n'
+        '      - "https://youtu.be/dQw4w9WgXcQ"\n',
+        encoding="utf-8",
+    )
+    item = peek_topic_queue(episode_num=2, queue_path=queue_file)
+    assert item is not None
+    assert len(item["urls"]) == 2
+    assert item["urls"][0] == "https://developer.salesforce.com/blogs/test"
+
+
+def test_youtube_id_and_html_article_extraction() -> None:
+    from src.fetcher import (
+        ExtractedDocument,
+        _extract_article_from_html,
+        extract_youtube_video_id,
+        format_extracted_documents,
+    )
+
+    assert extract_youtube_video_id("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=30") == "dQw4w9WgXcQ"
+    assert extract_youtube_video_id("https://youtu.be/abc123XYZ_0") == "abc123XYZ_0"
+    assert extract_youtube_video_id("https://www.youtube.com/shorts/abc123XYZ_0") == "abc123XYZ_0"
+    assert extract_youtube_video_id("https://blog.cloudflare.com/some-post") is None
+
+    sample_html = """
+    <html>
+      <head><title>Scaling PostgreSQL to 1M QPS</title></head>
+      <body>
+        <nav>Home | Pricing | Login</nav>
+        <article>
+          <h1>Scaling PostgreSQL to 1M QPS</h1>
+          <p>In production, we reduced p99 query latency from 420ms to 18ms by tuning connection pooling with PgBouncer and eliminating N+1 queries.</p>
+          <p>Partitioning the events table by month also cut VACUUM overhead by 70 percent and stabilized disk IOPS during peak traffic.</p>
+        </article>
+      </body>
+    </html>
+    """
+    title, body = _extract_article_from_html(sample_html, "https://example.com/pg", max_chars=2000)
+    assert "Scaling PostgreSQL" in title
+    assert "420ms" in body
+    assert "PgBouncer" in body
+
+    md = format_extracted_documents(
+        [ExtractedDocument(url="https://example.com/pg", title=title, source_type="article", content=body)]
+    )
+    assert "Full Article #1" in md
+    assert "https://example.com/pg" in md
+
+
+

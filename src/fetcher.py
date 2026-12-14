@@ -196,3 +196,196 @@ def format_news_digest(items: list[NewsItem], max_items_per_cat: int = 12) -> st
         for item in cat_items[:max_items_per_cat]:
             parts.append(item.to_markdown())
     return "\n".join(parts)
+
+
+# --- Deep Content Extraction (Full Web Articles + YouTube Transcripts) ---
+
+_YOUTUBE_ID_RE = re.compile(
+    r"(?:youtube\.com/(?:watch\?.*?v=|shorts/|live/|embed/)|youtu\.be/)([A-Za-z0-9_-]{11})"
+)
+
+
+@dataclass
+class ExtractedDocument:
+    url: str
+    title: str
+    source_type: str  # "article" | "youtube"
+    content: str
+
+
+def extract_youtube_video_id(url: str) -> str | None:
+    """Extract 11-char YouTube video ID from standard watch/short/live/youtu.be URLs."""
+    m = _YOUTUBE_ID_RE.search(url or "")
+    return m.group(1) if m else None
+
+
+def _truncate_clean(text: str, max_chars: int) -> str:
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    if len(text) <= max_chars:
+        return text
+    return text[: max_chars - 3].rsplit(" ", 1)[0] + "..."
+
+
+def _fetch_youtube_transcript_sync(video_id: str, max_chars: int = 4500) -> str:
+    """Fetch YouTube transcript (prefers Vietnamese or English) via youtube-transcript-api."""
+    from youtube_transcript_api import YouTubeTranscriptApi
+
+    langs = ["vi", "en", "en-US", "en-GB"]
+    snippets = None
+    try:
+        api = YouTubeTranscriptApi()
+        if hasattr(api, "fetch"):
+            fetched = api.fetch(video_id, languages=langs)
+            snippets = [getattr(s, "text", "") for s in fetched]
+        else:
+            raw = YouTubeTranscriptApi.get_transcript(video_id, languages=langs)
+            snippets = [s.get("text", "") for s in raw]
+    except Exception as exc:
+        logger.warning("Could not fetch YouTube transcript for %s: %s", video_id, exc)
+        return ""
+
+    joined = re.sub(r"\s+", " ", " ".join(snippets or [])).strip()
+    return _truncate_clean(joined, max_chars)
+
+
+def _extract_article_from_html(html: str, url: str, max_chars: int = 3500) -> tuple[str, str]:
+    """Extract clean article title and body text using trafilatura (with BeautifulSoup fallback)."""
+    title = ""
+    text = ""
+    try:
+        import trafilatura
+
+        meta = trafilatura.extract_metadata(html, default_url=url)
+        if meta and getattr(meta, "title", None):
+            title = str(meta.title).strip()
+        extracted = trafilatura.extract(
+            html,
+            url=url,
+            include_comments=False,
+            include_tables=True,
+            favor_precision=True,
+        )
+        if extracted:
+            text = extracted.strip()
+    except Exception as exc:
+        logger.debug("trafilatura failed for %s: %s", url, exc)
+
+    if not text or not title:
+        soup = BeautifulSoup(html, "html.parser")
+        if not title and soup.title and soup.title.string:
+            title = soup.title.string.strip()
+        if not text:
+            container = soup.find("article") or soup.find("main") or soup.body
+            if container:
+                paras = [
+                    p.get_text(" ", strip=True)
+                    for p in container.find_all(["p", "h2", "h3", "li"])
+                    if len(p.get_text(" ", strip=True)) > 35
+                ]
+                text = "\n\n".join(paras)
+
+    return title or url, _truncate_clean(text, max_chars)
+
+
+async def _fetch_single_url_content(
+    client: httpx.AsyncClient,
+    url: str,
+    max_chars: int = 3500,
+) -> ExtractedDocument | None:
+    clean_url = (url or "").strip()
+    if not clean_url or not clean_url.startswith(("http://", "https://")):
+        return None
+
+    yt_id = extract_youtube_video_id(clean_url)
+    if yt_id:
+        transcript = await asyncio.to_thread(_fetch_youtube_transcript_sync, yt_id, max_chars)
+        if not transcript:
+            return None
+        return ExtractedDocument(
+            url=clean_url,
+            title=f"YouTube Video ({yt_id})",
+            source_type="youtube",
+            content=transcript,
+        )
+
+    try:
+        resp = await client.get(clean_url, follow_redirects=True)
+        resp.raise_for_status()
+        ctype = (resp.headers.get("content-type") or "").lower()
+        if "text/html" not in ctype and "application/xhtml" not in ctype and "text/plain" not in ctype:
+            return None
+        html = resp.text
+    except Exception as exc:
+        logger.warning("Failed to fetch full article '%s': %s", clean_url, exc)
+        return None
+
+    title, body = await asyncio.to_thread(_extract_article_from_html, html, clean_url, max_chars)
+    if len(body) < 180:
+        return None
+    return ExtractedDocument(
+        url=clean_url,
+        title=title,
+        source_type="article",
+        content=body,
+    )
+
+
+async def fetch_urls_content(
+    urls: list[str],
+    max_chars_per_url: int = 3500,
+    timeout_seconds: float = 12.0,
+    max_urls: int = 7,
+) -> list[ExtractedDocument]:
+    """Fetch full clean article text or YouTube transcripts concurrently (gracefully skips failures)."""
+    unique_urls: list[str] = []
+    seen: set[str] = set()
+    for u in urls:
+        u_clean = (u or "").strip()
+        if u_clean and u_clean not in seen:
+            seen.add(u_clean)
+            unique_urls.append(u_clean)
+        if len(unique_urls) >= max_urls:
+            break
+
+    if not unique_urls:
+        return []
+
+    browser_headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9,vi;q=0.8",
+    }
+
+    async with httpx.AsyncClient(
+        timeout=httpx.Timeout(timeout_seconds),
+        headers=browser_headers,
+    ) as client:
+        results = await asyncio.gather(
+            *[_fetch_single_url_content(client, u, max_chars=max_chars_per_url) for u in unique_urls],
+            return_exceptions=True,
+        )
+
+    docs: list[ExtractedDocument] = []
+    for res in results:
+        if isinstance(res, ExtractedDocument):
+            docs.append(res)
+    logger.info("Extracted deep content from %d/%d URLs.", len(docs), len(unique_urls))
+    return docs
+
+
+def format_extracted_documents(docs: list[ExtractedDocument]) -> str:
+    """Format extracted full articles & YouTube transcripts into Markdown grounding material."""
+    if not docs:
+        return ""
+    parts: list[str] = []
+    for i, doc in enumerate(docs, 1):
+        label = "YouTube Transcript" if doc.source_type == "youtube" else "Full Article"
+        parts.append(
+            f"### [{label} #{i}] {doc.title}\n"
+            f"- **URL:** {doc.url}\n\n"
+            f"{doc.content}\n"
+        )
+    return "\n---\n\n".join(parts)

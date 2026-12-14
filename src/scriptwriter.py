@@ -14,6 +14,8 @@ from google.genai import types
 from pydantic import BaseModel, Field
 from tenacity import retry, stop_after_attempt, wait_exponential
 
+from src.fetcher import fetch_urls_content, format_extracted_documents
+
 logger = logging.getLogger(__name__)
 
 
@@ -35,6 +37,10 @@ class EpisodeOutline(BaseModel):
     chosen_topic: str = Field(description="Chủ đề cốt lõi cụ thể đã chọn (ngắn gọn để lưu lịch sử tránh lặp)")
     summary_bullets: list[str] = Field(
         description="4-5 gạch đầu dòng tóm tắt các điểm chính để làm caption Telegram"
+    )
+    selected_urls: list[str] = Field(
+        default_factory=list,
+        description="Danh sách 5-7 URL bài báo gốc chính xác đã chọn từ nguồn RSS để hệ thống tải toàn văn (để rỗng nếu không dùng RSS)",
     )
     sections: list[OutlineSection] = Field(description="Danh sách 4 đến 5 chương mạch lạc")
 
@@ -159,7 +165,28 @@ class ScriptWriter:
         prompt: str,
         system_instruction: str,
         temperature: float = 0.5,
+        use_google_search: bool = False,
     ) -> str:
+        if use_google_search:
+            try:
+                response = self._generate_with_fallback(
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=system_instruction,
+                        temperature=temperature,
+                        tools=[types.Tool(google_search=types.GoogleSearch())],
+                    ),
+                )
+                text = (response.text or "").strip()
+                if text:
+                    logger.info("Step 2 grounded with live Google Search.")
+                    return text
+            except Exception as exc:
+                logger.warning(
+                    "Google Search grounding unavailable (%s); falling back to standard generation.",
+                    exc,
+                )
+
         response = self._generate_with_fallback(
             contents=prompt,
             config=types.GenerateContentConfig(
@@ -326,7 +353,7 @@ Các chủ đề đã phát gần đây (tránh lặp lại):
 """
         return system_msg, brief
 
-    def generate_episode(
+    async def generate_episode(
         self,
         episode_num: int,
         now: datetime,
@@ -338,8 +365,9 @@ Các chủ đề đã phát gần đây (tránh lặp lại):
         curriculum_lesson: dict[str, Any] | None = None,
         previous_lesson: dict[str, Any] | None = None,
         spaced_rep_lesson: dict[str, Any] | None = None,
+        extra_reference_docs: str = "",
     ) -> EpisodeContent:
-        """Run 3-step pipeline: 1) Outline -> 2) NotebookLM Source Doc -> 3) Multi-Section Dialogue."""
+        """Run 3-step pipeline: 1) Outline -> 1.5) Deep Article Fetch -> 2) Grounded Source MD -> 3) Debate Script."""
         recent_topics = recent_topics or []
         weekly_ep2_topics = weekly_ep2_topics or []
         day_name = now.strftime("%A")
@@ -363,15 +391,26 @@ Các chủ đề đã phát gần đây (tránh lặp lại):
 
         # STEP 1: Generate Outline
         logger.info("[Ep %d] Step 1/3: Generating %d-chapter outline...", episode_num, sections_count)
+        url_pick_rule = (
+            "- BẮT BUỘC điền `selected_urls` gồm đúng 5-7 URL bài báo gốc (copy nguyên văn trường `Link` từ nguồn tin RSS bên trên) mà bạn chọn để phân tích sâu, giúp hệ thống tải toàn văn bài gốc trước khi viết."
+            if news_digest
+            else "- Để `selected_urls: []`."
+        )
+        extra_ref_preview = (
+            f"\nTài liệu gốc người nghe cung cấp (ưu tiên bám sát số liệu/luận điểm trong đây):\n{extra_reference_docs[:6000]}\n"
+            if extra_reference_docs
+            else ""
+        )
         outline_prompt = f"""
 Hãy lập dàn ý chi tiết cho tập podcast dài ~20 phút (~2.800 từ tiếng Việt) gồm đúng {sections_count} chương nối tiếp nhau mạch lạc.
 
-{brief}
+{brief}{extra_ref_preview}
 
 Yêu cầu:
 - Tổng `target_words` của {sections_count} chương cộng lại nằm trong khoảng 2700 - 3000 từ.
-- Mỗi chương phải có góc nhìn sâu, ví dụ cụ thể, không chung chung.
-- `summary_bullets` gồm 4-5 gạch đầu dòng ngắn gọn, súc tích để gửi kèm tin nhắn Telegram.
+- Mỗi chương phải có góc nhìn sâu, ví dụ cụ thể, có điểm đáng tranh luận, không chung chung.
+- `summary_bullets` gồm 4-5 gạch đầu dòng ngắn gọn, súc tích.
+{url_pick_rule}
 """
         outline: EpisodeOutline = self._call_gemini_structured(
             prompt=outline_prompt,
@@ -379,10 +418,41 @@ Yêu cầu:
             system_instruction=system_msg,
             temperature=0.65,
         )
-        logger.info("[Ep %d] Outline created: %s (%d chapters)", episode_num, outline.episode_title, len(outline.sections))
+        logger.info(
+            "[Ep %d] Outline created: %s (%d chapters, %d selected URLs)",
+            episode_num,
+            outline.episode_title,
+            len(outline.sections),
+            len(outline.selected_urls),
+        )
+
+        # STEP 1.5: Deep Full-Article Extraction for selected RSS URLs (Ep 1 & Weekend Ep 3)
+        deep_articles_md = ""
+        if outline.selected_urls:
+            logger.info("[Ep %d] Extracting full text for %d selected articles...", episode_num, len(outline.selected_urls))
+            docs = await fetch_urls_content(
+                outline.selected_urls,
+                max_chars_per_url=3200,
+                max_urls=7,
+            )
+            deep_articles_md = format_extracted_documents(docs)
+
+        grounding_blocks = [b for b in (deep_articles_md, extra_reference_docs) if b.strip()]
+        grounding_section = (
+            "\n\n## TOÀN VĂN TÀI LIỆU GỐC (ƯU TIÊN TRÍCH DẪN SỐ LIỆU, BENCHMARK VÀ CHI TIẾT KỸ THUẬT THẬT TỪ ĐÂY):\n\n"
+            + "\n\n".join(grounding_blocks)
+            if grounding_blocks
+            else ""
+        )
 
         # STEP 2: Generate NotebookLM-ready Source Reference Markdown
-        logger.info("[Ep %d] Step 2/3: Generating NotebookLM-ready Markdown source brief...", episode_num)
+        # Enable live Google Search Grounding for Episode 2 (especially valuable for fast-moving Salesforce Agentforce & AI Engineering)
+        use_search_grounding = episode_num == 2 and not extra_reference_docs
+        logger.info(
+            "[Ep %d] Step 2/3: Generating NotebookLM-ready Markdown source brief (google_search=%s)...",
+            episode_num,
+            use_search_grounding,
+        )
         source_md_prompt = f"""
 Hãy viết một tài liệu tổng hợp chuyên sâu bằng Markdown (dùng để người nghe nạp trực tiếp vào NotebookLM tạo Audio Overview hoặc tra cứu lại sau khi lái xe).
 
@@ -393,21 +463,22 @@ Dàn ý các chương:
 {json.dumps(outline.model_dump(), ensure_ascii=False, indent=2)}
 
 Dữ liệu đầu vào / Nguồn tin:
-{brief}
+{brief}{grounding_section}
 
 Yêu cầu cấu trúc file Markdown:
 1. `# {outline.episode_title}` và metadata (Ngày, Tập {episode_num}/3, Chủ đề).
 2. `## Tóm tắt nhanh (Executive Summary)` với các bullet chính.
-3. Các phần phân tích sâu theo từng chương: nêu rõ nguyên lý, số liệu, ví dụ thực tế, trade-offs, bảng so sánh (nếu phù hợp).
-   - Nếu là Tập 1: giữ lại đầy đủ tên nguồn và link bài gốc (nếu có trong RSS).
+3. Các phần phân tích sâu theo từng chương: nêu rõ nguyên lý, SỐ LIỆU THẬT, trích dẫn/case study production cụ thể (từ toàn văn bài báo gốc hoặc nguồn thực tế uy tín), trade-offs, các điểm gây tranh cãi (để 2 host phản biện nhau), bảng so sánh (nếu phù hợp).
+   - Nếu là Tập 1: giữ lại đầy đủ tên nguồn và link bài gốc, tuyệt đối bám sát chi tiết từ toàn văn bài báo gốc thay vì suy diễn chung chung.
    - Nếu là Tập 3 (Thứ 2-Thứ 6): trình bày rõ kịch bản hội thoại tiếng Anh mẫu + bảng từ vựng / cấu trúc câu (Expression, Nghĩa, Cách dùng thực tế).
 4. `## Câu hỏi gợi mở cho NotebookLM / Tự suy ngẫm`: 3-5 câu hỏi hay để đào sâu thêm.
-Viết giàu thông tin, mật độ kiến thức cao (~1.200 - 1.800 từ), rõ ràng, sạch đẹp.
+Viết giàu thông tin, mật độ kiến thức cao (~1.400 - 2.000 từ), rõ ràng, sạch đẹp.
 """
         source_doc_body = self._call_gemini_markdown(
             prompt=source_md_prompt,
             system_instruction=system_msg,
             temperature=0.45,
+            use_google_search=use_search_grounding,
         )
 
         # STEP 3: Multi-Section Dialogue Script Generation
@@ -480,8 +551,8 @@ Ngữ cảnh nối tiếp từ các chương trước:
 
 {f"2 lượt thoại cuối của chương trước để bắt nhịp mượt mà:{chr(10)}{last_turns_preview}" if last_turns_preview else ""}
 
-Tài liệu tham khảo chi tiết (dùng làm nền kiến thức chuẩn xác):
-{source_doc_body[:6000]}
+Tài liệu tham khảo chi tiết (dùng làm nền kiến thức chuẩn xác — ưu tiên trích dẫn số liệu và case study thật từ đây):
+{source_doc_body[:9500]}
 """
             logger.info("[Ep %d]   -> Writing chapter %d/%d: %s", episode_num, idx, len(outline.sections), sec.title)
             section_script: SectionScript = self._call_gemini_structured(

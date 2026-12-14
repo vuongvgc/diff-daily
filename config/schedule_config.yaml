@@ -48,12 +48,15 @@ rss_feeds:
     - name: "Hacker News Frontpage"
       url: "https://hnrss.org/frontpage?count=15"
       max_items: 8
+    - name: "Simon Willison's Weblog"
+      url: "https://simonwillison.net/atom/everything/"
+      max_items: 5
     - name: "TechCrunch AI"
       url: "https://techcrunch.com/category/artificial-intelligence/feed/"
       max_items: 6
     - name: "The Verge Tech"
       url: "https://www.theverge.com/rss/index.xml"
-      max_items: 6
+      max_items: 5
     - name: "Ars Technica"
       url: "https://feeds.arstechnica.com/arstechnica/technology-lab"
       max_items: 5
@@ -68,18 +71,24 @@ rss_feeds:
     - name: "InfoQ"
       url: "https://feed.infoq.com/"
       max_items: 5
-    - name: "ByteByteGo / High Scalability"
-      url: "https://highscalability.com/rss/"
-      max_items: 4
-    - name: "Martin Fowler"
-      url: "https://martinfowler.com/feed.atom"
-      max_items: 3
     - name: "Cloudflare Blog"
       url: "https://blog.cloudflare.com/rss/"
       max_items: 4
     - name: "GitHub Blog Engineering"
       url: "https://github.blog/engineering/feed/"
       max_items: 4
+    - name: "Martin Fowler"
+      url: "https://martinfowler.com/feed.atom"
+      max_items: 3
+    - name: "Netflix TechBlog"
+      url: "https://netflixtechblog.com/feed"
+      max_items: 3
+    - name: "Stripe Blog"
+      url: "https://stripe.com/blog/feed.rss"
+      max_items: 3
+    - name: "Salesforce Developers Blog"
+      url: "https://developer.salesforce.com/blogs/feed"
+      max_items: 3
 
   world_economy:
     - name: "BBC Business"
