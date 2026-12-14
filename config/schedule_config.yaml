@@ -88,6 +88,9 @@ rss_feeds:
       max_items: 3
 
   salesforce:
+    - name: "Salesforce Engineering Blog"
+      url: "https://engineering.salesforce.com/feed"
+      max_items: 4
     - name: "Salesforce Architects"
       url: "https://www.salesforce.com/blog/category/architects/feed/"
       max_items: 4

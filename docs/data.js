@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-14 15:36 ICT",
+  "generated_at": "2026-12-14 15:48 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -15,7 +15,7 @@ window.__DASHBOARD_DATA__ = {
     "ep3_percent": 5,
     "queue_count": 0,
     "episodes_generated": 3,
-    "rss_count": 24
+    "rss_count": 25
   },
   "weekly_schedule": [
     {
@@ -1507,6 +1507,11 @@ window.__DASHBOARD_DATA__ = {
       "key": "salesforce",
       "label": "salesforce",
       "feeds": [
+        {
+          "name": "Salesforce Engineering Blog",
+          "url": "https://engineering.salesforce.com/feed",
+          "max_items": 4
+        },
         {
           "name": "Salesforce Architects",
           "url": "https://www.salesforce.com/blog/category/architects/feed/",
