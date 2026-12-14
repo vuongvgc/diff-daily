@@ -134,12 +134,15 @@ jobs:
           fi
           python -m src.main publish $EXTRA_ARGS
 
-      - name: Commit updated topic history, progress & queue
+      - name: Rebuild GitHub Pages dashboard data
+        run: python scripts/build_dashboard.py
+
+      - name: Commit updated topic history, progress, queue & dashboard
         run: |
           git config user.name "cron-cast-bot"
           git config user.email "cron-cast-bot@users.noreply.github.com"
-          git add state/history.json state/progress.json config/topic_queue.yaml
+          git add state/history.json state/progress.json config/topic_queue.yaml docs/data.json docs/data.js
           if ! git diff --cached --quiet; then
-            git commit -m "chore(state): update daily history, curriculum progress and queue [skip ci]"
+            git commit -m "chore(state): update daily history, curriculum progress and dashboard [skip ci]"
             git push
           fi

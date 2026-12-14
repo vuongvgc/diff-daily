@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cron-Cast — Lịch phát sóng &amp; Lộ trình 12 tuần</title>
+  <meta name="description" content="Dashboard theo dõi lịch phát sóng 7 ngày, lộ trình học 12 tuần và lịch sử các tập podcast Cron-Cast." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-elevated: #111827;
+      --bg-card: #151d2e;
+      --bg-card-hover: #1b253b;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.1);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.1);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.1);
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04131c;
+      border-color: transparent;
+    }
+
+    html[data-theme="light"] .btn-primary { color: #ffffff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 4px 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.35s ease;
+    }
+
+    /* Sticky Nav Tabs */
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding: 8px 0 14px;
+      margin-bottom: 10px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 8px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-title small {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Today / Tomorrow Hero */
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .spotlight-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .spotlight-card.today {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.07), var(--bg-card) 48%);
+    }
+
+    .spotlight-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .ep-row {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(148, 163, 184, 0.05);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .ep-row:last-child { margin-bottom: 0; }
+
+    .ep-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .ep-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .ep-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); }
+    .badge-muted { background: rgba(148, 163, 184, 0.14); color: var(--text-muted); }
+
+    /* Weekly 7-day Grid */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .day-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .day-card:hover { border-color: var(--border-strong); }
+    .day-card.is-today {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), var(--shadow);
+    }
+
+    .day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .day-name {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .day-block {
+      border-top: 1px dashed var(--border);
+      padding-top: 9px;
+    }
+
+    .day-block-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .day-block-title {
+      font-size: 0.87rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .day-block-sub {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .jump-link {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .jump-link:hover { text-decoration: underline; }
+
+    /* Curriculum Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill:hover { color: var(--text); border-color: var(--border-strong); }
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Track Cards */
+    .track-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .track-header {
+      padding: 15px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      background: rgba(148, 163, 184, 0.03);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .track-header:hover { background: rgba(148, 163, 184, 0.06); }
+
+    .track-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .track-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .track-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 170px;
+    }
+
+    .track-progress {
+      flex: 1;
+      min-width: 80px;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .lesson-list {
+      list-style: none;
+    }
+
+    .track-card.collapsed .lesson-list { display: none; }
+
+    .lesson-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
+    }
+    .lesson-item:last-child { border-bottom: none; }
+    .lesson-item:hover { background: rgba(148, 163, 184, 0.04); }
+    .lesson-item.status-next { background: rgba(56, 189, 248, 0.06); }
+
+    .lesson-status-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .status-done .lesson-status-icon { background: var(--green-soft); color: var(--green); }
+    .status-next .lesson-status-icon { background: var(--accent-soft); color: var(--accent); }
+    .status-upcoming .lesson-status-icon { background: rgba(148, 163, 184, 0.12); color: var(--text-dim); }
+
+    .lesson-body { flex: 1; min-width: 0; }
+
+    .lesson-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 3px;
+    }
+
+    .lesson-title {
+      font-size: 0.89rem;
+      font-weight: 600;
+    }
+
+    .status-done .lesson-title { color: var(--text-muted); }
+
+    .lesson-focus {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Queue & History */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 16px;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .empty-box {
+      padding: 18px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .code-snippet {
+      text-align: left;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .history-date-group {
+      margin-bottom: 16px;
+    }
+    .history-date-group:last-child { margin-bottom: 0; }
+
+    .history-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    /* RSS Grid */
+    .rss-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .rss-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .rss-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .rss-list li:last-child { border-bottom: none; }
+
+    .footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .spotlight-grid { grid-template-columns: 1fr; }
+      .split-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 14px 12px 48px; }
+      .kpi-value { font-size: 1.25rem; }
+      .header-actions { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">🎙️</div>
+        <div>
+          <h1 id="podcast-name">Cron-Cast Morning</h1>
+          <p id="podcast-meta">Lịch phát sóng 7 ngày &amp; Lộ trình học 12 tuần</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a id="btn-edit-queue" class="btn btn-primary" href="#" target="_blank" rel="noopener">+ Đặt chủ đề ưu tiên</a>
+        <a id="btn-actions" class="btn" href="#" target="_blank" rel="noopener">⚡ GitHub Actions</a>
+        <button id="theme-toggle" class="btn" type="button" title="Đổi giao diện Sáng / Tối">☀️ Sáng</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <div class="tabs-wrap">
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="schedule">📅 Lịch 7 ngày</button>
+        <button class="tab-btn" data-tab="curriculum">🎓 Lộ trình 12 tuần</button>
+        <button class="tab-btn" data-tab="queue-history">📌 Hàng đợi &amp; Lịch sử</button>
+        <button class="tab-btn" data-tab="rss">📡 Nguồn RSS &amp; Cấu hình</button>
+      </nav>
+    </div>
+
+    <main>
+      <section id="tab-schedule" class="tab-panel active">
+        <div class="section-title">
+          <span>Hôm nay &amp; Ngày mai</span>
+          <small id="vn-clock"></small>
+        </div>
+        <div class="spotlight-grid" id="spotlight-grid"></div>
+
+        <div class="section-title">
+          <span>Lịch xoay vòng 7 ngày (Thứ 2 → Chủ Nhật)</span>
+          <small>3 tập / sáng · ~20 phút / tập</small>
+        </div>
+        <div class="week-grid" id="week-grid"></div>
+      </section>
+
+      <section id="tab-curriculum" class="tab-panel">
+        <div class="controls">
+          <input id="search-input" class="search-input" type="search" placeholder="Tìm nhanh bài học (vd: Kafka, MVCC, Agentforce, Standup...)" />
+          <div class="pill-group" id="track-filter-pills">
+            <button class="pill active" data-filter="all">Tất cả</button>
+            <button class="pill" data-filter="ep2">Tập 2 · Kỹ thuật</button>
+            <button class="pill" data-filter="ep3">Tập 3 · Tiếng Anh</button>
+            <button class="pill" data-filter="next">🔜 Sắp phát</button>
+            <button class="pill" data-filter="done">✅ Đã học</button>
+            <button class="pill" data-filter="L1">L1</button>
+            <button class="pill" data-filter="L2">L2</button>
+            <button class="pill" data-filter="L3">L3</button>
+          </div>
+        </div>
+        <div id="curriculum-container"></div>
+      </section>
+
+      <section id="tab-queue-history" class="tab-panel">
+        <div class="split-grid">
+          <div class="panel-card">
+            <div class="section-title" style="margin-top:0">
+              <span>📌 Hàng đợi chủ đề ưu tiên</span>
+              <a id="link-queue-edit" href="#" target="_blank" rel="noopener" style="font-size:0.8rem">Sửa file YAML ↗</a>
+            </div>
+            <div id="queue-container"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="section-title" style="margin-top:0">
+              <span>🎧 Lịch sử các tập đã tạo</span>
+              <small id="history-count"></small>
+            </div>
+            <div id="history-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-rss" class="tab-panel">
+        <div class="section-title">
+          <span>Nguồn tin RSS cho Tập 1 (Tin nóng 24h)</span>
+          <a id="link-schedule-edit" href="#" target="_blank" rel="noopener" style="font-size:0.82rem">Sửa schedule_config.yaml ↗</a>
+        </div>
+        <div class="rss-grid" id="rss-grid"></div>
+
+        <div class="panel-card" style="margin-top:16px">
+          <div class="section-title" style="margin-top:0">
+            <span>⚙️ Thông số hệ thống</span>
+          </div>
+          <div id="system-info" style="font-size:0.86rem; color:var(--text-muted); display:grid; gap:6px;"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="footer-updated">Cập nhật lần cuối: —</span>
+      <span>Tự động đồng bộ mỗi sáng qua GitHub Actions · <a id="footer-repo" href="#" target="_blank" rel="noopener">vuongvgc/diff-daily</a></span>
+    </footer>
+  </div>
+
+  <!-- Local file:// fallback -->
+  <script src="./data.js"></script>
+  <script>
+    const DAY_KEYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const LEVEL_BADGE = {
+      L1: "badge-green",
+      L2: "badge-amber",
+      L3: "badge-purple",
+      B1: "badge-accent",
+      B2: "badge-rose",
+    };
+
+    let DATA = null;
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getVnNow() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        weekday: "long",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).formatToParts(now);
+      const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      const dayIdx = DAY_KEYS.indexOf(map.weekday);
+      const tomorrowKey = DAY_KEYS[(dayIdx + 1) % 7];
+      return {
+        dayKey: map.weekday,
+        tomorrowKey,
+        dateStr: `${map.year}-${map.month}-${map.day}`,
+        display: `${map.day}/${map.month}/${map.year} · ${map.hour}:${map.minute} (ICT)`,
+      };
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem("croncast-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", saved);
+      updateThemeBtn(saved);
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        const next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("croncast-theme", next);
+        updateThemeBtn(next);
+      });
+    }
+
+    function updateThemeBtn(theme) {
+      document.getElementById("theme-toggle").textContent = theme === "dark" ? "☀️ Sáng" : "🌙 Tối";
+    }
+
+    function initTabs() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabId}`));
+    }
+
+    function renderHeaderAndKPIs(data) {
+      const repo = data.podcast.repo_url;
+      document.getElementById("podcast-name").textContent = data.podcast.name;
+      document.getElementById("podcast-meta").textContent = `${data.podcast.schedule_time} · ${data.podcast.tts_summary}`;
+      document.getElementById("btn-edit-queue").href = `${repo}/edit/main/config/topic_queue.yaml`;
+      document.getElementById("btn-actions").href = `${repo}/actions`;
+      document.getElementById("link-queue-edit").href = `${repo}/edit/main/config/topic_queue.yaml`;
+      document.getElementById("link-schedule-edit").href = `${repo}/edit/main/config/schedule_config.yaml`;
+      document.getElementById("footer-repo").href = repo;
+      document.getElementById("footer-updated").textContent = `Cập nhật dữ liệu: ${data.generated_at}`;
+
+      const s = data.summary;
+      document.getElementById("kpi-grid").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Chuyên đề (Tập 2)</div>
+          <div class="kpi-value">${s.ep2_done} / ${s.ep2_total}</div>
+          <div class="kpi-sub">Hoàn thành ${s.ep2_percent}% lộ trình 12 tuần</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${s.ep2_percent}%"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tiếng Anh (Tập 3)</div>
+          <div class="kpi-value">${s.ep3_done} / ${s.ep3_total}</div>
+          <div class="kpi-sub">Hoàn thành ${s.ep3_percent}% lộ trình B1–B2</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${s.ep3_percent}%"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Hàng đợi ưu tiên</div>
+          <div class="kpi-value">${s.queue_count}</div>
+          <div class="kpi-sub">${s.queue_count ? "Sẽ phát trước lịch xoay vòng" : "Đang chạy theo lộ trình chuẩn"}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tổng tập đã phát</div>
+          <div class="kpi-value">${s.episodes_generated}</div>
+          <div class="kpi-sub">${s.rss_count} nguồn RSS đang theo dõi</div>
+        </div>
+      `;
+    }
+
+    function renderSpotlightCard(dayObj, label, isToday, queueItems, todayHistory) {
+      const qEp2 = queueItems.find(q => q.episode === 2);
+      const qEp3 = queueItems.find(q => q.episode === 3);
+
+      const hEp1 = isToday ? todayHistory.find(e => e.episode_num === 1) : null;
+      const hEp2 = isToday ? todayHistory.find(e => e.episode_num === 2) : null;
+      const hEp3 = isToday ? todayHistory.find(e => e.episode_num === 3) : null;
+
+      let ep2Title = dayObj.episode_2.theme;
+      let ep2Sub = dayObj.episode_2.description;
+      let ep2Tag = "";
+
+      if (hEp2) {
+        ep2Title = hEp2.title;
+        ep2Sub = hEp2.topic;
+        ep2Tag = `<span class="badge badge-green">✅ Đã tạo hôm nay</span>`;
+      } else if (qEp2) {
+        ep2Title = qEp2.topic;
+        ep2Sub = qEp2.notes || "Chủ đề ưu tiên từ topic_queue.yaml";
+        ep2Tag = `<span class="badge badge-amber">📌 Hàng đợi ưu tiên</span>`;
+      } else if (dayObj.episode_2.next_lesson) {
+        const nl = dayObj.episode_2.next_lesson;
+        ep2Title = `${nl.title}`;
+        ep2Sub = `${dayObj.episode_2.theme} · ${nl.focus}`;
+        ep2Tag = `<span class="badge ${LEVEL_BADGE[nl.level] || 'badge-accent'}">${esc(nl.id)} · ${esc(nl.level)}</span>`;
+      } else if (dayObj.episode_2.is_weekly_review) {
+        ep2Tag = `<span class="badge badge-purple">Tổng hợp tuần</span>`;
+      }
+
+      let ep3Title = dayObj.episode_3.scenario;
+      let ep3Sub = dayObj.episode_3.relax_theme || dayObj.episode_3.focus || "";
+      let ep3Tag = "";
+
+      if (hEp3) {
+        ep3Title = hEp3.title;
+        ep3Sub = hEp3.topic;
+        ep3Tag = `<span class="badge badge-green">✅ Đã tạo hôm nay</span>`;
+      } else if (qEp3) {
+        ep3Title = qEp3.topic;
+        ep3Sub = qEp3.notes || "Chủ đề ưu tiên từ topic_queue.yaml";
+        ep3Tag = `<span class="badge badge-amber">📌 Hàng đợi ưu tiên</span>`;
+      } else if (dayObj.episode_3.next_lesson) {
+        const nl = dayObj.episode_3.next_lesson;
+        ep3Title = `${nl.title}`;
+        ep3Sub = `${dayObj.episode_3.scenario} · ${nl.focus}`;
+        ep3Tag = `<span class="badge ${LEVEL_BADGE[nl.level] || 'badge-accent'}">${esc(nl.id)} · ${esc(nl.level)}</span>`;
+      } else {
+        ep3Tag = `<span class="badge badge-muted">Cuối tuần thư giãn</span>`;
+      }
+
+      return `
+        <div class="spotlight-card ${isToday ? 'today' : ''}">
+          <div class="spotlight-head">
+            <div>
+              <span class="badge ${isToday ? 'badge-accent' : 'badge-muted'}">${esc(label)}</span>
+              <strong style="margin-left:8px; font-size:1.02rem">${esc(dayObj.vn_name)} (${esc(dayObj.day_key)})</strong>
+            </div>
+          </div>
+
+          <div class="ep-row">
+            <div class="ep-row-top">
+              <span class="badge badge-muted">Tập 1/3</span>
+              ${hEp1 ? '<span class="badge badge-green">✅ Đã tạo</span>' : '<span class="badge badge-muted">Tin nóng 24h</span>'}
+            </div>
+            <div class="ep-title">${esc(hEp1 ? hEp1.title : dayObj.episode_1.title)}</div>
+            <div class="ep-desc">${esc(hEp1 ? hEp1.topic : 'AI/Tech, Software Engineering, Kinh tế & Bóng đá mới nhất 24h qua.')}</div>
+          </div>
+
+          <div class="ep-row">
+            <div class="ep-row-top">
+              <span class="badge badge-muted">Tập 2/3</span>
+              ${ep2Tag}
+            </div>
+            <div class="ep-title">${esc(ep2Title)}</div>
+            <div class="ep-desc">${esc(ep2Sub)}</div>
+          </div>
+
+          <div class="ep-row">
+            <div class="ep-row-top">
+              <span class="badge badge-muted">Tập 3/3</span>
+              ${ep3Tag}
+            </div>
+            <div class="ep-title">${esc(ep3Title)}</div>
+            <div class="ep-desc">${esc(ep3Sub)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSchedule(data) {
+      const vn = getVnNow();
+      document.getElementById("vn-clock").textContent = `Giờ VN: ${vn.display}`;
+
+      const byDay = Object.fromEntries(data.weekly_schedule.map(d => [d.day_key, d]));
+      const todayObj = byDay[vn.dayKey] || data.weekly_schedule[0];
+      const tomorrowObj = byDay[vn.tomorrowKey] || data.weekly_schedule[1];
+      const todayHistory = data.history.filter(e => e.date === vn.dateStr);
+
+      document.getElementById("spotlight-grid").innerHTML =
+        renderSpotlightCard(todayObj, "Hôm nay", true, data.topic_queue, todayHistory) +
+        renderSpotlightCard(tomorrowObj, "Ngày mai", false, data.topic_queue, []);
+
+      document.getElementById("week-grid").innerHTML = data.weekly_schedule.map(d => {
+        const isToday = d.day_key === vn.dayKey;
+        const ep2Next = d.episode_2.next_lesson;
+        const ep3Next = d.episode_3.next_lesson;
+
+        return `
+          <article class="day-card ${isToday ? 'is-today' : ''}">
+            <div class="day-head">
+              <span class="day-name">${esc(d.vn_name)} <span style="color:var(--text-dim); font-weight:500; font-size:0.84rem">${esc(d.day_key)}</span></span>
+              ${isToday ? '<span class="badge badge-accent">Hôm nay</span>' : ''}
+            </div>
+
+            <div class="day-block">
+              <div class="day-block-label">
+                <span>Tập 2 · Chuyên đề</span>
+                ${d.episode_2.total_count
+                  ? `<button class="jump-link" onclick="jumpToTrack('${esc(d.episode_2.track_id)}')">${d.episode_2.completed_count}/${d.episode_2.total_count} bài →</button>`
+                  : '<span class="badge badge-purple">Ôn tập tuần</span>'}
+              </div>
+              <div class="day-block-title">${esc(d.episode_2.theme)}</div>
+              <div class="day-block-sub">
+                ${ep2Next
+                  ? `🔜 Tiếp theo: <strong>${esc(ep2Next.title)}</strong>`
+                  : esc(d.episode_2.description)}
+              </div>
+            </div>
+
+            <div class="day-block">
+              <div class="day-block-label">
+                <span>Tập 3 · ${d.episode_3.mode === 'weekend_relax' ? 'Thư giãn cuối tuần' : 'Tiếng Anh & Thư giãn'}</span>
+                ${d.episode_3.total_count
+                  ? `<button class="jump-link" onclick="jumpToTrack('${esc(d.episode_3.track_id)}')">${d.episode_3.completed_count}/${d.episode_3.total_count} bài →</button>`
+                  : ''}
+              </div>
+              <div class="day-block-title">${esc(d.episode_3.scenario)}</div>
+              <div class="day-block-sub">
+                ${ep3Next
+                  ? `🔜 Tiếp theo: <strong>${esc(ep3Next.title)}</strong>`
+                  : esc(d.episode_3.relax_theme || d.episode_3.focus)}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function jumpToTrack(trackId) {
+      activeFilter = "all";
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      document.querySelectorAll("#track-filter-pills .pill").forEach(p => {
+        p.classList.toggle("active", p.dataset.filter === "all");
+      });
+      renderCurriculum(DATA);
+      switchTab("curriculum");
+      setTimeout(() => {
+        const el = document.getElementById(`track-${trackId}`);
+        if (el) {
+          el.classList.remove("collapsed");
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 60);
+    }
+
+    function renderCurriculum(data) {
+      const allTracks = [...data.tracks_ep2, ...data.tracks_ep3];
+      const q = searchQuery.trim().toLowerCase();
+
+      const htmlParts = [];
+      for (const track of allTracks) {
+        if (activeFilter === "ep2" && track.episode_num !== 2) continue;
+        if (activeFilter === "ep3" && track.episode_num !== 3) continue;
+
+        const filteredLessons = track.lessons.filter(l => {
+          if (activeFilter === "next" && l.status !== "next") return false;
+          if (activeFilter === "done" && l.status !== "done") return false;
+          if (["L1", "L2", "L3"].includes(activeFilter) && l.level !== activeFilter) return false;
+          if (q) {
+            const hay = `${l.id} ${l.title} ${l.focus} ${track.name} ${track.vn_name}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (!filteredLessons.length) continue;
+
+        const lessonsHtml = filteredLessons.map(l => {
+          const icon = l.status === "done" ? "✓" : l.status === "next" ? "▶" : l.index;
+          const levelClass = LEVEL_BADGE[l.level] || "badge-muted";
+          return `
+            <li class="lesson-item status-${l.status}">
+              <div class="lesson-status-icon">${icon}</div>
+              <div class="lesson-body">
+                <div class="lesson-top">
+                  <span class="badge ${levelClass}">${esc(l.level)}</span>
+                  <span class="badge badge-muted">${esc(l.id)}</span>
+                  ${l.status === "next" ? '<span class="badge badge-accent">🔜 Sắp phát</span>' : ''}
+                  ${l.status === "done" && l.completed_date ? `<span class="badge badge-green">Đã học · ${esc(l.completed_date)}</span>` : ''}
+                  <span class="lesson-title">${esc(l.title)}</span>
+                </div>
+                <div class="lesson-focus">${esc(l.focus)}</div>
+              </div>
+            </li>
+          `;
+        }).join("");
+
+        htmlParts.push(`
+          <div class="track-card" id="track-${esc(track.track_id)}">
+            <div class="track-header" onclick="this.parentElement.classList.toggle('collapsed')">
+              <div class="track-title-wrap">
+                <span class="badge ${track.episode_num === 2 ? 'badge-accent' : 'badge-rose'}">Tập ${track.episode_num} · ${esc(track.vn_name)}</span>
+                <span class="track-title">${esc(track.name)}</span>
+              </div>
+              <div class="track-meta">
+                <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600">${track.completed_count}/${track.total_count} (${track.percent}%)</span>
+                <div class="track-progress"><div class="progress-fill" style="width:${track.percent}%"></div></div>
+              </div>
+            </div>
+            <ul class="lesson-list">${lessonsHtml}</ul>
+          </div>
+        `);
+      }
+
+      document.getElementById("curriculum-container").innerHTML =
+        htmlParts.length
+          ? htmlParts.join("")
+          : `<div class="empty-box">Không tìm thấy bài học nào khớp với bộ lọc hiện tại.</div>`;
+    }
+
+    function renderQueueAndHistory(data) {
+      const qEl = document.getElementById("queue-container");
+      if (!data.topic_queue.length) {
+        qEl.innerHTML = `
+          <div class="empty-box">
+            Hàng đợi đang trống — hệ thống sẽ tự động chạy theo lộ trình 12 tuần.<br/>
+            Muốn đặt hàng 1 chủ đề nghe sáng mai? Thêm vào <code>config/topic_queue.yaml</code>:
+            <div class="code-snippet">queue:
+  - topic: "Salesforce Flow vs Apex Trigger ở quy mô Enterprise"
+    episode: 2
+    notes: "Phân tích rõ governor limits và bulk 100k records"</div>
+          </div>
+        `;
+      } else {
+        qEl.innerHTML = data.topic_queue.map((item, idx) => `
+          <div class="ep-row">
+            <div class="ep-row-top">
+              <span class="badge badge-amber">#${idx + 1} · Tập ${item.episode}</span>
+            </div>
+            <div class="ep-title">${esc(item.topic)}</div>
+            ${item.notes ? `<div class="ep-desc">${esc(item.notes)}</div>` : ''}
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("history-count").textContent = `${data.history.length} tập`;
+      const hEl = document.getElementById("history-container");
+      if (!data.history.length) {
+        hEl.innerHTML = `<div class="empty-box">Chưa có tập nào trong lịch sử.</div>`;
+        return;
+      }
+
+      const grouped = new Map();
+      for (const ep of data.history) {
+        const d = ep.date || "Không rõ ngày";
+        if (!grouped.has(d)) grouped.set(d, []);
+        grouped.get(d).push(ep);
+      }
+
+      hEl.innerHTML = Array.from(grouped.entries()).map(([date, eps]) => {
+        const sortedEps = [...eps].sort((a, b) => a.episode_num - b.episode_num);
+        return `
+          <div class="history-date-group">
+            <div class="history-date">📅 ${esc(date)} ${sortedEps[0]?.day_name ? `(${esc(sortedEps[0].day_name)})` : ''}</div>
+            ${sortedEps.map(ep => `
+              <div class="ep-row">
+                <div class="ep-row-top">
+                  <span class="badge badge-accent">Tập ${ep.episode_num}/3</span>
+                </div>
+                <div class="ep-title">${esc(ep.title)}</div>
+                <div class="ep-desc">${esc(ep.topic)}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderRSS(data) {
+      document.getElementById("rss-grid").innerHTML = data.rss_groups.map(g => `
+        <div class="panel-card">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <strong style="font-size:0.92rem">${esc(g.label)}</strong>
+            <span class="badge badge-muted">${g.feeds.length} nguồn</span>
+          </div>
+          <ul class="rss-list">
+            ${g.feeds.map(f => `
+              <li>
+                <a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a>
+                <span style="color:var(--text-dim); font-size:0.76rem">max ${f.max_items}</span>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      `).join("");
+
+      const repo = data.podcast.repo_url;
+      document.getElementById("system-info").innerHTML = `
+        <div><strong>Lịch chạy tự động:</strong> ${esc(data.podcast.schedule_time)} (GitHub Actions)</div>
+        <div><strong>Giọng đọc mặc định:</strong> ${esc(data.podcast.tts_summary)}</div>
+        <div><strong>File cấu hình nhanh:</strong>
+          <a href="${repo}/blob/main/config/schedule_config.yaml" target="_blank" rel="noopener">schedule_config.yaml</a> ·
+          <a href="${repo}/blob/main/config/curriculum.yaml" target="_blank" rel="noopener">curriculum.yaml</a> ·
+          <a href="${repo}/blob/main/config/topic_queue.yaml" target="_blank" rel="noopener">topic_queue.yaml</a>
+        </div>
+      `;
+    }
+
+    function initCurriculumControls() {
+      document.getElementById("search-input").addEventListener("input", e => {
+        searchQuery = e.target.value;
+        renderCurriculum(DATA);
+      });
+
+      document.querySelectorAll("#track-filter-pills .pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          activeFilter = pill.dataset.filter;
+          document.querySelectorAll("#track-filter-pills .pill").forEach(p => p.classList.toggle("active", p === pill));
+          renderCurriculum(DATA);
+        });
+      });
+    }
+
+    async function boot() {
+      initTheme();
+      initTabs();
+      initCurriculumControls();
+
+      try {
+        const res = await fetch("./data.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        DATA = await res.json();
+      } catch (err) {
+        if (window.__DASHBOARD_DATA__) {
+          DATA = window.__DASHBOARD_DATA__;
+        } else {
+          document.body.innerHTML = `<div class="container"><div class="empty-box">Không tải được <code>docs/data.json</code>. Hãy chạy <code>python scripts/build_dashboard.py</code>.</div></div>`;
+          return;
+        }
+      }
+
+      renderHeaderAndKPIs(DATA);
+      renderSchedule(DATA);
+      renderCurriculum(DATA);
+      renderQueueAndHistory(DATA);
+      renderRSS(DATA);
+    }
+
+    boot();
+  </script>
+</body>
+</html>

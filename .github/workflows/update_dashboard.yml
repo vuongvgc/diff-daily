@@ -1,0 +1,43 @@
+name: Update Dashboard Data
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "config/**"
+      - "state/**"
+      - "scripts/build_dashboard.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Build dashboard data
+        run: python scripts/build_dashboard.py
+
+      - name: Commit updated dashboard data
+        run: |
+          git config user.name "cron-cast-bot"
+          git config user.email "cron-cast-bot@users.noreply.github.com"
+          git add docs/data.json docs/data.js docs/.nojekyll
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(docs): refresh dashboard data [skip ci]"
+            git push
+          fi
