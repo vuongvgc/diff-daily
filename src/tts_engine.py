@@ -184,7 +184,7 @@ class GeminiTTSRenderer:
         self.api_key = api_key or os.getenv("GEMINI_API_KEY")
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY is required for gemini-tts.")
-        self.model_name = model_name or os.getenv("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts")
+        self.model_name = model_name or os.getenv("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
         self.client = genai.Client(api_key=self.api_key)
         self.voice_map = {
             "Minh": hosts_cfg["minh"].get("gemini_voice", "Charon"),

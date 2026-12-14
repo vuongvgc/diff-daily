@@ -73,6 +73,14 @@ class EpisodeContent:
     metadata: dict[str, Any] = field(default_factory=dict)
 
 
+DEFAULT_GEMINI_MODEL = "gemini-flash-latest"
+FALLBACK_GEMINI_MODELS = [
+    "gemini-flash-latest",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+]
+
+
 class ScriptWriter:
     """Generates NotebookLM-ready Markdown source docs and 20-min multi-section podcast scripts."""
 
@@ -84,14 +92,47 @@ class ScriptWriter:
         self.api_key = api_key or os.getenv("GEMINI_API_KEY")
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY is required.")
-        self.model_name = model_name or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        self.model_name = model_name or os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
         self.client = genai.Client(api_key=self.api_key)
+
+    def _candidate_models(self) -> list[str]:
+        models = [self.model_name]
+        for m in FALLBACK_GEMINI_MODELS:
+            if m not in models:
+                models.append(m)
+        return models
 
     @retry(
         reraise=True,
         stop=stop_after_attempt(5),
         wait=wait_exponential(multiplier=2, min=3, max=45),
     )
+    def _generate_with_fallback(
+        self,
+        contents: str,
+        config: types.GenerateContentConfig,
+    ) -> Any:
+        last_err: Exception | None = None
+        for model in self._candidate_models():
+            try:
+                resp = self.client.models.generate_content(
+                    model=model,
+                    contents=contents,
+                    config=config,
+                )
+                if model != self.model_name:
+                    logger.info("Switched active Gemini model to fallback: %s", model)
+                    self.model_name = model
+                return resp
+            except Exception as exc:
+                err_str = str(exc)
+                if "404" in err_str or "NOT_FOUND" in err_str:
+                    logger.warning("Gemini model '%s' not available (404), trying next fallback...", model)
+                    last_err = exc
+                    continue
+                raise
+        raise last_err or RuntimeError("All candidate Gemini models failed with 404.")
+
     def _call_gemini_structured(
         self,
         prompt: str,
@@ -99,8 +140,7 @@ class ScriptWriter:
         system_instruction: str,
         temperature: float = 0.75,
     ) -> Any:
-        response = self.client.models.generate_content(
-            model=self.model_name,
+        response = self._generate_with_fallback(
             contents=prompt,
             config=types.GenerateContentConfig(
                 system_instruction=system_instruction,
@@ -114,19 +154,13 @@ class ScriptWriter:
             raise RuntimeError("Gemini returned an empty response.")
         return schema.model_validate_json(raw_text)
 
-    @retry(
-        reraise=True,
-        stop=stop_after_attempt(5),
-        wait=wait_exponential(multiplier=2, min=3, max=45),
-    )
     def _call_gemini_markdown(
         self,
         prompt: str,
         system_instruction: str,
         temperature: float = 0.5,
     ) -> str:
-        response = self.client.models.generate_content(
-            model=self.model_name,
+        response = self._generate_with_fallback(
             contents=prompt,
             config=types.GenerateContentConfig(
                 system_instruction=system_instruction,
