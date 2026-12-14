@@ -1,0 +1,134 @@
+name: cron-cast Daily Morning Pipeline
+
+on:
+  schedule:
+    # 05:30 AM Vietnam Time (UTC+7) = 22:30 UTC daily (buffer for GitHub cron delay -> ready well before 06:45 AM)
+    - cron: "30 22 * * *"
+  workflow_dispatch:
+    inputs:
+      tts_engine:
+        description: "TTS Engine (edge = 0 VND unlimited, gemini = multi-speaker w/ auto-fallback)"
+        required: false
+        default: "edge"
+        type: choice
+        options:
+          - edge
+          - gemini
+      skip_audio:
+        description: "Only generate NotebookLM .md source docs (skip MP3 synthesis)"
+        required: false
+        default: false
+        type: boolean
+      date_override:
+        description: "Optional date override (YYYY-MM-DD in Asia/Ho_Chi_Minh)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    name: Generate Episode ${{ matrix.episode }}/3
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        episode: [1, 2, 3]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install FFmpeg
+        if: ${{ !inputs.skip_audio }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate Episode ${{ matrix.episode }} (MD + MP3)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL || 'gemini-2.5-flash-preview-tts' }}
+          TTS_ENGINE: ${{ inputs.tts_engine || vars.TTS_ENGINE || 'edge' }}
+          TIMEZONE: "Asia/Ho_Chi_Minh"
+        run: |
+          EXTRA_ARGS=""
+          if [ -n "${{ inputs.date_override }}" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --date ${{ inputs.date_override }}"
+          fi
+          if [ "${{ inputs.skip_audio }}" = "true" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --skip-audio"
+          fi
+          python -m src.main generate --episode ${{ matrix.episode }} $EXTRA_ARGS
+
+      - name: Upload episode artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cron-cast-ep-${{ matrix.episode }}
+          path: output/
+          retention-days: 3
+
+  publish:
+    name: Upload to Google Drive & Update History
+    needs: generate
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download all episode artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: cron-cast-ep-*
+          path: output/
+          merge-multiple: true
+
+      - name: Upload MP3 + NotebookLM Markdown to Google Drive
+        env:
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          GDRIVE_SERVICE_ACCOUNT_B64: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_B64 }}
+          TIMEZONE: "Asia/Ho_Chi_Minh"
+        run: |
+          EXTRA_ARGS=""
+          if [ -n "${{ inputs.date_override }}" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --date ${{ inputs.date_override }}"
+          fi
+          python -m src.main publish $EXTRA_ARGS
+
+      - name: Commit updated topic history & queue
+        run: |
+          git config user.name "cron-cast-bot"
+          git config user.email "cron-cast-bot@users.noreply.github.com"
+          git add state/history.json config/topic_queue.yaml
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(state): update daily history and topic queue [skip ci]"
+            git push
+          fi

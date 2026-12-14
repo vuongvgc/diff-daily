@@ -1,0 +1,442 @@
+"""Multi-stage Gemini scriptwriter (Outline -> Multi-Section Generation + NotebookLM Source MD)."""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+from dataclasses import dataclass, field
+from datetime import datetime
+from typing import Any, Literal
+
+from google import genai
+from google.genai import types
+from pydantic import BaseModel, Field
+from tenacity import retry, stop_after_attempt, wait_exponential
+
+logger = logging.getLogger(__name__)
+
+
+# --- Pydantic Schemas for Gemini Structured Output ---
+
+class OutlineSection(BaseModel):
+    chapter_number: int = Field(description="Thứ tự chương từ 1 đến 5")
+    title: str = Field(description="Tiêu đề ngắn gọn, hấp dẫn của chương")
+    key_points: list[str] = Field(description="3-5 ý chính sẽ phân tích sâu trong chương này")
+    target_words: int = Field(description="Số từ mục tiêu cho chương này (khoảng 550-700)")
+    contains_english_dialogue: bool = Field(
+        default=False,
+        description="True nếu chương này có hội thoại tiếng Anh giữa Andrew và Ava (chỉ dùng cho Tập 3 Thứ 2-Thứ 6)",
+    )
+
+
+class EpisodeOutline(BaseModel):
+    episode_title: str = Field(description="Tiêu đề chính thức của tập podcast bằng tiếng Việt")
+    chosen_topic: str = Field(description="Chủ đề cốt lõi cụ thể đã chọn (ngắn gọn để lưu lịch sử tránh lặp)")
+    summary_bullets: list[str] = Field(
+        description="4-5 gạch đầu dòng tóm tắt các điểm chính để làm caption Telegram"
+    )
+    sections: list[OutlineSection] = Field(description="Danh sách 4 đến 5 chương mạch lạc")
+
+
+class DialogueTurn(BaseModel):
+    speaker: Literal["Minh", "Linh", "Andrew", "Ava"] = Field(
+        description="Tên người nói. Tiếng Việt dùng Minh/Linh. Hội thoại tiếng Anh mẫu dùng Andrew/Ava."
+    )
+    lang: Literal["vi", "en"] = Field(
+        description="'vi' cho Minh/Linh, 'en' cho các câu thoại tiếng Anh chuẩn của Andrew/Ava."
+    )
+    text: str = Field(
+        description="Lời thoại tự nhiên để đọc thành tiếng. KHÔNG chứa markdown (*, #, `), KHÔNG chứa emoji hay ghi chú trong ngoặc vuông."
+    )
+
+
+class SectionScript(BaseModel):
+    chapter_title: str
+    turns: list[DialogueTurn]
+    rolling_summary: str = Field(
+        description="Tóm tắt 2-3 câu những gì vừa bàn để chuyển mạch mượt sang chương tiếp theo"
+    )
+
+
+@dataclass
+class EpisodeContent:
+    episode_num: int
+    date_str: str
+    day_vn: str
+    title: str
+    chosen_topic: str
+    summary_bullets: list[str]
+    sections: list[SectionScript]
+    source_markdown: str
+    word_count: int = 0
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+
+class ScriptWriter:
+    """Generates NotebookLM-ready Markdown source docs and 20-min multi-section podcast scripts."""
+
+    def __init__(
+        self,
+        api_key: str | None = None,
+        model_name: str | None = None,
+    ) -> None:
+        self.api_key = api_key or os.getenv("GEMINI_API_KEY")
+        if not self.api_key:
+            raise ValueError("GEMINI_API_KEY is required.")
+        self.model_name = model_name or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        self.client = genai.Client(api_key=self.api_key)
+
+    @retry(
+        reraise=True,
+        stop=stop_after_attempt(5),
+        wait=wait_exponential(multiplier=2, min=3, max=45),
+    )
+    def _call_gemini_structured(
+        self,
+        prompt: str,
+        schema: type[BaseModel],
+        system_instruction: str,
+        temperature: float = 0.75,
+    ) -> Any:
+        response = self.client.models.generate_content(
+            model=self.model_name,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=system_instruction,
+                response_mime_type="application/json",
+                response_schema=schema,
+                temperature=temperature,
+            ),
+        )
+        raw_text = response.text
+        if not raw_text:
+            raise RuntimeError("Gemini returned an empty response.")
+        return schema.model_validate_json(raw_text)
+
+    @retry(
+        reraise=True,
+        stop=stop_after_attempt(5),
+        wait=wait_exponential(multiplier=2, min=3, max=45),
+    )
+    def _call_gemini_markdown(
+        self,
+        prompt: str,
+        system_instruction: str,
+        temperature: float = 0.5,
+    ) -> str:
+        response = self.client.models.generate_content(
+            model=self.model_name,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=system_instruction,
+                temperature=temperature,
+            ),
+        )
+        return (response.text or "").strip()
+
+    def _build_episode_brief_prompt(
+        self,
+        episode_num: int,
+        now: datetime,
+        schedule_cfg: dict[str, Any],
+        news_digest: str,
+        recent_topics: list[str],
+        selected_seed_topic: str,
+        weekly_ep2_topics: list[str],
+    ) -> tuple[str, str]:
+        day_name = now.strftime("%A")
+        day_cfg = schedule_cfg["days"][day_name]
+        day_vn = day_cfg["vn_name"]
+        date_str = now.strftime("%Y-%m-%d")
+
+        avoid_str = (
+            "\n".join(f"- {t}" for t in recent_topics)
+            if recent_topics
+            else "(Chưa có lịch sử)"
+        )
+
+        if episode_num == 1:
+            ep1_cfg = schedule_cfg["episode_1_daily"]
+            system_msg = (
+                "Bạn là biên tập viên trưởng của podcast công nghệ & thời sự cao cấp 'Cron-Cast Morning'. "
+                "Nhiệm vụ: chọn lọc tin đắt giá, phân tích bản chất sâu sắc như NotebookLM Audio Overview."
+            )
+            brief = f"""
+Ngày phát sóng: {day_vn}, {date_str}
+Tập 1/3: {ep1_cfg['title_prefix']}
+
+Yêu cầu biên tập:
+{ep1_cfg['instructions']}
+
+Nguồn tin RSS thu thập trong 24-36h qua:
+{news_digest}
+"""
+            return system_msg, brief
+
+        if episode_num == 2:
+            ep2_cfg = day_cfg["episode_2"]
+            weekly_context = ""
+            if day_name == "Saturday" and weekly_ep2_topics:
+                weekly_context = (
+                    "\nCác chủ đề Tập 2 đã phát trong tuần (Thứ 2 - Thứ 6) cần kết nối:\n"
+                    + "\n".join(f"- {t}" for t in weekly_ep2_topics)
+                )
+
+            system_msg = (
+                "Bạn là Principal Software Architect & Systems Engineer. "
+                "Bạn thiết kế nội dung chuyên sâu, rõ ràng về nguyên lý gốc (first-principles), "
+                "trade-offs thực tế trong production, không nói lý thuyết suông."
+            )
+            brief = f"""
+Ngày phát sóng: {day_vn}, {date_str}
+Tập 2/3 — Chuyên đề: {ep2_cfg['theme']}
+Mô tả: {ep2_cfg['description']}
+Chủ đề gợi ý cho hôm nay: {selected_seed_topic}
+{weekly_context}
+
+Các chủ đề đã phát gần đây (TUYỆT ĐỐI KHÔNG LẶP LẠI):
+{avoid_str}
+"""
+            return system_msg, brief
+
+        # Episode 3
+        ep3_cfg = day_cfg["episode_3"]
+        mode = ep3_cfg.get("mode", "english_workplace_and_relax")
+        priority_override = (
+            f"\nChủ đề ưu tiên người nghe đặt hàng cho hôm nay: {selected_seed_topic}\n"
+            if selected_seed_topic
+            else ""
+        )
+        if mode == "english_workplace_and_relax":
+            system_msg = (
+                "Bạn là chuyên gia đào tạo tiếng Anh công sở cho Software Engineers (level B1-B2) "
+                "kiêm host podcast hài hước, sâu sắc."
+            )
+            brief = f"""
+Ngày phát sóng: {day_vn}, {date_str}
+Tập 3/3 — Luyện Nghe Tiếng Anh Công Sở & Thư Giãn Cuối Chuyến (20 phút)
+{priority_override}
+Cấu trúc BẮT BUỘC gồm 5 chương:
+- Chương 1, 2, 3 (tổng ~12 phút, ~1.700 từ): Luyện phản xạ tiếng Anh chuyên ngành Software Engineering (B1-B2).
+  + Tình huống hôm nay: {ep3_cfg['english_scenario']}
+  + Trọng tâm: {ep3_cfg['english_focus']}
+  + QUAN TRỌNG: Đánh dấu `contains_english_dialogue = true` cho Chương 1, 2, 3.
+  + Trong mỗi chương tiếng Anh: Minh & Linh giới thiệu ngữ cảnh bằng tiếng Việt -> Andrew & Ava đóng vai hội thoại tiếng Anh chuẩn, chậm rõ (mỗi câu ngắn vừa phải, tự nhiên) -> Minh & Linh phân tích cụm từ hay, sắc thái giao tiếp (nuance) và lỗi hay gặp của dev Việt.
+- Chương 4 & 5 (tổng ~8 phút, ~1.100 từ): Thư giãn cuối chuyến (`contains_english_dialogue = false`).
+  + Chủ đề: {ep3_cfg['relax_theme']}
+
+Các chủ đề đã phát gần đây (tránh lặp tình huống y hệt):
+{avoid_str}
+"""
+        else:
+            system_msg = (
+                "Bạn là biên tập viên podcast cuối tuần am hiểu công nghệ, chiến thuật bóng đá "
+                "(Ngoại hạng Anh, La Liga, Real Madrid) và các câu chuyện đời sống truyền cảm hứng."
+            )
+            brief = f"""
+Ngày phát sóng: {day_vn}, {date_str}
+Tập 3/3 — Cuối Tuần Thư Giãn, Công Nghệ & Chiến Thuật Bóng Đá (20 phút)
+{priority_override}
+Mô tả: {ep3_cfg['description']}
+Lưu ý: Tất cả các chương đều dùng tiếng Việt (Minh và Linh), `contains_english_dialogue = false`.
+
+Tin tức thể thao & công nghệ tham khảo cuối tuần:
+{news_digest}
+
+Các chủ đề đã phát gần đây (tránh lặp lại):
+{avoid_str}
+"""
+        return system_msg, brief
+
+    def generate_episode(
+        self,
+        episode_num: int,
+        now: datetime,
+        schedule_cfg: dict[str, Any],
+        news_digest: str = "",
+        recent_topics: list[str] | None = None,
+        selected_seed_topic: str = "",
+        weekly_ep2_topics: list[str] | None = None,
+    ) -> EpisodeContent:
+        """Run 3-step pipeline: 1) Outline -> 2) NotebookLM Source Doc -> 3) Multi-Section Dialogue."""
+        recent_topics = recent_topics or []
+        weekly_ep2_topics = weekly_ep2_topics or []
+        day_name = now.strftime("%A")
+        day_vn = schedule_cfg["days"][day_name]["vn_name"]
+        date_str = now.strftime("%Y-%m-%d")
+        podcast_cfg = schedule_cfg["podcast"]
+        sections_count = int(podcast_cfg.get("sections_per_episode", 5))
+
+        system_msg, brief = self._build_episode_brief_prompt(
+            episode_num=episode_num,
+            now=now,
+            schedule_cfg=schedule_cfg,
+            news_digest=news_digest,
+            recent_topics=recent_topics,
+            selected_seed_topic=selected_seed_topic,
+            weekly_ep2_topics=weekly_ep2_topics,
+        )
+
+        # STEP 1: Generate Outline
+        logger.info("[Ep %d] Step 1/3: Generating %d-chapter outline...", episode_num, sections_count)
+        outline_prompt = f"""
+Hãy lập dàn ý chi tiết cho tập podcast dài ~20 phút (~2.800 từ tiếng Việt) gồm đúng {sections_count} chương nối tiếp nhau mạch lạc.
+
+{brief}
+
+Yêu cầu:
+- Tổng `target_words` của {sections_count} chương cộng lại nằm trong khoảng 2700 - 3000 từ.
+- Mỗi chương phải có góc nhìn sâu, ví dụ cụ thể, không chung chung.
+- `summary_bullets` gồm 4-5 gạch đầu dòng ngắn gọn, súc tích để gửi kèm tin nhắn Telegram.
+"""
+        outline: EpisodeOutline = self._call_gemini_structured(
+            prompt=outline_prompt,
+            schema=EpisodeOutline,
+            system_instruction=system_msg,
+            temperature=0.65,
+        )
+        logger.info("[Ep %d] Outline created: %s (%d chapters)", episode_num, outline.episode_title, len(outline.sections))
+
+        # STEP 2: Generate NotebookLM-ready Source Reference Markdown
+        logger.info("[Ep %d] Step 2/3: Generating NotebookLM-ready Markdown source brief...", episode_num)
+        source_md_prompt = f"""
+Hãy viết một tài liệu tổng hợp chuyên sâu bằng Markdown (dùng để người nghe nạp trực tiếp vào NotebookLM tạo Audio Overview hoặc tra cứu lại sau khi lái xe).
+
+Tiêu đề tập: {outline.episode_title}
+Ngày: {day_vn}, {date_str}
+Chủ đề cốt lõi: {outline.chosen_topic}
+Dàn ý các chương:
+{json.dumps(outline.model_dump(), ensure_ascii=False, indent=2)}
+
+Dữ liệu đầu vào / Nguồn tin:
+{brief}
+
+Yêu cầu cấu trúc file Markdown:
+1. `# {outline.episode_title}` và metadata (Ngày, Tập {episode_num}/3, Chủ đề).
+2. `## Tóm tắt nhanh (Executive Summary)` với các bullet chính.
+3. Các phần phân tích sâu theo từng chương: nêu rõ nguyên lý, số liệu, ví dụ thực tế, trade-offs, bảng so sánh (nếu phù hợp).
+   - Nếu là Tập 1: giữ lại đầy đủ tên nguồn và link bài gốc (nếu có trong RSS).
+   - Nếu là Tập 3 (Thứ 2-Thứ 6): trình bày rõ kịch bản hội thoại tiếng Anh mẫu + bảng từ vựng / cấu trúc câu (Expression, Nghĩa, Cách dùng thực tế).
+4. `## Câu hỏi gợi mở cho NotebookLM / Tự suy ngẫm`: 3-5 câu hỏi hay để đào sâu thêm.
+Viết giàu thông tin, mật độ kiến thức cao (~1.200 - 1.800 từ), rõ ràng, sạch đẹp.
+"""
+        source_doc_body = self._call_gemini_markdown(
+            prompt=source_md_prompt,
+            system_instruction=system_msg,
+            temperature=0.45,
+        )
+
+        # STEP 3: Multi-Section Dialogue Script Generation
+        logger.info("[Ep %d] Step 3/3: Generating dialogue script across %d sections...", episode_num, len(outline.sections))
+        hosts_cfg = podcast_cfg["hosts"]
+        dialogue_system = f"""
+Bạn là biên kịch podcast đối thoại chuyên nghiệp phong cách NotebookLM Audio Overview bằng tiếng Việt tự nhiên.
+
+Nhân vật:
+- Minh (`speaker: "Minh"`, `lang: "vi"`): {hosts_cfg['minh']['role']}.
+- Linh (`speaker: "Linh"`, `lang: "vi"`): {hosts_cfg['linh']['role']}.
+- Andrew (`speaker: "Andrew"`, `lang: "en"`): {hosts_cfg['andrew']['role']} (CHỈ dùng khi chương có `contains_english_dialogue: true`).
+- Ava (`speaker: "Ava"`, `lang: "en"`): {hosts_cfg['ava']['role']} (CHỈ dùng khi chương có `contains_english_dialogue: true`).
+
+Quy tắc BẮT BUỘC cho lời thoại TTS:
+1. Viết hoàn toàn theo văn nói tự nhiên, sinh động, có tương tác qua lại (ví dụ: "Ờ đúng rồi đó Minh", "Khoan đã, nghe hấp dẫn nhưng thực tế có bị... không?", "Chính xác luôn!").
+2. KHÔNG dùng ký tự markdown (`*`, `**`, `#`, `-`, `` ` ``), KHÔNG dùng emoji, KHÔNG viết chỉ dẫn sân khấu như `[cười]`, `(ngừng 2 giây)`.
+3. Các lượt thoại có độ dài đa dạng (từ 1 câu phản hồi ngắn đến 3-5 câu phân tích sâu), tránh độc thoại quá dài > 120 từ một lượt.
+4. Viết ĐỦ độ dài mục tiêu (~550-700 từ mỗi chương) bằng cách đào sâu ví dụ thực tế, phân tích trade-offs và hỏi đáp tự nhiên — KHÔNG tóm tắt qua loa.
+"""
+
+        generated_sections: list[SectionScript] = []
+        rolling_context = "Bắt đầu tập podcast. Minh và Linh chào buổi sáng thính giả đang lái xe đi làm và giới thiệu ngắn gọn chủ đề hôm nay."
+        last_turns_preview = ""
+
+        for idx, sec in enumerate(outline.sections, start=1):
+            is_first = idx == 1
+            is_last = idx == len(outline.sections)
+
+            english_rule = (
+                "CHƯƠNG NÀY CÓ HỘI THOẠI TIẾNG ANH: Hãy lồng ghép 1 đoạn hội thoại thực tế (6-10 lượt nói ngắn, rõ ràng level B1-B2) "
+                "giữa Andrew (`speaker: \"Andrew\", lang: \"en\"`) và Ava (`speaker: \"Ava\", lang: \"en\"`). "
+                "Trước và sau đoạn tiếng Anh, Minh và Linh (`lang: \"vi\"`) giải thích ngữ cảnh, từ vựng đắt giá và sắc thái giao tiếp bằng tiếng Việt."
+                if sec.contains_english_dialogue
+                else "CHƯƠNG NÀY CHỈ DÙNG TIẾNG VIỆT: Chỉ dùng speaker `Minh` và `Linh` với `lang: \"vi\"`."
+            )
+
+            flow_rule = ""
+            if is_first:
+                flow_rule = f"Đây là CHƯƠNG MỞ ĐẦU của Tập {episode_num}/3 ngày {day_vn}. Chào buổi sáng thân thiện (1-2 câu) rồi đi thẳng vào nội dung chính."
+            elif is_last:
+                flow_rule = "Đây là CHƯƠNG CUỐI CÙNG. Không chào lại từ đầu. Kết thúc bằng 1-2 phút đúc kết ngắn gọn và chúc thính giả lái xe an toàn, một ngày làm việc hiệu quả."
+            else:
+                flow_rule = "Đây là CHƯƠNG GIỮA. KHÔNG chào buổi sáng lại, KHÔNG giới thiệu lại tên podcast. Nối tiếp tự nhiên từ lượt thoại ngay trước đó."
+
+            sec_prompt = f"""
+Tập {episode_num}/3: {outline.episode_title}
+Đang viết Chương {idx}/{len(outline.sections)}: {sec.title}
+Độ dài mục tiêu BẮT BUỘC: tối thiểu {sec.target_words} từ (khoảng 580 - 720 từ).
+
+Các ý chính cần đào sâu trong chương này:
+{chr(10).join(f"- {kp}" for kp in sec.key_points)}
+
+{flow_rule}
+{english_rule}
+
+Ngữ cảnh nối tiếp từ các chương trước:
+{rolling_context}
+
+{f"2 lượt thoại cuối của chương trước để bắt nhịp mượt mà:{chr(10)}{last_turns_preview}" if last_turns_preview else ""}
+
+Tài liệu tham khảo chi tiết (dùng làm nền kiến thức chuẩn xác):
+{source_doc_body[:6000]}
+"""
+            logger.info("[Ep %d]   -> Writing chapter %d/%d: %s", episode_num, idx, len(outline.sections), sec.title)
+            section_script: SectionScript = self._call_gemini_structured(
+                prompt=sec_prompt,
+                schema=SectionScript,
+                system_instruction=dialogue_system,
+                temperature=0.8,
+            )
+            generated_sections.append(section_script)
+
+            rolling_context = f"{rolling_context}\n- Chương {idx} ({sec.title}): {section_script.rolling_summary}"
+            tail = section_script.turns[-2:] if len(section_script.turns) >= 2 else section_script.turns
+            last_turns_preview = "\n".join(f"{t.speaker}: {t.text}" for t in tail)
+
+        total_words = sum(
+            len(turn.text.split())
+            for sec in generated_sections
+            for turn in sec.turns
+        )
+        logger.info("[Ep %d] Completed script: %d words across %d sections.", episode_num, total_words, len(generated_sections))
+
+        # Combine source brief + transcript appendix into the final NotebookLM Markdown
+        transcript_lines = ["\n---\n\n## Phụ lục: Kịch bản đối thoại đầy đủ (Transcript)\n"]
+        for idx, sec in enumerate(generated_sections, start=1):
+            transcript_lines.append(f"### Chương {idx}: {sec.chapter_title}\n")
+            for turn in sec.turns:
+                transcript_lines.append(f"**{turn.speaker}:** {turn.text}\n")
+
+        full_markdown = source_doc_body + "\n" + "\n".join(transcript_lines)
+
+        return EpisodeContent(
+            episode_num=episode_num,
+            date_str=date_str,
+            day_vn=day_vn,
+            title=outline.episode_title,
+            chosen_topic=outline.chosen_topic,
+            summary_bullets=outline.summary_bullets,
+            sections=generated_sections,
+            source_markdown=full_markdown,
+            word_count=total_words,
+            metadata={
+                "episode_num": episode_num,
+                "date": date_str,
+                "day_name": day_name,
+                "day_vn": day_vn,
+                "title": outline.episode_title,
+                "chosen_topic": outline.chosen_topic,
+                "summary_bullets": outline.summary_bullets,
+                "word_count": total_words,
+                "sections_count": len(generated_sections),
+            },
+        )

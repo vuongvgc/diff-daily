@@ -1,0 +1,237 @@
+# cron-cast: 7-Day Morning Podcast Schedule & RSS Configuration
+# Timezone: Asia/Ho_Chi_Minh (UTC+7)
+
+podcast:
+  name: "Cron-Cast Morning"
+  target_words_per_episode: 2800
+  sections_per_episode: 5
+  words_per_section_min: 550
+  words_per_section_max: 700
+  hosts:
+    minh:
+      name: "Minh"
+      role: "Host A - Senior Architect, điềm tĩnh, tư duy hệ thống, giải thích bản chất từ tổng quan xuống chi tiết"
+      edge_voice: "vi-VN-NamMinhNeural"
+      gemini_voice: "Charon"
+    linh:
+      name: "Linh"
+      role: "Host B - Staff Engineer, nhanh nhạy, đặt câu hỏi phản biện thực tế, liên hệ ví dụ đời thường và pha chút hài hước tự nhiên"
+      edge_voice: "vi-VN-HoaiMyNeural"
+      gemini_voice: "Aoede"
+    andrew:
+      name: "Andrew"
+      role: "Native English Male Speaker (slow, clear B1-B2 software engineering dialogue)"
+      edge_voice: "en-US-AndrewNeural"
+      gemini_voice: "Puck"
+    ava:
+      name: "Ava"
+      role: "Native English Female Speaker (slow, clear B1-B2 software engineering dialogue)"
+      edge_voice: "en-US-AvaNeural"
+      gemini_voice: "Kore"
+  audio:
+    sample_rate: 24000
+    channels: 1
+    bitrate: "96k"
+    turn_pause_ms: 350
+    section_pause_ms: 800
+    loudnorm_filter: "loudnorm=I=-16:TP=-1.5:LRA=7"
+
+# High-signal RSS feeds (24h window, with automatic fallback if any feed fails)
+rss_feeds:
+  tech_ai:
+    - name: "Hacker News Frontpage"
+      url: "https://hnrss.org/frontpage?count=15"
+      max_items: 8
+    - name: "TechCrunch AI"
+      url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+      max_items: 6
+    - name: "The Verge Tech"
+      url: "https://www.theverge.com/rss/index.xml"
+      max_items: 6
+    - name: "Ars Technica"
+      url: "https://feeds.arstechnica.com/arstechnica/technology-lab"
+      max_items: 5
+    - name: "OpenAI News"
+      url: "https://openai.com/news/rss.xml"
+      max_items: 3
+    - name: "Google AI Blog"
+      url: "https://blog.google/technology/ai/rss/"
+      max_items: 3
+
+  software_engineering:
+    - name: "InfoQ"
+      url: "https://feed.infoq.com/"
+      max_items: 5
+    - name: "ByteByteGo / High Scalability"
+      url: "https://highscalability.com/rss/"
+      max_items: 4
+    - name: "Martin Fowler"
+      url: "https://martinfowler.com/feed.atom"
+      max_items: 3
+    - name: "Cloudflare Blog"
+      url: "https://blog.cloudflare.com/rss/"
+      max_items: 4
+    - name: "GitHub Blog Engineering"
+      url: "https://github.blog/engineering/feed/"
+      max_items: 4
+
+  world_economy:
+    - name: "BBC Business"
+      url: "https://feeds.bbci.co.uk/news/business/rss.xml"
+      max_items: 5
+    - name: "CNBC World"
+      url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362"
+      max_items: 5
+    - name: "VnExpress Kinh Doanh"
+      url: "https://vnexpress.net/rss/kinh-doanh.rss"
+      max_items: 5
+
+  football:
+    - name: "BBC Football"
+      url: "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      max_items: 6
+    - name: "ESPN Football"
+      url: "https://www.espn.com/espn/rss/soccer/news"
+      max_items: 6
+    - name: "Managing Madrid (Real Madrid)"
+      url: "https://www.managingmadrid.com/rss/current.xml"
+      max_items: 5
+    - name: "VnExpress The Thao"
+      url: "https://vnexpress.net/rss/the-thao.rss"
+      max_items: 5
+
+# Episode 1 is fixed daily (24h News & Tech Pulse)
+episode_1_daily:
+  title_prefix: "Tin Nóng 24h & Nhịp Đập Công Nghệ"
+  categories: ["tech_ai", "software_engineering", "world_economy", "football"]
+  max_age_hours: 36
+  instructions: >
+    Chọn lọc 5 đến 7 tin đắt giá và có tác động thực tế nhất trong 24 giờ qua
+    (phải phủ đủ: AI/Công nghệ & Kỹ thuật phần mềm, Kinh tế/Thế giới, và điểm nhấn Bóng đá
+    Ngoại hạng Anh / La Liga / Real Madrid nếu có tin nổi bật).
+    KHÔNG đọc điểm tin khô khan kiểu bản tin thời sự. Hãy phân tích sâu:
+    Vì sao sự kiện này xảy ra? Tác động gì tới kỹ sư phần mềm, doanh nghiệp hoặc người dùng?
+    Góc nhìn phản biện của Linh và phân tích hệ thống của Minh là gì?
+
+# 7-Day Rotation Schedule for Episode 2 & Episode 3
+days:
+  Monday:
+    vn_name: "Thứ 2"
+    episode_2:
+      theme: "Software Architecture & Design Patterns"
+      description: "Từ nguyên lý cốt lõi đến trade-offs thực tế trong hệ thống production."
+      seed_topics:
+        - "Modular Monolith vs Microservices: Khi nào tách service là sai lầm đắt giá?"
+        - "Hexagonal Architecture (Ports & Adapters) & Clean Architecture trong dự án thực tế"
+        - "Event-Driven Architecture: Choreographed vs Orchestrated Saga Pattern"
+        - "CQRS & Event Sourcing: Lợi ích thực sự và những cái bẫy vận hành"
+        - "Resilience Patterns: Circuit Breaker, Bulkhead, Retry with Jitter & Idempotency"
+        - "Domain-Driven Design (DDD): Bounded Context & Anti-Corruption Layer trong hệ thống legacy"
+    episode_3:
+      mode: "english_workplace_and_relax"
+      english_scenario: "Daily Standup & Blocking Issues"
+      english_focus: "Cách báo cáo tiến độ ngắn gọn, nêu blocker rõ ràng, xin hỗ trợ mà không bị cảm giác đổ lỗi (level B1-B2)."
+      relax_theme: "Chuyện nghề dev đầu tuần (Monday deploy disasters, chuyện intern hài hước) & 1 ý tưởng khoa học/tư duy thú vị."
+
+  Tuesday:
+    vn_name: "Thứ 3"
+    episode_2:
+      theme: "Database Internals & Distributed Systems"
+      description: "Cơ chế lưu trữ, indexing, replication, consensus và xử lý dữ liệu lớn."
+      seed_topics:
+        - "B-Tree vs LSM-Tree: Vì sao Postgres chọn B-Tree còn Cassandra/RocksDB chọn LSM-Tree?"
+        - "MVCC & Isolation Levels: Read Committed, Repeatable Read, Serializable và Phantom Reads"
+        - "Database Indexing nâng cao: Composite Index, Covering Index và chi phí Write Amplification"
+        - "Replication & Consensus: Leader-Follower, Split-Brain và trực giác về Raft"
+        - "Sharding & Partitioning: Consistent Hashing, Hot Partition và chiến lược rebalance"
+        - "Write-Ahead Logging (WAL) & Crash Recovery: Làm sao DB không mất dữ liệu khi mất điện?"
+    episode_3:
+      mode: "english_workplace_and_relax"
+      english_scenario: "Pull Request & Code Review Discussions"
+      english_focus: "Cách góp ý code review lịch sự nhưng sắc bén, phản hồi khi không đồng ý với reviewer và đề xuất refactor (level B1-B2)."
+      relax_theme: "Hài lập trình (từ điển thuật ngữ code review kiểu 'nitpick', 'LGTM') & 1 nghịch lý toán học/tâm lý học thú vị."
+
+  Wednesday:
+    vn_name: "Thứ 4"
+    episode_2:
+      theme: "Salesforce Enterprise Architecture & Agentforce"
+      description: "Multi-tenancy, governor limits, integration patterns và xây dựng AI Agents trên Salesforce."
+      seed_topics:
+        - "Kiến trúc Multi-Tenant của Salesforce & cách Governor Limits định hình tư duy code Apex"
+        - "Salesforce Integration Patterns: Request-Reply, Fire-and-Forget, Batch Sync & Platform Events"
+        - "Agentforce Architecture: Atlas Reasoning Engine, Topics, Actions và Guardrails trong doanh nghiệp"
+        - "Large Data Volumes (LDV) trong Salesforce: Skinny Tables, Selective Queries & Archiving Strategy"
+        - "Apex Async Architecture: Queueable, Batch Apex, Platform Events & Change Data Capture (CDC)"
+        - "Data Cloud & Zero-Copy Integration: Kết nối Salesforce với Snowflake/BigQuery cho AI Agents"
+    episode_3:
+      mode: "english_workplace_and_relax"
+      english_scenario: "Debugging Production Incidents & War Room"
+      english_focus: "Giao tiếp bình tĩnh trong sự cố production: mô tả triệu chứng, khoanh vùng root cause, đề xuất rollback/hotfix và viết postmortem (level B1-B2)."
+      relax_theme: "Chuyện 'intern xóa nhầm DB production' kinh điển trong lịch sử công nghệ & 1 kiến thức thú vị về lịch sử máy tính."
+
+  Thursday:
+    vn_name: "Thứ 5"
+    episode_2:
+      theme: "Case Study Hệ Thống Thực Tế"
+      description: "Phân tích kiến trúc của các hệ thống lớn: Payment, Order Management, ERP, High-scale."
+      seed_topics:
+        - "Kiến trúc hệ thống Payment (Stripe/Adyen): Double-entry Ledger, Idempotency & Reconciliation"
+        - "Order Management System (OMS) quy mô Flash Sale: Giữ tồn kho (Inventory Reservation) không bị oversell"
+        - "Kiến trúc Notification System gửi hàng triệu tin nhắn/phút không trùng lặp"
+        - "Thiết kế Rate Limiter phân tán (Token Bucket, Sliding Window với Redis Lua Script)"
+        - "Kiến trúc ERP hiện đại: Tách lõi tài chính kế toán khỏi luồng vận hành tốc độ cao"
+        - "Uber / Grab Dispatch System: Geospatial Indexing (H3/QuadTree) & Matching thời gian thực"
+    episode_3:
+      mode: "english_workplace_and_relax"
+      english_scenario: "Technical Design Review & Trade-off Discussions"
+      english_focus: "Cách trình bày RFC/Design Doc, bảo vệ phương án kiến trúc, nói về trade-offs (latency vs consistency, build vs buy) (level B1-B2)."
+      relax_theme: "Hài nghề Architect ('It depends!') & 1 câu chuyện kinh doanh/sản phẩm công nghệ bất ngờ."
+
+  Friday:
+    vn_name: "Thứ 6"
+    episode_2:
+      theme: "AI Engineering & Developer Productivity"
+      description: "LLM workflows, Model Context Protocol (MCP), AI coding agents và automation thực chiến."
+      seed_topics:
+        - "Model Context Protocol (MCP): Chuẩn hóa cách AI Agents kết nối công cụ và dữ liệu doanh nghiệp"
+        - "Agentic Workflows vs Simple Prompt Chains: Thiết kế Router, Tool-Use, Evaluator-Optimizer"
+        - "RAG Production Grade: Hybrid Search, Reranking, Chunking Strategy và đánh giá bằng Evals"
+        - "AI Coding Agents trong quy trình team: Context Engineering, Review tự động và kiểm soát chất lượng"
+        - "LLM Cost & Latency Optimization: Prompt Caching, Model Routing và Structured Outputs"
+        - "Observability & Guardrails cho hệ thống AI: Chống Prompt Injection và Hallucination"
+    episode_3:
+      mode: "english_workplace_and_relax"
+      english_scenario: "Async Slack Communication & Stakeholder Alignment"
+      english_focus: "Cách viết tin nhắn Slack/Teams súc tích, thương lượng deadline với PM/Product Owner khi scope phình to (level B1-B2)."
+      relax_theme: "Chuyện vui ngày Thứ 6 ('Never deploy on Friday') & 1 phát minh hoặc xu hướng tương lai truyền cảm hứng."
+
+  Saturday:
+    vn_name: "Thứ 7"
+    episode_2:
+      theme: "Deep Dive Tổng Hợp Kiến Trúc Tuần"
+      description: "Kết nối các chủ đề kỹ thuật đã nghe từ Thứ 2 đến Thứ 6 thành một bức tranh hệ thống hoàn chỉnh."
+      seed_topics:
+        - "Kết nối kiến trúc tuần: Xây dựng một nền tảng thương mại tích hợp AI Agent từ Architecture, DB, Salesforce đến Production"
+        - "Mental Models của Staff/Principal Engineer: Cách ghép nối các mảnh ghép hệ thống thành quyết định thực tế"
+        - "Từ lý thuyết đến vận hành: Những trade-off xuyên suốt giữa Software Architecture, Data và AI Engineering"
+    episode_3:
+      mode: "weekend_relax"
+      rss_categories: ["football", "tech_ai"]
+      description: "Tổng hợp câu chuyện công nghệ cuối tuần, phân tích chiến thuật bóng đá (Ngoại hạng Anh / La Liga / Real Madrid) và chuyện đời sống nhẹ nhàng."
+
+  Sunday:
+    vn_name: "Chủ Nhật"
+    episode_2:
+      theme: "Tư Duy Kỹ Sư & Hệ Thống Mở Rộng"
+      description: "Cơ khí, ô tô, điện tử hoặc khoa học ứng dụng dưới góc nhìn nguyên lý gốc (First-Principles Thinking)."
+      seed_topics:
+        - "Hộp số tự động, ly hợp kép (DCT) và hệ truyền động Hybrid/EV nhìn từ góc độ kỹ sư hệ thống"
+        - "Hệ thống phanh ABS, cân bằng điện tử ESP và vòng lặp điều khiển thời gian thực (Real-time Control Loop) trên ô tô"
+        - "Động cơ phản lực máy bay & nguyên lý khí động học: Tại sao thiết kế lại tối ưu cho độ tin cậy 99.9999%?"
+        - "Từ bán dẫn Silicon đến CPU hiện đại: Pipeline, Branch Prediction và Cache Hierarchy hoạt động vật lý ra sao?"
+        - "Lưới điện quốc gia & bài toán cân bằng tần số 50Hz theo từng mili-giây"
+        - "Đồng hồ cơ Thụy Sĩ (Escapement & Tourbillon): Nghệ thuật cơ khí chính xác dưới góc nhìn First-Principles"
+    episode_3:
+      mode: "weekend_relax"
+      rss_categories: ["football", "tech_ai"]
+      description: "Câu chuyện công nghệ nhẹ nhàng ngày Chủ Nhật, góc nhìn chiến thuật bóng đá cuối tuần và một chủ đề đời sống/tâm lý giúp nạp năng lượng cho tuần mới."

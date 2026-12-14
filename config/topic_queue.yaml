@@ -1,0 +1,15 @@
+# Hàng đợi đặt hàng chủ đề ưu tiên (Priority Topic Queue)
+#
+# Cách dùng:
+# - Thêm bất kỳ chủ đề nào bạn muốn nghe vào sáng hôm sau dưới mục `queue:`.
+# - Mặc định mỗi mục sẽ được phát ở Tập 2 (Chuyên đề kỹ thuật). Bạn có thể ghi rõ `episode: 3` nếu muốn.
+# - Sau khi phát & upload lên Google Drive thành công, hệ thống sẽ tự động xóa mục đó khỏi hàng đợi.
+# - Khi `queue: []` (trống), hệ thống tự động quay lại lịch xoay vòng 7 ngày trong schedule_config.yaml.
+#
+# Ví dụ:
+# queue:
+#   - topic: "Salesforce Flow vs Apex Trigger: Khi nào nên dùng cái nào ở quy mô Enterprise?"
+#     notes: "Phân tích rõ governor limits, maintainability và hiệu năng khi bulk insert 100k records"
+#   - "Redis Distributed Lock (Redlock) và các tranh cãi kinh điển trong hệ thống phân tán"
+
+queue: []

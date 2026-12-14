@@ -1,0 +1,451 @@
+"""Pluggable TTS engine (edge-tts & Gemini Multi-Speaker TTS) + FFmpeg post-processing."""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import os
+import shutil
+import subprocess
+import tempfile
+import wave
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import edge_tts
+from google import genai
+from google.genai import types
+from tenacity import retry, stop_after_attempt, wait_exponential
+
+from src.normalizer import normalize_for_tts
+from src.scriptwriter import EpisodeContent
+
+logger = logging.getLogger(__name__)
+
+
+@dataclass
+class AudioBuildResult:
+    mp3_path: Path
+    duration_seconds: int
+    file_size_mb: float
+    engine_used: str
+
+
+def _run_ffmpeg(cmd: list[str]) -> None:
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise RuntimeError(f"FFmpeg failed ({proc.returncode}): {proc.stderr[-600:]}")
+
+
+def _get_audio_duration_seconds(audio_path: Path) -> int:
+    cmd = [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        str(audio_path),
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        return 0
+    try:
+        return int(round(float(proc.stdout.strip())))
+    except ValueError:
+        return 0
+
+
+def _generate_silence_wav(out_path: Path, duration_ms: int, sample_rate: int = 24000) -> None:
+    duration_sec = duration_ms / 1000.0
+    _run_ffmpeg(
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            f"anullsrc=r={sample_rate}:cl=mono",
+            "-t",
+            f"{duration_sec:.3f}",
+            "-c:a",
+            "pcm_s16le",
+            str(out_path),
+        ]
+    )
+
+
+def _convert_to_standard_wav(src_path: Path, dst_path: Path, sample_rate: int = 24000) -> None:
+    _run_ffmpeg(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(src_path),
+            "-ar",
+            str(sample_rate),
+            "-ac",
+            "1",
+            "-c:a",
+            "pcm_s16le",
+            str(dst_path),
+        ]
+    )
+
+
+def _write_pcm_to_wav(pcm_bytes: bytes, out_path: Path, sample_rate: int = 24000) -> None:
+    with wave.open(str(out_path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)  # 16-bit PCM
+        wf.setframerate(sample_rate)
+        wf.writeframes(pcm_bytes)
+
+
+class EdgeTTSRenderer:
+    """Async edge-tts renderer with concurrency throttling and retry."""
+
+    def __init__(self, hosts_cfg: dict[str, Any], max_concurrency: int = 4) -> None:
+        self.voice_map = {
+            "Minh": hosts_cfg["minh"]["edge_voice"],
+            "Linh": hosts_cfg["linh"]["edge_voice"],
+            "Andrew": hosts_cfg["andrew"]["edge_voice"],
+            "Ava": hosts_cfg["ava"]["edge_voice"],
+        }
+        self.semaphore = asyncio.Semaphore(max_concurrency)
+
+    @retry(
+        reraise=True,
+        stop=stop_after_attempt(4),
+        wait=wait_exponential(multiplier=1.5, min=2, max=20),
+    )
+    async def _synthesize_one(
+        self,
+        text: str,
+        voice: str,
+        rate: str,
+        raw_mp3_path: Path,
+    ) -> None:
+        async with self.semaphore:
+            communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate)
+            await communicate.save(str(raw_mp3_path))
+
+    async def render_turns(
+        self,
+        episode: EpisodeContent,
+        work_dir: Path,
+        sample_rate: int = 24000,
+    ) -> list[list[Path]]:
+        """Render all sections & turns into standardized WAV files."""
+        tasks = []
+        plan: list[list[tuple[Path, Path]]] = []
+
+        for s_idx, section in enumerate(episode.sections):
+            sec_pairs: list[tuple[Path, Path]] = []
+            for t_idx, turn in enumerate(section.turns):
+                clean_text = normalize_for_tts(turn.text, lang=turn.lang)
+                if not clean_text:
+                    continue
+                voice = self.voice_map.get(turn.speaker, self.voice_map["Minh"])
+                # Slightly slower rate for English B1-B2 learning dialogues so it's crystal clear while driving
+                rate = "-8%" if turn.lang == "en" else "+0%"
+
+                raw_mp3 = work_dir / f"s{s_idx:02d}_t{t_idx:03d}.mp3"
+                std_wav = work_dir / f"s{s_idx:02d}_t{t_idx:03d}.wav"
+                sec_pairs.append((raw_mp3, std_wav))
+                tasks.append(self._synthesize_one(clean_text, voice, rate, raw_mp3))
+            plan.append(sec_pairs)
+
+        logger.info("[Ep %d] Rendering %d dialogue turns via edge-tts...", episode.episode_num, len(tasks))
+        await asyncio.gather(*tasks)
+
+        section_wavs: list[list[Path]] = []
+        for sec_pairs in plan:
+            wavs: list[Path] = []
+            for raw_mp3, std_wav in sec_pairs:
+                if raw_mp3.exists() and raw_mp3.stat().st_size > 0:
+                    _convert_to_standard_wav(raw_mp3, std_wav, sample_rate=sample_rate)
+                    wavs.append(std_wav)
+            if wavs:
+                section_wavs.append(wavs)
+        return section_wavs
+
+
+class GeminiTTSRenderer:
+    """Gemini Multi-Speaker TTS renderer (chunks dialogue by 2-speaker groups, PCM -> WAV)."""
+
+    def __init__(
+        self,
+        hosts_cfg: dict[str, Any],
+        api_key: str | None = None,
+        model_name: str | None = None,
+    ) -> None:
+        self.api_key = api_key or os.getenv("GEMINI_API_KEY")
+        if not self.api_key:
+            raise ValueError("GEMINI_API_KEY is required for gemini-tts.")
+        self.model_name = model_name or os.getenv("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts")
+        self.client = genai.Client(api_key=self.api_key)
+        self.voice_map = {
+            "Minh": hosts_cfg["minh"].get("gemini_voice", "Charon"),
+            "Linh": hosts_cfg["linh"].get("gemini_voice", "Aoede"),
+            "Andrew": hosts_cfg["andrew"].get("gemini_voice", "Puck"),
+            "Ava": hosts_cfg["ava"].get("gemini_voice", "Kore"),
+        }
+
+    @retry(
+        reraise=True,
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(multiplier=2, min=3, max=30),
+    )
+    def _synthesize_chunk(
+        self,
+        chunk_turns: list[tuple[str, str, str]],
+        out_wav_path: Path,
+        sample_rate: int = 24000,
+    ) -> None:
+        # Determine the 2 speakers in this chunk (Gemini multi-speaker supports 2 speakers per call)
+        speakers = sorted({spk for spk, _, _ in chunk_turns})
+        lang = chunk_turns[0][1]
+        if len(speakers) == 1:
+            # Add partner speaker to keep multi-speaker config valid
+            partner = "Linh" if speakers[0] == "Minh" else ("Minh" if lang == "vi" else ("Ava" if speakers[0] == "Andrew" else "Andrew"))
+            speakers.append(partner)
+
+        style_hint = (
+            "Speak clearly and slightly slowly at a natural B1-B2 English teaching pace:"
+            if lang == "en"
+            else "Đọc đoạn hội thoại podcast tiếng Việt sau với giọng tự nhiên, ấm áp, trò chuyện như hai người bạn kỹ sư:"
+        )
+        transcript = "\n".join(f"{spk}: {txt}" for spk, _, txt in chunk_turns)
+        prompt = f"{style_hint}\n\n{transcript}"
+
+        speaker_configs = [
+            types.SpeakerVoiceConfig(
+                speaker=spk,
+                voice_config=types.VoiceConfig(
+                    prebuilt_voice_config=types.PrebuiltVoiceConfig(
+                        voice_name=self.voice_map.get(spk, "Charon")
+                    )
+                ),
+            )
+            for spk in speakers[:2]
+        ]
+
+        response = self.client.models.generate_content(
+            model=self.model_name,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                response_modalities=["AUDIO"],
+                speech_config=types.SpeechConfig(
+                    multi_speaker_voice_config=types.MultiSpeakerVoiceConfig(
+                        speaker_voice_configs=speaker_configs
+                    )
+                ),
+            ),
+        )
+
+        audio_bytes = None
+        for cand in response.candidates or []:
+            for part in cand.content.parts or []:
+                if getattr(part, "inline_data", None) and part.inline_data.data:
+                    audio_bytes = part.inline_data.data
+                    break
+            if audio_bytes:
+                break
+
+        if not audio_bytes:
+            raise RuntimeError("Gemini TTS returned no audio bytes.")
+
+        raw_wav = out_wav_path.with_suffix(".raw.wav")
+        _write_pcm_to_wav(audio_bytes, raw_wav, sample_rate=24000)
+        _convert_to_standard_wav(raw_wav, out_wav_path, sample_rate=sample_rate)
+
+    def render_sections(
+        self,
+        episode: EpisodeContent,
+        work_dir: Path,
+        sample_rate: int = 24000,
+    ) -> list[list[Path]]:
+        """Group consecutive same-language turns into chunks (max ~350 words) and render."""
+        section_wavs: list[list[Path]] = []
+        for s_idx, section in enumerate(episode.sections):
+            chunks: list[list[tuple[str, str, str]]] = []
+            current_chunk: list[tuple[str, str, str]] = []
+            current_lang: str | None = None
+            current_words = 0
+
+            for turn in section.turns:
+                clean_text = normalize_for_tts(turn.text, lang=turn.lang)
+                if not clean_text:
+                    continue
+                words = len(clean_text.split())
+                if current_chunk and (turn.lang != current_lang or current_words + words > 320):
+                    chunks.append(current_chunk)
+                    current_chunk = []
+                    current_words = 0
+                current_chunk.append((turn.speaker, turn.lang, clean_text))
+                current_lang = turn.lang
+                current_words += words
+
+            if current_chunk:
+                chunks.append(current_chunk)
+
+            wavs: list[Path] = []
+            for c_idx, chunk in enumerate(chunks):
+                out_wav = work_dir / f"gem_s{s_idx:02d}_c{c_idx:02d}.wav"
+                logger.info(
+                    "[Ep %d] Rendering section %d chunk %d/%d via Gemini TTS...",
+                    episode.episode_num,
+                    s_idx + 1,
+                    c_idx + 1,
+                    len(chunks),
+                )
+                self._synthesize_chunk(chunk, out_wav, sample_rate=sample_rate)
+                wavs.append(out_wav)
+            if wavs:
+                section_wavs.append(wavs)
+        return section_wavs
+
+
+async def build_episode_audio(
+    episode: EpisodeContent,
+    output_mp3_path: Path,
+    schedule_cfg: dict[str, Any],
+    engine: str | None = None,
+) -> AudioBuildResult:
+    """Synthesize episode audio, insert pauses, normalize loudness for car cabin, export MP3."""
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError("ffmpeg is not installed or not in PATH.")
+
+    podcast_cfg = schedule_cfg["podcast"]
+    audio_cfg = podcast_cfg["audio"]
+    hosts_cfg = podcast_cfg["hosts"]
+
+    sample_rate = int(audio_cfg.get("sample_rate", 24000))
+    bitrate = str(audio_cfg.get("bitrate", "96k"))
+    turn_pause_ms = int(audio_cfg.get("turn_pause_ms", 350))
+    section_pause_ms = int(audio_cfg.get("section_pause_ms", 800))
+    loudnorm_filter = str(audio_cfg.get("loudnorm_filter", "loudnorm=I=-16:TP=-1.5:LRA=7"))
+
+    chosen_engine = (engine or os.getenv("TTS_ENGINE", "edge")).strip().lower()
+    output_mp3_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(prefix=f"croncast_ep{episode.episode_num}_") as tmp:
+        work_dir = Path(tmp)
+        section_wavs: list[list[Path]] = []
+        engine_used = chosen_engine
+
+        if chosen_engine == "gemini":
+            try:
+                gemini_renderer = GeminiTTSRenderer(hosts_cfg=hosts_cfg)
+                section_wavs = await asyncio.to_thread(
+                    gemini_renderer.render_sections,
+                    episode,
+                    work_dir,
+                    sample_rate,
+                )
+            except Exception as exc:
+                logger.warning(
+                    "[Ep %d] Gemini TTS failed (%s). Falling back automatically to edge-tts!",
+                    episode.episode_num,
+                    exc,
+                )
+                engine_used = "edge (fallback)"
+                edge_renderer = EdgeTTSRenderer(hosts_cfg=hosts_cfg)
+                section_wavs = await edge_renderer.render_turns(
+                    episode, work_dir, sample_rate=sample_rate
+                )
+        else:
+            engine_used = "edge"
+            edge_renderer = EdgeTTSRenderer(hosts_cfg=hosts_cfg)
+            section_wavs = await edge_renderer.render_turns(
+                episode, work_dir, sample_rate=sample_rate
+            )
+
+        if not section_wavs:
+            raise RuntimeError(f"[Ep {episode.episode_num}] No audio segments were generated.")
+
+        # Generate reusable silence tracks
+        turn_silence = work_dir / "silence_turn.wav"
+        section_silence = work_dir / "silence_section.wav"
+        _generate_silence_wav(turn_silence, turn_pause_ms, sample_rate=sample_rate)
+        _generate_silence_wav(section_silence, section_pause_ms, sample_rate=sample_rate)
+
+        # Build FFmpeg concat list
+        concat_lines: list[str] = []
+        for s_idx, wavs in enumerate(section_wavs):
+            for w_idx, wav_file in enumerate(wavs):
+                concat_lines.append(f"file '{wav_file.as_posix()}'")
+                if w_idx < len(wavs) - 1:
+                    concat_lines.append(f"file '{turn_silence.as_posix()}'")
+            if s_idx < len(section_wavs) - 1:
+                concat_lines.append(f"file '{section_silence.as_posix()}'")
+
+        concat_list_path = work_dir / "concat_list.txt"
+        concat_list_path.write_text("\n".join(concat_lines), encoding="utf-8")
+
+        merged_wav = work_dir / "merged.wav"
+        logger.info("[Ep %d] Concatenating audio segments with FFmpeg...", episode.episode_num)
+        _run_ffmpeg(
+            [
+                "ffmpeg",
+                "-y",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                str(concat_list_path),
+                "-c",
+                "copy",
+                str(merged_wav),
+            ]
+        )
+
+        # Post-process: loudnorm for car cabin + export mono MP3 with ID3 tags
+        logger.info("[Ep %d] Applying loudnorm & encoding MP3 (%s)...", episode.episode_num, bitrate)
+        _run_ffmpeg(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(merged_wav),
+                "-af",
+                loudnorm_filter,
+                "-ac",
+                "1",
+                "-ar",
+                str(sample_rate),
+                "-c:a",
+                "libmp3lame",
+                "-b:a",
+                bitrate,
+                "-metadata",
+                f"title=Tập {episode.episode_num}/3 - {episode.title}",
+                "-metadata",
+                "artist=Cron-Cast (Minh & Linh)",
+                "-metadata",
+                f"album=Cron-Cast {episode.date_str}",
+                "-metadata",
+                f"date={episode.date_str}",
+                str(output_mp3_path),
+            ]
+        )
+
+    duration_sec = _get_audio_duration_seconds(output_mp3_path)
+    size_mb = round(output_mp3_path.stat().st_size / (1024 * 1024), 2)
+    logger.info(
+        "[Ep %d] Audio ready: %s (%.1f min, %.2f MB, engine=%s)",
+        episode.episode_num,
+        output_mp3_path.name,
+        duration_sec / 60.0,
+        size_mb,
+        engine_used,
+    )
+    return AudioBuildResult(
+        mp3_path=output_mp3_path,
+        duration_seconds=duration_sec,
+        file_size_mb=size_mb,
+        engine_used=engine_used,
+    )
