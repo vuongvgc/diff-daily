@@ -41,6 +41,38 @@
       "day_name": "Tuesday",
       "title": "Tập 3: Code Review Sắc Sảo Mà Vẫn Giữ Được Tình Đồng Chí",
       "topic": "Phân biệt Nitpick và Blocking Comment trong Code Review, cách phản hồi lịch sự và chuyên nghiệp cho Software Engineer B1-B2"
+    },
+    {
+      "date": "2026-12-15",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Tuesday",
+      "title": "Cron-Cast Morning: Nvidia Xóa Sạch Đỉnh Cao, Salesforce Tái Định Nghĩa Trí Tuệ Nhân Tạo & Bão Lửa Ngoại Hạng Anh",
+      "topic": "Bản tin tổng hợp nóng 24h: Biến động tài chính Nvidia, hạ tầng AI doanh nghiệp từ Salesforce & Amazon, chiến dịch tấn công mạng chính phủ Mỹ và đại chiến pháp lý Ngoại hạng Anh."
+    },
+    {
+      "date": "2026-12-15",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Tuesday",
+      "title": "Tập 2: Salesforce Data Modeling chuẩn Enterprise — Bản đồ Kiến thức, Relationship Dynamics & Limits",
+      "topic": "Salesforce Data Modeling chuẩn Enterprise: Standard vs Custom Objects, Relationship Trade-offs (Master-Detail vs Lookup), Junction Objects và Roll-up Summary Limits"
+    },
+    {
+      "date": "2026-12-15",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Tuesday",
+      "title": "Tập 3: Phản Hồi Khi Không Đồng Ý Với Nhận Xét Của Reviewer (Trade-offs & Dữ Liệu)",
+      "topic": "Phản hồi không đồng ý với nhận xét của Reviewer trong Code Review"
+    },
+    {
+      "date": "2026-12-15",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Tuesday",
+      "title": "Tâm lý học đầu tư: Vì sao người thông minh và giỏi logic như dân IT vẫn hay đu đỉnh bán đáy?",
+      "topic": "Tâm lý học đầu tư và bẫy nhận thức của kỹ sư công nghệ trong thị trường tài chính"
     }
   ]
 }

@@ -27,6 +27,20 @@
       "date": "2026-12-15",
       "title": "Viết & nói góp ý Code Review lịch sự (Nitpick vs Blocking Comment)",
       "episode_num": 3
+    },
+    {
+      "lesson_id": "sf-data-01",
+      "track_id": "sf-data",
+      "date": "2026-12-15",
+      "title": "Salesforce Data Modeling chuẩn Enterprise: Standard vs Custom Objects & Relationships",
+      "episode_num": 2
+    },
+    {
+      "lesson_id": "eng-tue-02",
+      "track_id": "eng-pr",
+      "date": "2026-12-15",
+      "title": "Phản hồi khi bạn không đồng ý với nhận xét của Reviewer",
+      "episode_num": 3
     }
   ]
 }

@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-15 13:08 ICT",
+  "generated_at": "2026-12-15 16:37 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@ window.__DASHBOARD_DATA__ = {
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 0,
+    "ep2_done": 1,
     "ep2_total": 72,
-    "ep2_percent": 0,
-    "ep3_done": 2,
+    "ep2_percent": 1,
+    "ep3_done": 3,
     "ep3_total": 20,
-    "ep3_percent": 10,
+    "ep3_percent": 15,
     "queue_count": 0,
-    "episodes_generated": 6,
+    "episodes_generated": 10,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -97,14 +97,14 @@ window.__DASHBOARD_DATA__ = {
         "description": "Data Modeling, Large Data Volumes (LDV), Selective SOQL, Query Optimizer, Custom Indexes, Skinny Tables, Data Skew, Archiving & Data Cloud.",
         "is_weekly_review": false,
         "track_id": "sf-data",
-        "completed_count": 0,
+        "completed_count": 1,
         "total_count": 12,
         "next_lesson": {
-          "index": 1,
-          "id": "sf-data-01",
+          "index": 2,
+          "id": "sf-data-02",
           "level": "L1",
-          "title": "Salesforce Data Modeling chuẩn Enterprise: Standard vs Custom Objects & Relationships",
-          "focus": "Master-Detail vs Lookup, Junction Objects, Roll-up Summary limits và khi nào nên giữ Standard Object.",
+          "title": "Large Data Volumes (LDV) 101: Query Optimizer & Selective SOQL",
+          "focus": "Ngưỡng selectivity (10%/30%), cách dùng Query Plan Tool và lý do truy vấn bị Full Table Scan trên org lớn.",
           "status": "next",
           "completed_date": ""
         }
@@ -115,14 +115,14 @@ window.__DASHBOARD_DATA__ = {
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về góp ý PR/Apex/LWC code review, tranh luận kỹ thuật lịch sự và đề xuất refactor (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-pr",
-        "completed_count": 1,
+        "completed_count": 2,
         "total_count": 4,
         "next_lesson": {
-          "index": 2,
-          "id": "eng-tue-02",
-          "level": "B1",
-          "title": "Phản hồi khi bạn không đồng ý với nhận xét của Reviewer",
-          "focus": "Cách bảo vệ giải pháp kỹ thuật bằng dữ liệu/trade-offs mà vẫn giữ hòa khí.",
+          "index": 3,
+          "id": "eng-tue-03",
+          "level": "B2",
+          "title": "Giải thích lý do Refactor & thuyết phục team trả Tech Debt",
+          "focus": "Nói về maintainability, blast radius và giảm rủi ro bug dài hạn.",
           "status": "next",
           "completed_date": ""
         }
@@ -558,15 +558,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 2,
       "track_id": "sf-data",
       "name": "Salesforce Data Architecture, LDV & Performance",
-      "completed_count": 0,
+      "completed_count": 1,
       "total_count": 12,
-      "percent": 0,
+      "percent": 8,
       "next_lesson": {
-        "index": 1,
-        "id": "sf-data-01",
+        "index": 2,
+        "id": "sf-data-02",
         "level": "L1",
-        "title": "Salesforce Data Modeling chuẩn Enterprise: Standard vs Custom Objects & Relationships",
-        "focus": "Master-Detail vs Lookup, Junction Objects, Roll-up Summary limits và khi nào nên giữ Standard Object.",
+        "title": "Large Data Volumes (LDV) 101: Query Optimizer & Selective SOQL",
+        "focus": "Ngưỡng selectivity (10%/30%), cách dùng Query Plan Tool và lý do truy vấn bị Full Table Scan trên org lớn.",
         "status": "next",
         "completed_date": ""
       },
@@ -577,8 +577,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "L1",
           "title": "Salesforce Data Modeling chuẩn Enterprise: Standard vs Custom Objects & Relationships",
           "focus": "Master-Detail vs Lookup, Junction Objects, Roll-up Summary limits và khi nào nên giữ Standard Object.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-15"
         },
         {
           "index": 2,
@@ -586,7 +586,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "L1",
           "title": "Large Data Volumes (LDV) 101: Query Optimizer & Selective SOQL",
           "focus": "Ngưỡng selectivity (10%/30%), cách dùng Query Plan Tool và lý do truy vấn bị Full Table Scan trên org lớn.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1262,15 +1262,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 3,
       "track_id": "eng-pr",
       "name": "Pull Request, Code Review & Architecture Feedback",
-      "completed_count": 1,
+      "completed_count": 2,
       "total_count": 4,
-      "percent": 25,
+      "percent": 50,
       "next_lesson": {
-        "index": 2,
-        "id": "eng-tue-02",
-        "level": "B1",
-        "title": "Phản hồi khi bạn không đồng ý với nhận xét của Reviewer",
-        "focus": "Cách bảo vệ giải pháp kỹ thuật bằng dữ liệu/trade-offs mà vẫn giữ hòa khí.",
+        "index": 3,
+        "id": "eng-tue-03",
+        "level": "B2",
+        "title": "Giải thích lý do Refactor & thuyết phục team trả Tech Debt",
+        "focus": "Nói về maintainability, blast radius và giảm rủi ro bug dài hạn.",
         "status": "next",
         "completed_date": ""
       },
@@ -1290,8 +1290,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "B1",
           "title": "Phản hồi khi bạn không đồng ý với nhận xét của Reviewer",
           "focus": "Cách bảo vệ giải pháp kỹ thuật bằng dữ liệu/trade-offs mà vẫn giữ hòa khí.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-15"
         },
         {
           "index": 3,
@@ -1299,7 +1299,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "B2",
           "title": "Giải thích lý do Refactor & thuyết phục team trả Tech Debt",
           "focus": "Nói về maintainability, blast radius và giảm rủi ro bug dài hạn.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1489,10 +1489,26 @@ window.__DASHBOARD_DATA__ = {
   "history": [
     {
       "date": "2026-12-15",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Tuesday",
+      "title": "Tâm lý học đầu tư: Vì sao người thông minh và giỏi logic như dân IT vẫn hay đu đỉnh bán đáy?",
+      "topic": "Tâm lý học đầu tư và bẫy nhận thức của kỹ sư công nghệ trong thị trường tài chính"
+    },
+    {
+      "date": "2026-12-15",
       "episode_num": 3,
       "day_name": "Tuesday",
       "title": "Tập 3: Code Review Sắc Sảo Mà Vẫn Giữ Được Tình Đồng Chí",
       "topic": "Phân biệt Nitpick và Blocking Comment trong Code Review, cách phản hồi lịch sự và chuyên nghiệp cho Software Engineer B1-B2"
+    },
+    {
+      "date": "2026-12-15",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Tuesday",
+      "title": "Tập 3: Phản Hồi Khi Không Đồng Ý Với Nhận Xét Của Reviewer (Trade-offs & Dữ Liệu)",
+      "topic": "Phản hồi không đồng ý với nhận xét của Reviewer trong Code Review"
     },
     {
       "date": "2026-12-15",
@@ -1503,10 +1519,26 @@ window.__DASHBOARD_DATA__ = {
     },
     {
       "date": "2026-12-15",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Tuesday",
+      "title": "Tập 2: Salesforce Data Modeling chuẩn Enterprise — Bản đồ Kiến thức, Relationship Dynamics & Limits",
+      "topic": "Salesforce Data Modeling chuẩn Enterprise: Standard vs Custom Objects, Relationship Trade-offs (Master-Detail vs Lookup), Junction Objects và Roll-up Summary Limits"
+    },
+    {
+      "date": "2026-12-15",
       "episode_num": 1,
       "day_name": "Tuesday",
       "title": "Cron-Cast Morning: Perplexity $35B, Đột Phá AI Agent Của Salesforce, Thương Mại Đối Ứng Việt-Mỹ Và Sự Hỗn Lộn Tại Premier League",
       "topic": "Bản tin tổng hợp nóng 24h: AI Agent enterprise, định giá Perplexity, hiệp định thương mại Việt-Mỹ và biến động Ngoại hạng Anh"
+    },
+    {
+      "date": "2026-12-15",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Tuesday",
+      "title": "Cron-Cast Morning: Nvidia Xóa Sạch Đỉnh Cao, Salesforce Tái Định Nghĩa Trí Tuệ Nhân Tạo & Bão Lửa Ngoại Hạng Anh",
+      "topic": "Bản tin tổng hợp nóng 24h: Biến động tài chính Nvidia, hạ tầng AI doanh nghiệp từ Salesforce & Amazon, chiến dịch tấn công mạng chính phủ Mỹ và đại chiến pháp lý Ngoại hạng Anh."
     },
     {
       "date": "2026-12-14",
