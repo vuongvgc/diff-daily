@@ -107,10 +107,66 @@ def _generate_chapter_chime_wav(out_path: Path, sample_rate: int = 24000) -> Non
     )
 
 
+def _generate_speaking_cue_wav(out_path: Path, sample_rate: int = 24000) -> None:
+    """Synthesize a soft, subtle single-note cue (~0.30s) signaling the listener's turn to speak."""
+    # Gentle E5 (659.25Hz) soft marimba-like ping at low volume so it is clear while driving but never jarring
+    expr = "0.075*min(1,t/0.008)*exp(-14.0*t)*(sin(2*PI*659.25*t)+0.18*sin(2*PI*1318.5*t))"
+    _run_ffmpeg(
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            f"aevalsrc='{expr}':s={sample_rate}:d=0.22",
+            "-af",
+            "adelay=100:all=1,afade=t=out:st=0.26:d=0.05",
+            "-ar",
+            str(sample_rate),
+            "-ac",
+            "1",
+            "-c:a",
+            "pcm_s16le",
+            str(out_path),
+        ]
+    )
+
+
+def _get_wav_duration_ms(wav_path: Path) -> int:
+    """Return WAV duration in milliseconds using stdlib wave header (fast, no subprocess)."""
+    try:
+        with wave.open(str(wav_path), "rb") as wf:
+            frames = wf.getnframes()
+            rate = wf.getframerate()
+            if rate > 0:
+                return int(round((frames / rate) * 1000))
+    except Exception:
+        pass
+    return 0
+
+
 @dataclass
 class RenderedSegment:
     wav_path: Path
     pause_after: str = "turn"  # "subsegment" | "interjection" | "turn" | "thinking"
+    custom_pause_ms: int | None = None
+
+
+def _resolve_effective_pause_ms(
+    seg: RenderedSegment,
+    shadowing_min_ms: int = 3000,
+    shadowing_max_ms: int = 5500,
+) -> int | None:
+    """Compute effective custom pause in ms; auto-scales shadowing pauses to match sentence length."""
+    if seg.custom_pause_ms is None or seg.custom_pause_ms <= 0:
+        return None
+    raw_ms = max(500, min(10000, int(seg.custom_pause_ms)))
+    if 2500 <= raw_ms < 5000:
+        wav_ms = _get_wav_duration_ms(seg.wav_path)
+        scaled = max(shadowing_min_ms, raw_ms, int(round(wav_ms * 1.15)))
+        raw_ms = min(shadowing_max_ms, scaled)
+    # Quantize to nearest 250ms so silence WAVs can be cached & reused cleanly
+    return max(500, int(round(raw_ms / 250.0) * 250))
 
 
 _INTERJECTION_PREFIXES = (
@@ -196,21 +252,34 @@ def split_embedded_english(text: str, lang: str) -> list[tuple[str, str]]:
     return segments or [(text, lang)]
 
 
+def _is_shadowing_turn(custom_pause_ms: int | None) -> bool:
+    """Return True when a turn is a Shadowing Drill turn (2.5s..4.9s pause)."""
+    return custom_pause_ms is not None and 2500 <= custom_pause_ms < 5000
+
+
 class EdgeTTSRenderer:
     """Async edge-tts renderer with concurrency throttling, retry, and inline EN/VI code-switching."""
 
-    def __init__(self, hosts_cfg: dict[str, Any], max_concurrency: int = 4) -> None:
+    def __init__(
+        self,
+        hosts_cfg: dict[str, Any],
+        max_concurrency: int = 4,
+        en_rate: str = "-15%",
+        en_shadowing_rate: str = "-20%",
+    ) -> None:
         self.voice_map = {
             "Minh": hosts_cfg["minh"]["edge_voice"],
             "Linh": hosts_cfg["linh"]["edge_voice"],
             "Andrew": hosts_cfg["andrew"]["edge_voice"],
             "Ava": hosts_cfg["ava"]["edge_voice"],
         }
+        self.en_rate = en_rate
+        self.en_shadowing_rate = en_shadowing_rate
         self.rate_map = {
             "Minh": "-4%",
             "Linh": "-2%",
-            "Andrew": "-6%",
-            "Ava": "-6%",
+            "Andrew": en_rate,
+            "Ava": en_rate,
         }
         self.semaphore = asyncio.Semaphore(max_concurrency)
 
@@ -238,14 +307,15 @@ class EdgeTTSRenderer:
     ) -> list[list[RenderedSegment]]:
         """Render all sections & turns into standardized WAV files (auto-switching voice for embedded English)."""
         tasks = []
-        plan: list[list[tuple[Path, Path, str]]] = []
+        plan: list[list[tuple[Path, Path, str, int | None]]] = []
 
         for s_idx, section in enumerate(episode.sections):
-            sec_pairs: list[tuple[Path, Path, str]] = []
+            sec_pairs: list[tuple[Path, Path, str, int | None]] = []
             turns = section.turns
             for t_idx, turn in enumerate(turns):
                 next_text = turns[t_idx + 1].text if t_idx + 1 < len(turns) else None
                 turn_pause = _classify_turn_pause(turn.text, next_text)
+                turn_custom_pause = getattr(turn, "pause_after_ms", None)
                 sub_segments = split_embedded_english(turn.text, turn.lang)
                 cleaned_subs: list[tuple[str, str]] = []
                 for seg_text, seg_lang in sub_segments:
@@ -260,12 +330,17 @@ class EdgeTTSRenderer:
                         eff_speaker = turn.speaker
 
                     voice = self.voice_map.get(eff_speaker, self.voice_map["Minh"])
-                    rate = self.rate_map.get(eff_speaker, "+0%")
-                    pause_kind = "subsegment" if sub_idx < len(cleaned_subs) - 1 else turn_pause
+                    if seg_lang == "en" or eff_speaker in ("Andrew", "Ava"):
+                        rate = self.en_shadowing_rate if _is_shadowing_turn(turn_custom_pause) else self.en_rate
+                    else:
+                        rate = self.rate_map.get(eff_speaker, "+0%")
+                    is_last_sub = sub_idx == len(cleaned_subs) - 1
+                    pause_kind = turn_pause if is_last_sub else "subsegment"
+                    seg_custom_pause = turn_custom_pause if is_last_sub else None
 
                     raw_mp3 = work_dir / f"s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}.mp3"
                     std_wav = work_dir / f"s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}.wav"
-                    sec_pairs.append((raw_mp3, std_wav, pause_kind))
+                    sec_pairs.append((raw_mp3, std_wav, pause_kind, seg_custom_pause))
                     tasks.append(self._synthesize_one(clean_text, voice, rate, raw_mp3))
             plan.append(sec_pairs)
 
@@ -275,10 +350,16 @@ class EdgeTTSRenderer:
         section_wavs: list[list[RenderedSegment]] = []
         for sec_pairs in plan:
             segs: list[RenderedSegment] = []
-            for raw_mp3, std_wav, pause_kind in sec_pairs:
+            for raw_mp3, std_wav, pause_kind, seg_custom_pause in sec_pairs:
                 if raw_mp3.exists() and raw_mp3.stat().st_size > 0:
                     _convert_to_standard_wav(raw_mp3, std_wav, sample_rate=sample_rate)
-                    segs.append(RenderedSegment(wav_path=std_wav, pause_after=pause_kind))
+                    segs.append(
+                        RenderedSegment(
+                            wav_path=std_wav,
+                            pause_after=pause_kind,
+                            custom_pause_ms=seg_custom_pause,
+                        )
+                    )
             if segs:
                 section_wavs.append(segs)
         return section_wavs
@@ -288,12 +369,23 @@ class VieNeuTTSRenderer:
     """Hybrid TTS renderer: VieNeu-TTS v3 Turbo (48kHz local ONNX) for Vietnamese turns
     + edge-tts native US English (Andrew/Ava) for English turns & embedded English phrases."""
 
-    def __init__(self, hosts_cfg: dict[str, Any], max_concurrency: int = 4) -> None:
+    def __init__(
+        self,
+        hosts_cfg: dict[str, Any],
+        max_concurrency: int = 4,
+        en_rate: str = "-15%",
+        en_shadowing_rate: str = "-20%",
+    ) -> None:
         self.vieneu_voice_map = {
             "Minh": hosts_cfg["minh"].get("vieneu_voice", "Hải Đăng"),
             "Linh": hosts_cfg["linh"].get("vieneu_voice", "Trúc Ly"),
         }
-        self.edge_en_renderer = EdgeTTSRenderer(hosts_cfg=hosts_cfg, max_concurrency=max_concurrency)
+        self.edge_en_renderer = EdgeTTSRenderer(
+            hosts_cfg=hosts_cfg,
+            max_concurrency=max_concurrency,
+            en_rate=en_rate,
+            en_shadowing_rate=en_shadowing_rate,
+        )
 
     def _render_vietnamese_batch(
         self,
@@ -337,14 +429,15 @@ class VieNeuTTSRenderer:
         """Render Vietnamese segments via VieNeu-TTS and English segments via native edge-tts."""
         vi_jobs: list[tuple[str, str, Path]] = []
         en_tasks = []
-        plan: list[list[tuple[Path, Path, bool, str]]] = []
+        plan: list[list[tuple[Path, Path, bool, str, int | None]]] = []
 
         for s_idx, section in enumerate(episode.sections):
-            sec_pairs: list[tuple[Path, Path, bool, str]] = []
+            sec_pairs: list[tuple[Path, Path, bool, str, int | None]] = []
             turns = section.turns
             for t_idx, turn in enumerate(turns):
                 next_text = turns[t_idx + 1].text if t_idx + 1 < len(turns) else None
                 turn_pause = _classify_turn_pause(turn.text, next_text)
+                turn_custom_pause = getattr(turn, "pause_after_ms", None)
                 sub_segments = split_embedded_english(turn.text, turn.lang)
                 cleaned_subs: list[tuple[str, str]] = []
                 for seg_text, seg_lang in sub_segments:
@@ -354,7 +447,9 @@ class VieNeuTTSRenderer:
 
                 for sub_idx, (clean_text, seg_lang) in enumerate(cleaned_subs):
                     is_english = seg_lang == "en" or turn.speaker in ("Andrew", "Ava")
-                    pause_kind = "subsegment" if sub_idx < len(cleaned_subs) - 1 else turn_pause
+                    is_last_sub = sub_idx == len(cleaned_subs) - 1
+                    pause_kind = turn_pause if is_last_sub else "subsegment"
+                    seg_custom_pause = turn_custom_pause if is_last_sub else None
                     std_wav = work_dir / f"vn_s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}.wav"
 
                     if is_english:
@@ -364,14 +459,18 @@ class VieNeuTTSRenderer:
                             else ("Andrew" if turn.speaker == "Minh" else "Ava")
                         )
                         voice = self.edge_en_renderer.voice_map.get(eff_speaker, self.edge_en_renderer.voice_map["Andrew"])
-                        rate = self.edge_en_renderer.rate_map.get(eff_speaker, "-6%")
+                        rate = (
+                            self.edge_en_renderer.en_shadowing_rate
+                            if _is_shadowing_turn(turn_custom_pause)
+                            else self.edge_en_renderer.en_rate
+                        )
                         raw_en = work_dir / f"vn_s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}_en.mp3"
-                        sec_pairs.append((raw_en, std_wav, True, pause_kind))
+                        sec_pairs.append((raw_en, std_wav, True, pause_kind, seg_custom_pause))
                         en_tasks.append(self.edge_en_renderer._synthesize_one(clean_text, voice, rate, raw_en))
                     else:
                         voice = self.vieneu_voice_map.get(turn.speaker, self.vieneu_voice_map["Minh"])
                         raw_vi = work_dir / f"vn_s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}_vi.raw.wav"
-                        sec_pairs.append((raw_vi, std_wav, False, pause_kind))
+                        sec_pairs.append((raw_vi, std_wav, False, pause_kind, seg_custom_pause))
                         vi_jobs.append((clean_text, voice, raw_vi))
             plan.append(sec_pairs)
 
@@ -394,7 +493,7 @@ class VieNeuTTSRenderer:
         section_wavs: list[list[RenderedSegment]] = []
         for sec_pairs in plan:
             segs: list[RenderedSegment] = []
-            for raw_file, std_wav, is_english, pause_kind in sec_pairs:
+            for raw_file, std_wav, is_english, pause_kind, seg_custom_pause in sec_pairs:
                 if raw_file.exists() and raw_file.stat().st_size > 0:
                     _convert_to_standard_wav(
                         raw_file,
@@ -402,7 +501,13 @@ class VieNeuTTSRenderer:
                         sample_rate=sample_rate,
                         tempo=1.0 if is_english else vi_tempo,
                     )
-                    segs.append(RenderedSegment(wav_path=std_wav, pause_after=pause_kind))
+                    segs.append(
+                        RenderedSegment(
+                            wav_path=std_wav,
+                            pause_after=pause_kind,
+                            custom_pause_ms=seg_custom_pause,
+                        )
+                    )
             if segs:
                 section_wavs.append(segs)
         return section_wavs
@@ -582,7 +687,7 @@ class GeminiTTSRenderer:
         """Group consecutive same-language turns into chunks (max ~750 words) and render."""
         section_wavs: list[list[RenderedSegment]] = []
         for s_idx, section in enumerate(episode.sections):
-            chunks: list[list[tuple[str, str, str]]] = []
+            chunks: list[tuple[list[tuple[str, str, str]], int | None]] = []
             current_chunk: list[tuple[str, str, str]] = []
             current_lang: str | None = None
             current_words = 0
@@ -592,19 +697,24 @@ class GeminiTTSRenderer:
                 if not clean_text:
                     continue
                 words = len(clean_text.split())
+                turn_custom_pause = getattr(turn, "pause_after_ms", None)
                 if current_chunk and (turn.lang != current_lang or current_words + words > 750):
-                    chunks.append(current_chunk)
+                    chunks.append((current_chunk, None))
                     current_chunk = []
                     current_words = 0
                 current_chunk.append((turn.speaker, turn.lang, clean_text))
                 current_lang = turn.lang
                 current_words += words
+                if turn_custom_pause and turn_custom_pause > 0:
+                    chunks.append((current_chunk, turn_custom_pause))
+                    current_chunk = []
+                    current_words = 0
 
             if current_chunk:
-                chunks.append(current_chunk)
+                chunks.append((current_chunk, None))
 
             segs: list[RenderedSegment] = []
-            for c_idx, chunk in enumerate(chunks):
+            for c_idx, (chunk, chunk_custom_pause) in enumerate(chunks):
                 out_wav = work_dir / f"gem_s{s_idx:02d}_c{c_idx:02d}.wav"
                 logger.info(
                     "[Ep %d] Rendering section %d chunk %d/%d via Gemini TTS...",
@@ -614,7 +724,13 @@ class GeminiTTSRenderer:
                     len(chunks),
                 )
                 self._synthesize_chunk(chunk, out_wav, sample_rate=sample_rate)
-                segs.append(RenderedSegment(wav_path=out_wav, pause_after="turn"))
+                segs.append(
+                    RenderedSegment(
+                        wav_path=out_wav,
+                        pause_after="turn",
+                        custom_pause_ms=chunk_custom_pause,
+                    )
+                )
             if segs:
                 section_wavs.append(segs)
         return section_wavs
@@ -637,11 +753,16 @@ async def build_episode_audio(
     sample_rate = int(audio_cfg.get("sample_rate", 24000))
     bitrate = str(audio_cfg.get("bitrate", "96k"))
     vi_tempo = float(audio_cfg.get("vi_tempo", 0.94))
+    en_rate = str(audio_cfg.get("en_rate", "-15%"))
+    en_shadowing_rate = str(audio_cfg.get("en_shadowing_rate", "-20%"))
     turn_pause_ms = int(audio_cfg.get("turn_pause_ms", 420))
     thinking_pause_ms = int(audio_cfg.get("thinking_pause_ms", 600))
     interjection_pause_ms = int(audio_cfg.get("interjection_pause_ms", 220))
     subsegment_pause_ms = int(audio_cfg.get("subsegment_pause_ms", 140))
     section_pause_ms = int(audio_cfg.get("section_pause_ms", 1000))
+    shadowing_min_pause_ms = int(audio_cfg.get("shadowing_min_pause_ms", 3000))
+    shadowing_max_pause_ms = int(audio_cfg.get("shadowing_max_pause_ms", 5500))
+    speaking_cue_beep = bool(audio_cfg.get("speaking_cue_beep", True))
     loudnorm_filter = str(audio_cfg.get("loudnorm_filter", "loudnorm=I=-16:TP=-1.5:LRA=7"))
 
     chosen_engine = (engine or os.getenv("TTS_ENGINE", "vieneu")).strip().lower()
@@ -655,7 +776,11 @@ async def build_episode_audio(
         if chosen_engine == "vieneu":
             try:
                 engine_used = "vieneu (hybrid)"
-                vieneu_renderer = VieNeuTTSRenderer(hosts_cfg=hosts_cfg)
+                vieneu_renderer = VieNeuTTSRenderer(
+                    hosts_cfg=hosts_cfg,
+                    en_rate=en_rate,
+                    en_shadowing_rate=en_shadowing_rate,
+                )
                 section_wavs = await vieneu_renderer.render_turns(
                     episode, work_dir, sample_rate=sample_rate, vi_tempo=vi_tempo
                 )
@@ -666,7 +791,11 @@ async def build_episode_audio(
                     exc,
                 )
                 engine_used = "edge (fallback)"
-                edge_renderer = EdgeTTSRenderer(hosts_cfg=hosts_cfg)
+                edge_renderer = EdgeTTSRenderer(
+                    hosts_cfg=hosts_cfg,
+                    en_rate=en_rate,
+                    en_shadowing_rate=en_shadowing_rate,
+                )
                 section_wavs = await edge_renderer.render_turns(
                     episode, work_dir, sample_rate=sample_rate
                 )
@@ -686,13 +815,21 @@ async def build_episode_audio(
                     exc,
                 )
                 engine_used = "edge (fallback)"
-                edge_renderer = EdgeTTSRenderer(hosts_cfg=hosts_cfg)
+                edge_renderer = EdgeTTSRenderer(
+                    hosts_cfg=hosts_cfg,
+                    en_rate=en_rate,
+                    en_shadowing_rate=en_shadowing_rate,
+                )
                 section_wavs = await edge_renderer.render_turns(
                     episode, work_dir, sample_rate=sample_rate
                 )
         else:
             engine_used = "edge"
-            edge_renderer = EdgeTTSRenderer(hosts_cfg=hosts_cfg)
+            edge_renderer = EdgeTTSRenderer(
+                hosts_cfg=hosts_cfg,
+                en_rate=en_rate,
+                en_shadowing_rate=en_shadowing_rate,
+            )
             section_wavs = await edge_renderer.render_turns(
                 episode, work_dir, sample_rate=sample_rate
             )
@@ -725,12 +862,37 @@ async def build_episode_audio(
             except Exception as exc:
                 logger.warning("Could not synthesize chapter chime (%s); using silence.", exc)
 
-        # Build FFmpeg concat list with dynamic pauses
+        speaking_cue_wav: Path | None = None
+        if speaking_cue_beep:
+            cue_path = work_dir / "speaking_cue.wav"
+            try:
+                _generate_speaking_cue_wav(cue_path, sample_rate=sample_rate)
+                if cue_path.exists() and cue_path.stat().st_size > 0:
+                    speaking_cue_wav = cue_path
+            except Exception as exc:
+                logger.warning("Could not synthesize speaking cue beep (%s); using silence only.", exc)
+
+        custom_silence_cache: dict[int, Path] = {}
+
+        # Build FFmpeg concat list with dynamic pauses & speaking drill silence windows
         concat_lines: list[str] = []
         for s_idx, segs in enumerate(section_wavs):
             for w_idx, seg in enumerate(segs):
                 concat_lines.append(f"file '{seg.wav_path.as_posix()}'")
-                if w_idx < len(segs) - 1:
+                eff_custom_ms = _resolve_effective_pause_ms(
+                    seg,
+                    shadowing_min_ms=shadowing_min_pause_ms,
+                    shadowing_max_ms=shadowing_max_pause_ms,
+                )
+                if eff_custom_ms is not None:
+                    if speaking_cue_wav is not None and eff_custom_ms >= 2500:
+                        concat_lines.append(f"file '{speaking_cue_wav.as_posix()}'")
+                    if eff_custom_ms not in custom_silence_cache:
+                        c_wav = work_dir / f"silence_custom_{eff_custom_ms}ms.wav"
+                        _generate_silence_wav(c_wav, eff_custom_ms, sample_rate=sample_rate)
+                        custom_silence_cache[eff_custom_ms] = c_wav
+                    concat_lines.append(f"file '{custom_silence_cache[eff_custom_ms].as_posix()}'")
+                elif w_idx < len(segs) - 1:
                     pause_wav = silence_map.get(seg.pause_after, silence_map["turn"])
                     concat_lines.append(f"file '{pause_wav.as_posix()}'")
             if s_idx < len(section_wavs) - 1:

@@ -55,6 +55,14 @@ class DialogueTurn(BaseModel):
     text: str = Field(
         description="Lời thoại tự nhiên để đọc thành tiếng. KHÔNG chứa markdown (*, #, `), KHÔNG chứa emoji hay ghi chú trong ngoặc vuông."
     )
+    pause_after_ms: int | None = Field(
+        default=None,
+        description=(
+            "Khoảng lặng tùy chỉnh (mili-giây) sau lượt nói này. CHỈ điền ở phần luyện nói tương tác của Tập 3: "
+            "Shadowing Drill (3000-4500 ms tùy độ dài câu để người nghe nhại theo) hoặc "
+            "Interactive Roleplay (6000 ms để người nghe tự trả lời). Các lượt hội thoại bình thường ĐỂ null."
+        ),
+    )
 
 
 class SectionScript(BaseModel):
@@ -386,19 +394,23 @@ YÊU CẦU CỐT LÕI:
 - CẤM anh Minh & em Linh nói dài dòng về "cách làm việc / văn hóa công sở / kỹ năng mềm" bằng tiếng Việt. Tiếng Việt chỉ dùng cực ngắn gọn để mở ngữ cảnh, giải thích nhanh cụm từ/sắc thái (nuance) và lỗi dịch word-by-word, rồi nhường mic ngay cho Andrew & Ava nói tiếng Anh!
 - QUAN TRỌNG: BẮT BUỘC đánh dấu `contains_english_dialogue = true` cho TẤT CẢ 5 chương (Chương 1, 2, 3, 4, 5).
 
-Cấu trúc BẮT BUỘC gồm 5 chương:
+Cấu trúc BẮT BUỘC gồm 5 chương (tách rõ phần Nghe -> Shadowing -> Đối thoại 2 bên):
 - Chương 1 (`contains_english_dialogue = true`): Mở đầu ngữ cảnh nhanh & Hội thoại tiếng Anh Part 1.
   + Tình huống hôm nay: {ep3_cfg['english_scenario']}
   + Trọng tâm: {ep3_cfg['english_focus']}
   + Anh Minh & em Linh giới thiệu tình huống cực ngắn (~60-80 từ tiếng Việt) -> Andrew & Ava hội thoại tiếng Anh dài, tự nhiên (10-14 lượt, ~320-380 từ tiếng Anh) -> anh Minh & em Linh chốt nhanh 3 cụm từ đắt giá.
 - Chương 2 (`contains_english_dialogue = true`): Hội thoại tiếng Anh Part 2 (Đào sâu kỹ thuật / Phản biện / Xử lý vấn đề).
   + Tiếp nối câu chuyện với 10-14 lượt hội thoại tiếng Anh (~320-380 từ tiếng Anh) có hỏi ngược, làm rõ giải pháp/trade-offs (ưu tiên bối cảnh Software / Salesforce project) -> anh Minh & em Linh phân tích cực ngắn sắc thái giao tiếp (nuance).
-- Chương 3 (`contains_english_dialogue = true`): Luyện Câu Mẫu, Phrasal Verbs & Shadowing Drill (Luyện nói nhẩm theo khi lái xe).
-  + Andrew & Ava lần lượt đọc 6-8 cấu trúc câu thực chiến + câu biến thể (paraphrase) hoàn chỉnh bằng tiếng Anh (12-16 lượt, ~350-420 từ tiếng Anh, chậm rõ để người lái xe nhẩm theo). Anh Minh & em Linh chỉ chêm 1 câu tiếng Việt cực ngắn nêu nghĩa/ngữ cảnh cho mỗi cụm.
-- Chương 4 (`contains_english_dialogue = true`): Extended English Immersion (Hội thoại mở rộng gần như 100% tiếng Anh).
+- Chương 3 (`contains_english_dialogue = true`): Extended English Immersion (Tắm tiếng Anh mở rộng gần như 100% tiếng Anh).
   + Andrew & Ava đóng vai một biến thể khác của tình huống (ví dụ trao đổi với Client / Architect / PM) trong 12-16 lượt tiếng Anh liên tục (~380-450 từ tiếng Anh) để người nghe tắm tiếng Anh không bị ngắt quãng. Anh Minh & em Linh chỉ tóm tắt 2-3 câu cuối chương.
-- Chương 5 (`contains_english_dialogue = true`): Listening Recap & Active Challenge.
-  + Andrew & Ava tóm tắt lại tình huống bằng tiếng Anh tự nhiên + đặt 2-3 câu hỏi phản xạ bằng tiếng Anh cho người nghe tự trả lời trong đầu (~250-320 từ tiếng Anh) -> anh Minh & em Linh chào kết ngắn gọn, thân thiện kiểu anh em.
+- Chương 4 (`contains_english_dialogue = true`): Phần Riêng 1 — Shadowing Drill (Tổng Hợp Mẫu Câu & Biến Thể Tương Đương).
+  + Anh Minh hoặc em Linh dẫn nhập cực ngắn (1-2 câu tiếng Việt: thông báo chuyển sang phần tổng hợp mẫu câu Shadowing, nghe câu mẫu rồi dừng 3-4 giây để nhại theo khi đang lái xe).
+  + Chọn 5-6 khung mẫu câu (core patterns) đắt giá nhất của cả tập (ví dụ dạng `I'm blocked by [X]`, `Would it make sense to [X]?`, `Just a heads-up, [X]`).
+  + Với MỖI khung mẫu câu: Minh/Linh nêu nghĩa/ngữ cảnh siêu ngắn (1 câu tiếng Việt) -> Andrew và Ava luân phiên đọc 2-3 ví dụ tương đương (áp dụng cùng khung câu vào các tình huống Software/Salesforce khác nhau, hoặc 1 câu paraphrase tương đương), MỖI ví dụ là 1 lượt thoại tiếng Anh riêng biệt và BẮT BUỘC đặt `pause_after_ms` trong khoảng `3000` đến `4500` để hệ thống tạo khoảng lặng cho người nghe nhại theo.
+- Chương 5 (`contains_english_dialogue = true`): Phần Riêng 2 — Interactive Roleplay (Đối Thoại 2 Bên Thực Chiến).
+  + Anh Minh & em Linh giao vai cực ngắn gọn (2-3 câu tiếng Việt: nêu rõ tình huống, Andrew đóng vai đồng nghiệp/PM/Client/Tech Lead nói chuyện trực tiếp với thính giả, còn thính giả vào vai kỹ sư trả lời thành tiếng trong 6 giây sau tiếng tín hiệu).
+  + Thực hiện 5-6 lượt đối thoại 2 bên giữa Andrew (hoặc Ava) và người nghe: Andrew nói lượt của mình bằng tiếng Anh tự nhiên (đặt câu hỏi hoặc nêu vấn đề mở) và BẮT BUỘC đặt `pause_after_ms: 6000` để dừng đợi người nghe trả lời -> lượt sau Andrew phản hồi tự nhiên bằng câu nối linh hoạt rồi nói tiếp ý/câu hỏi tiếp theo và lại đặt `pause_after_ms: 6000`.
+  + Kết thúc bằng 1 câu chốt cuộc trò chuyện của Andrew (`pause_after_ms: null`) -> anh Minh & em Linh chào kết ngắn gọn, thân thiện kiểu anh em.
 
 Các chủ đề đã phát gần đây (tránh lặp tình huống y hệt):
 {avoid_str}
@@ -572,7 +584,7 @@ Yêu cầu cấu trúc file Markdown:
 2. `## Tóm tắt nhanh (Executive Summary)` với các bullet chính.
 3. Các phần phân tích sâu theo từng chương: nêu rõ nguyên lý, SỐ LIỆU THẬT, trích dẫn/case study production cụ thể (từ toàn văn bài báo gốc hoặc nguồn thực tế uy tín), trade-offs, các điểm gây tranh cãi (để 2 host phản biện nhau), bảng so sánh (nếu phù hợp).
    - Nếu là Tập 1: trình bày đầy đủ 10-14 tin nóng cụ thể (mỗi chương 2-3 tin rõ ràng + mục điểm tin nhanh nếu có), giữ nguyên tên nguồn, link bài gốc và số liệu thật từ toàn văn bài báo, tránh suy diễn lý thuyết chung chung.
-   - Nếu là Tập 3 (Thứ 2-Thứ 6): trình bày đầy đủ các kịch bản hội thoại tiếng Anh dài của Andrew & Ava xuyên suốt cả 5 chương + bảng từ vựng / cấu trúc câu (Expression, Nghĩa, Paraphrase, Cách dùng thực tế) + câu hỏi luyện phản xạ cuối bài.
+   - Nếu là Tập 3 (Thứ 2-Thứ 6): trình bày đầy đủ các kịch bản hội thoại tiếng Anh dài của Andrew & Ava (Chương 1-3) + bảng tổng hợp 5-6 khung mẫu câu trọng tâm cho Chương 4 (cột: `Khung mẫu câu (Pattern)`, `Nghĩa & Sắc thái`, `3 Ví dụ tương đương thực chiến`, `Cách nói thay thế (Paraphrase)`) + kịch bản đối thoại 2 bên Interactive Roleplay (các lượt hỏi của Andrew kèm gợi ý hướng trả lời) ở Chương 5 + thêm mục riêng `## Bộ Thẻ Ghi Nhớ (Flashcards cho NotebookLM)` gồm 12-15 thẻ rõ ràng theo cặp **Mặt trước (Tình huống/Ý tiếng Việt)** ↔ **Mặt sau (Khung mẫu câu + 2-3 ví dụ tương đương + Phiên âm/Trọng âm ngắn + Paraphrase)** để người nghe nạp thẳng vào NotebookLM luyện Flashcard.
 4. `## Câu hỏi gợi mở cho NotebookLM / Tự suy ngẫm`: 3-5 câu hỏi hay để đào sâu thêm.
 Viết giàu thông tin, mật độ kiến thức cao (~1.400 - 2.000 từ), rõ ràng, sạch đẹp.
 """
@@ -623,20 +635,55 @@ QUY TẮC BẮT BUỘC ĐỂ NGHE TỰ NHIÊN, THÂN THIỆN VÀ TRANH LUẬN TH
         rolling_context = "Bắt đầu tập podcast. Minh và Linh chào buổi sáng thính giả đang lái xe đi làm và giới thiệu ngắn gọn chủ đề hôm nay."
         last_turns_preview = ""
 
+        is_english_ep3 = (
+            episode_num == 3
+            and schedule_cfg["days"][day_name]["episode_3"].get("mode") == "english_workplace_and_relax"
+        )
+
         for idx, sec in enumerate(outline.sections, start=1):
             is_first = idx == 1
             is_last = idx == len(outline.sections)
 
-            english_rule = (
-                "CHƯƠNG NÀY ƯU TIÊN HỘI THOẠI TIẾNG ANH (65% - 75% THỜI LƯỢNG LÀ TIẾNG ANH): "
-                "BẮT BUỘC viết tối thiểu 10-16 lượt nói tiếng Anh tự nhiên, giàu nội dung (~350-450 từ tiếng Anh) "
-                "giữa Andrew (`speaker: \"Andrew\", lang: \"en\"`) và Ava (`speaker: \"Ava\", lang: \"en\"`) ở level B1-B2. "
-                "Anh Minh và em Linh (`lang: \"vi\"`) CHỈ nói cực ngắn gọn (tổng cộng dưới 180-220 từ tiếng Việt trong chương, mỗi lượt 1-3 câu) "
-                "để dẫn ngữ cảnh hoặc giải thích nhanh cụm từ/sắc thái (nuance). "
-                "CẤM anh Minh & em Linh lan man bàn về văn hóa làm việc hay kỹ năng mềm bằng tiếng Việt!"
-                if sec.contains_english_dialogue
-                else "CHƯƠNG NÀY CHỈ DÙNG TIẾNG VIỆT: Chỉ dùng speaker `Minh` và `Linh` với `lang: \"vi\"`, xưng hô anh - em thân thiện."
-            )
+            if is_english_ep3 and idx == 4:
+                english_rule = (
+                    "CHƯƠNG 4 — PHẦN RIÊNG 1: SHADOWING DRILL (KHUNG MẪU CÂU & NHIỀU VÍ DỤ TƯƠNG ĐƯƠNG): "
+                    "Mở đầu bằng 1-2 câu tiếng Việt cực ngắn của Minh/Linh báo chuyển sang phần Shadowing. "
+                    "Sau đó chọn 5-6 khung mẫu câu đắt giá nhất từ Chương 1-3 (ví dụ: 'I'm blocked by ...', 'Would it make sense to ...?'). "
+                    "Với MỖI khung mẫu câu: Minh hoặc Linh nói 1 câu tiếng Việt siêu ngắn nêu nghĩa/ngữ cảnh (`pause_after_ms: null`), "
+                    "rồi Andrew và Ava (`lang: \"en\"`) luân phiên đọc 2-3 ví dụ tương đương áp dụng cùng khung câu đó vào các tình huống dev/Salesforce khác nhau "
+                    "(ví dụ: 'I'm blocked by the API rate limit on staging.', 'I'm blocked by missing permissions from the security team.', 'We're currently held up by a legacy dependency.'). "
+                    "MỖI ví dụ PHẢI là một lượt thoại tiếng Anh RIÊNG BIỆT và BẮT BUỘC đặt `pause_after_ms: 3500` "
+                    "(hoặc `3000` cho câu ngắn dưới 8 từ, `4500` cho câu dài trên 13 từ) để người nghe nhại theo từng câu. "
+                    "KHÔNG viết ghi chú kiểu '(dừng 3 giây)' vào trong `text`, chỉ dùng trường `pause_after_ms`!"
+                )
+            elif is_english_ep3 and idx == 5:
+                english_rule = (
+                    "CHƯƠNG 5 — PHẦN RIÊNG 2: INTERACTIVE ROLEPLAY (ĐỐI THOẠI 2 BÊN VỚI NGƯỜI NGHE): "
+                    "Mở đầu bằng 2-3 câu tiếng Việt ngắn gọn của Minh & Linh giao vai rõ ràng (Andrew đóng vai PM/Client/Tech Lead/Đồng nghiệp, "
+                    "người nghe đóng vai kỹ sư trả lời trực tiếp thành tiếng sau tiếng tín hiệu trong 6 giây). "
+                    "Tiếp theo là 5-6 lượt thoại tiếng Anh liên tiếp CHỈ CỦA Andrew (`speaker: \"Andrew\", lang: \"en\"`) đang nói chuyện trực tiếp 1-1 với người nghe "
+                    "(KHÔNG có Ava xen vào trả lời hộ): mỗi lượt Andrew hỏi hoặc nêu 1 ý mở tự nhiên rồi BẮT BUỘC đặt `pause_after_ms: 6000` để dừng đợi người nghe trả lời. "
+                    "Ở lượt tiếp theo, Andrew phản hồi tự nhiên theo kiểu trung lập-tích cực (ví dụ 'That makes sense...', 'Good point, thanks for clarifying...', 'Got it, appreciate the heads-up...') "
+                    "rồi dẫn sang câu hỏi/ý kế tiếp và tiếp tục đặt `pause_after_ms: 6000`. "
+                    "Lượt tiếng Anh cuối cùng của Andrew là câu kết cuộc hội thoại tự nhiên với `pause_after_ms: null`, "
+                    "rồi Minh & Linh chốt kết tập 2-3 câu tiếng Việt thân thiện. "
+                    "KHÔNG viết ghi chú kiểu '(chờ 6 giây)' vào trong `text`, chỉ dùng trường `pause_after_ms`!"
+                )
+            elif sec.contains_english_dialogue:
+                english_rule = (
+                    "CHƯƠNG NÀY ƯU TIÊN HỘI THOẠI TIẾNG ANH (65% - 75% THỜI LƯỢNG LÀ TIẾNG ANH): "
+                    "BẮT BUỘC viết tối thiểu 10-16 lượt nói tiếng Anh tự nhiên, giàu nội dung (~350-450 từ tiếng Anh) "
+                    "giữa Andrew (`speaker: \"Andrew\", lang: \"en\"`) và Ava (`speaker: \"Ava\", lang: \"en\"`) ở level B1-B2. "
+                    "Anh Minh và em Linh (`lang: \"vi\"`) CHỈ nói cực ngắn gọn (tổng cộng dưới 180-220 từ tiếng Việt trong chương, mỗi lượt 1-3 câu) "
+                    "để dẫn ngữ cảnh hoặc giải thích nhanh cụm từ/sắc thái (nuance). "
+                    "CẤM anh Minh & em Linh lan man bàn về văn hóa làm việc hay kỹ năng mềm bằng tiếng Việt! "
+                    "Để `pause_after_ms: null` cho tất cả các lượt trong chương này."
+                )
+            else:
+                english_rule = (
+                    "CHƯƠNG NÀY CHỈ DÙNG TIẾNG VIỆT: Chỉ dùng speaker `Minh` và `Linh` với `lang: \"vi\"`, "
+                    "xưng hô anh - em thân thiện, để `pause_after_ms: null`."
+                )
 
             flow_rule = ""
             if is_first:
@@ -672,6 +719,19 @@ Tài liệu tham khảo chi tiết (dùng làm nền kiến thức chuẩn xác 
                 system_instruction=dialogue_system,
                 temperature=0.85,
             )
+            # Safeguard: enforce speaking drill pauses in Episode 3 Ch 4 (Shadowing) & Ch 5 (Roleplay)
+            if is_english_ep3 and idx == 4:
+                for turn in section_script.turns:
+                    if turn.lang == "en" and (turn.pause_after_ms is None or turn.pause_after_ms < 2500):
+                        words = len(turn.text.split())
+                        turn.pause_after_ms = 3000 if words <= 8 else (4500 if words >= 14 else 3500)
+            elif is_english_ep3 and idx == 5:
+                en_indices = [i for i, t in enumerate(section_script.turns) if t.lang == "en"]
+                for pos, turn_idx in enumerate(en_indices):
+                    turn = section_script.turns[turn_idx]
+                    is_final_en = pos == len(en_indices) - 1 and len(en_indices) >= 2
+                    if not is_final_en and (turn.pause_after_ms is None or turn.pause_after_ms < 4500):
+                        turn.pause_after_ms = 6000
             generated_sections.append(section_script)
 
             rolling_context = f"{rolling_context}\n- Chương {idx} ({sec.title}): {section_script.rolling_summary}"
@@ -690,7 +750,12 @@ Tài liệu tham khảo chi tiết (dùng làm nền kiến thức chuẩn xác 
         for idx, sec in enumerate(generated_sections, start=1):
             transcript_lines.append(f"### Chương {idx}: {sec.chapter_title}\n")
             for turn in sec.turns:
-                transcript_lines.append(f"**{turn.speaker}:** {turn.text}\n")
+                pause_note = ""
+                if turn.pause_after_ms and turn.pause_after_ms >= 2500:
+                    sec_label = f"{turn.pause_after_ms / 1000:.1f}".rstrip("0").rstrip(".")
+                    action = "trả lời" if turn.pause_after_ms >= 5000 else "nhại theo"
+                    pause_note = f" *(dừng {sec_label}s để {action})*"
+                transcript_lines.append(f"**{turn.speaker}:** {turn.text}{pause_note}\n")
 
         full_markdown = source_doc_body + "\n" + "\n".join(transcript_lines)
 

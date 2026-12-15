@@ -40,11 +40,17 @@ podcast:
     channels: 1
     bitrate: "96k"
     vi_tempo: 0.94
+    en_rate: "-15%"
+    en_shadowing_rate: "-20%"
     turn_pause_ms: 420
     thinking_pause_ms: 600
     interjection_pause_ms: 220
     subsegment_pause_ms: 140
     section_pause_ms: 1000
+    shadowing_min_pause_ms: 3000
+    shadowing_max_pause_ms: 5500
+    roleplay_pause_ms: 6000
+    speaking_cue_beep: true
     chapter_chime: true
     loudnorm_filter: "loudnorm=I=-16:TP=-1.5:LRA=7"
 
