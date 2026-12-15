@@ -86,7 +86,7 @@ async def run_generate(
         previous_lesson: dict | None = None
         spaced_rep_lesson: dict | None = None
         recent_topics = get_recent_topics(episode_num=ep_num, day_name=day_name, limit=30)
-        queued_item = peek_topic_queue(episode_num=ep_num) if ep_num in (2, 3) else None
+        queued_item = peek_topic_queue(episode_num=ep_num) if ep_num in (2, 3, 4) else None
         extra_reference_docs = ""
         if queued_item and queued_item.get("urls"):
             logger.info("[Ep %d] Fetching %d user-provided reference URLs from topic_queue...", ep_num, len(queued_item["urls"]))
@@ -175,6 +175,28 @@ async def run_generate(
                 )
                 news_digest = format_news_digest(items, max_items_per_cat=18)
 
+        elif ep_num == 4:
+            ep4_cfg = day_cfg["episode_4"]
+            if queued_item:
+                selected_seed_topic = queued_item["topic"]
+                if queued_item.get("notes"):
+                    selected_seed_topic += f" (Ghi chú ưu tiên từ người nghe: {queued_item['notes']})"
+                logger.info("[Ep 4] Using priority queued topic: %s", queued_item["topic"])
+            else:
+                selected_seed_topic = pick_rotated_seed_topic(
+                    ep4_cfg.get("seed_topics", []), now=now, recent_topics=recent_topics
+                )
+                logger.info("[Ep 4] Rotating topic (%s): %s", ep4_cfg.get("theme", ""), selected_seed_topic)
+            ep4_rss_cats = ep4_cfg.get("rss_categories") or []
+            if ep4_rss_cats:
+                ep4_items = await fetch_news_for_categories(
+                    rss_config=cfg["rss_feeds"],
+                    categories=ep4_rss_cats,
+                    max_age_hours=72,
+                )
+                if ep4_items:
+                    news_digest = format_news_digest(ep4_items, max_items_per_cat=8)
+
         content = await writer.generate_episode(
             episode_num=ep_num,
             now=now,
@@ -190,7 +212,8 @@ async def run_generate(
         )
 
         # Clean, sortable filenames for Google Drive & NotebookLM
-        base_name = f"Tap_{ep_num}_of_3_{date_str}_{_slugify(content.chosen_topic)}"
+        total_episodes = int(cfg.get("podcast", {}).get("total_episodes", 4))
+        base_name = f"Tap_{ep_num}_of_{total_episodes}_{date_str}_{_slugify(content.chosen_topic)}"
         md_path = day_out_dir / f"{base_name}.md"
         mp3_path = day_out_dir / f"{base_name}.mp3"
         meta_path = day_out_dir / f"ep{ep_num}_metadata.json"
@@ -276,13 +299,14 @@ def run_publish(
             md_info = uploaded_by_name.get(md_name)
             if not mp3_info:
                 continue
+            total_episodes = int(load_schedule_config().get("podcast", {}).get("total_episodes", 4))
             catalog_entries.append(
                 {
                     "id": f"{meta['date']}-ep{meta['episode_num']}",
                     "date": meta["date"],
                     "day_vn": meta.get("day_vn", ""),
                     "episode_num": int(meta["episode_num"]),
-                    "title": f"Tập {meta['episode_num']}/3 ({meta['date']}) - {meta['title']}",
+                    "title": f"Tập {meta['episode_num']}/{total_episodes} ({meta['date']}) - {meta['title']}",
                     "raw_title": meta["title"],
                     "summary_bullets": meta.get("summary_bullets", []),
                     "duration_seconds": int(meta.get("duration_seconds", 0)),
@@ -334,7 +358,7 @@ def parse_args() -> argparse.Namespace:
         "--episode",
         type=str,
         default="all",
-        help="Episode number (1, 2, 3) or 'all'",
+        help="Episode number (1, 2, 3, 4) or 'all'",
     )
     gen_p.add_argument("--date", type=str, default=None, help="Override date (YYYY-MM-DD)")
     gen_p.add_argument("--tts-engine", type=str, default=None, choices=["vieneu", "gemini", "edge"])
@@ -364,7 +388,7 @@ def main() -> None:
     args = parse_args()
 
     if args.command == "generate":
-        eps = [1, 2, 3] if args.episode == "all" else [int(args.episode)]
+        eps = [1, 2, 3, 4] if args.episode == "all" else [int(args.episode)]
         asyncio.run(
             run_generate(
                 episodes=eps,
@@ -384,7 +408,7 @@ def main() -> None:
     elif args.command == "run-all":
         asyncio.run(
             run_generate(
-                episodes=[1, 2, 3],
+                episodes=[1, 2, 3, 4],
                 output_dir=args.output_dir,
                 date_override=args.date,
                 tts_engine=args.tts_engine,

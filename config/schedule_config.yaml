@@ -3,10 +3,15 @@
 
 podcast:
   name: "Cron-Cast Morning"
+  total_episodes: 4
   target_words_per_episode: 2800
   sections_per_episode: 5
   words_per_section_min: 550
   words_per_section_max: 700
+  episode_4_target_words: 2000
+  episode_4_sections: 4
+  episode_4_words_per_section_min: 460
+  episode_4_words_per_section_max: 560
   hosts:
     minh:
       name: "Minh"
@@ -170,6 +175,17 @@ days:
       english_scenario: "Daily Standup, Sprint Updates & Unblocking Technical Issues"
       english_focus: "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về báo cáo tiến độ, nêu blocker kỹ thuật, hỏi đáp nhanh trong Standup (level B1-B2)."
       relax_theme: "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh."
+    episode_4:
+      theme: "AI Thực Chiến & Năng Suất Kỹ Sư"
+      description: "15 phút mổ xẻ 1 kỹ thuật/workflow AI ứng dụng ngay vào công việc: AI Coding Agents, Context Engineering, MCP và tự động hóa cá nhân."
+      rss_categories: ["tech_ai"]
+      seed_topics:
+        - "Context Engineering cho AI Coding Agents: Cách viết rules, skills và cấu trúc repo để AI code chuẩn như Senior"
+        - "Model Context Protocol (MCP) thực chiến: Biến AI thành trợ lý thao tác trực tiếp trên Jira, GitHub, Slack và Database"
+        - "Agentic Workflows vs Autonomous Agents: Khi nào nên dùng luồng cố định, khi nào thả vòng lặp agent để không đốt tiền API"
+        - "Review code do AI sinh ra: Những lỗi ngầm nguy hiểm nhất và checklist kiểm soát chất lượng cho team"
+        - "Xây trợ lý cá nhân tự động hóa việc lặp lại hàng ngày với LLM, Cron và Webhook"
+        - "Prompt Caching & Model Routing: Cách cắt giảm 70% chi phí AI mà chất lượng không giảm"
 
   Tuesday:
     vn_name: "Thứ 3"
@@ -188,6 +204,17 @@ days:
       english_scenario: "Pull Request, Code Review & Architecture Feedback"
       english_focus: "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về góp ý PR/Apex/LWC code review, tranh luận kỹ thuật lịch sự và đề xuất refactor (level B1-B2)."
       relax_theme: "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh."
+    episode_4:
+      theme: "Tài Chính Cá Nhân, Đầu Tư & Kinh Tế Vĩ Mô"
+      description: "15 phút đổi gió khỏi code: phân tích vĩ mô, lãi suất, mô hình kinh doanh Big Tech/SaaS và tư duy quản trị tài sản dài hạn cho dân IT."
+      rss_categories: ["world_economy"]
+      seed_topics:
+        - "Lãi suất Fed, tỷ giá và dòng tiền toàn cầu: Dân IT cần hiểu gì để không bị lạm phát bào mòn thu nhập?"
+        - "Phân tích mô hình kinh doanh SaaS (Salesforce, ServiceNow, Datadog): ARR, Net Dollar Retention và Rule of 40"
+        - "Phân bổ tài sản cho kỹ sư thu nhập cao: Cân bằng Cổ phiếu/ETF, Vàng, Bất động sản và Quỹ dự phòng"
+        - "Tâm lý học đầu tư: Vì sao người thông minh và giỏi logic như dân IT vẫn hay đu đỉnh bán đáy?"
+        - "Kinh tế học AI: Ai thực sự đang kiếm tiền thật — NVIDIA, Cloud Hyperscalers hay ứng dụng Enterprise?"
+        - "Đọc nhanh báo cáo tài chính công ty công nghệ: Free Cash Flow, Stock-Based Compensation và biên lợi nhuận"
 
   Wednesday:
     vn_name: "Thứ 4"
@@ -206,6 +233,16 @@ days:
       english_scenario: "Production Incidents, Debugging & War Room Communication"
       english_focus: "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về mô tả sự cố production, đặt giả thuyết root cause, quyết định rollback/hotfix (level B1-B2)."
       relax_theme: "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh."
+    episode_4:
+      theme: "Architect Leadership & Giao Tiếp Stakeholder"
+      description: "15 phút kỹ năng lên tầm Principal/CTA: trình bày ROI với C-level, xử lý bất đồng kiến trúc, quản trị rủi ro dự án và chiến lược sự nghiệp."
+      seed_topics:
+        - "Nói chuyện với C-Level (CTO/CFO): Quy đổi Technical Debt và Refactor thành bài toán ROI & rủi ro kinh doanh"
+        - "Ảnh hưởng không cần chức danh (Influence without Authority): Làm sao thuyết phục nhiều team theo chuẩn kiến trúc mới?"
+        - "Nghệ thuật nói 'Không' với Scope Creep và thương lượng lại kỳ vọng khách hàng mà vẫn giữ uy tín"
+        - "Viết RFC và Architecture Decision Record (ADR) sắc bén: Cách chốt quyết định nhanh thay vì họp vô tận"
+        - "Quản trị rủi ro dự án Enterprise: Nhận diện sớm Red Flags trước khi dự án trễ 3 tháng"
+        - "Chuyển dịch tư duy từ Senior Developer sang Solution/Technical Architect: Những thói quen cũ cần bỏ"
 
   Thursday:
     vn_name: "Thứ 5"
@@ -224,6 +261,16 @@ days:
       english_scenario: "Architecture Design Review, Trade-offs & Client Discovery"
       english_focus: "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về trình bày giải pháp kiến trúc, phân tích trade-offs và trả lời câu hỏi hóc búa từ khách hàng/Architect (level B1-B2)."
       relax_theme: "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh."
+    episode_4:
+      theme: "Điểm Sách Kinh Điển & Mental Models"
+      description: "15 phút mổ xẻ sâu 1 ý tưởng đắt giá từ sách kinh điển về tư duy, chiến lược, tài chính hoặc kỹ nghệ phần mềm."
+      seed_topics:
+        - "The Psychology of Money (Morgan Housel): Biết đủ (Enough), sức mạnh lãi kép và sai lầm của sự so sánh"
+        - "Good Strategy Bad Strategy (Richard Rumelt): Phân biệt chiến lược thật với danh sách mục tiêu sáo rỗng"
+        - "The Staff Engineer's Path (Tanya Reilly): 3 trụ cột Big-Picture Thinking, Execution và Leveling Up"
+        - "Thinking, Fast and Slow (Daniel Kahneman): Thiên kiến nhận thức (Cognitive Biases) hay bẫy kỹ sư khi estimate & debug"
+        - "The Phoenix Project & Theory of Constraints: Tìm đúng cổ chai duy nhất đang kìm hãm cả tổ chức"
+        - "Atomic Habits & Hệ thống hóa thói quen: Vì sao mục tiêu không giúp bạn tiến bộ bằng quy trình hàng ngày"
 
   Friday:
     vn_name: "Thứ 6"
@@ -242,6 +289,17 @@ days:
       english_scenario: "Stakeholder Alignment, Scope Negotiation & Executive Updates"
       english_focus: "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về thương lượng scope/deadline với PM/khách hàng và giải thích vấn đề kỹ thuật dễ hiểu (level B1-B2)."
       relax_theme: "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh."
+    episode_4:
+      theme: "AI Architecture & Sản Phẩm AI Thực Chiến"
+      description: "15 phút bóc tách kiến trúc phía sau các hệ thống AI hiện đại: RAG, Evals, Voice/Multimodal AI, Guardrails và xây side-project với AI."
+      rss_categories: ["tech_ai"]
+      seed_topics:
+        - "Production RAG không bịa chuyện: Hybrid Search, Reranking, Chunking và Citation Grounding"
+        - "LLM Evaluation (Evals): Cách xây bộ test tự động cho hệ thống AI không xác định trước khi lên Production"
+        - "AI Security & Guardrails: Prompt Injection, Data Exfiltration và phòng thủ đa lớp cho doanh nghiệp"
+        - "Kiến trúc Memory cho AI Agents: Short-term, Episodic & Semantic Memory mà không làm phình context"
+        - "Voice AI & Real-time Multimodal: Cách hệ thống giọng nói đạt độ trễ dưới 500ms"
+        - "Tận dụng AI để solo-build sản phẩm nhỏ (Micro-SaaS): Chọn bài toán, kiến trúc tinh gọn và tránh bẫy over-engineering"
 
   Saturday:
     vn_name: "Thứ 7"
@@ -256,6 +314,16 @@ days:
       mode: "weekend_relax"
       rss_categories: ["football", "tech_ai"]
       description: "Tổng hợp câu chuyện công nghệ cuối tuần, phân tích chiến thuật bóng đá (Ngoại hạng Anh / La Liga / Real Madrid) và chuyện đời sống nhẹ nhàng."
+    episode_4:
+      theme: "Thư Giãn Cuối Tuần: Ô Tô, Phần Cứng & Khoa Học Ứng Dụng"
+      description: "15 phút nghe giải trí giàu kiến thức về công nghệ ô tô, cơ khí chính xác, hàng không và những điều kỳ thú quanh ta."
+      seed_topics:
+        - "Xe Hybrid (HEV/PHEV) vs Xe thuần điện (EV) vs Xe xăng: So sánh sâu kiến trúc truyền động, pin và chi phí vận hành thực tế"
+        - "Công nghệ ADAS và xe tự lái (LiDAR vs Camera-only của Tesla): Bài toán kỹ thuật đằng sau vô lăng"
+        - "Cơ khí chính xác trên đồng hồ Thụy Sĩ và hộp số ô tô: Vì sao những thiết kế trăm tuổi vẫn đáng nể?"
+        - "Hạ tầng hàng không & kiểm soát không lưu: Làm sao hàng trăm nghìn chuyến bay mỗi ngày giữ tỷ lệ an toàn cực cao?"
+        - "Âm thanh Hi-Fi, chống ồn chủ động (ANC) và cách tai người cảm nhận âm học trong khoang lái ô tô"
+        - "Năng lượng tương lai: Điện hạt nhân SMR cho Data Center AI và bài toán làm mát hàng trăm megawatt"
 
   Sunday:
     vn_name: "Chủ Nhật"
@@ -273,3 +341,14 @@ days:
       mode: "weekend_relax"
       rss_categories: ["football", "tech_ai"]
       description: "Câu chuyện công nghệ nhẹ nhàng ngày Chủ Nhật, góc nhìn chiến thuật bóng đá cuối tuần và một chủ đề đời sống/tâm lý giúp nạp năng lượng cho tuần mới."
+    episode_4:
+      theme: "Chủ Nhật Nạp Năng Lượng: Chiến Thuật Bóng Đá & Lịch Sử Công Nghệ"
+      description: "15 phút nhẹ nhàng kết thúc cuối tuần: phân tích chiến thuật bóng đá đỉnh cao, chuyện hậu trường giới công nghệ và tâm lý nạp năng lượng cho tuần mới."
+      rss_categories: ["football", "tech_ai"]
+      seed_topics:
+        - "Bóng đá hiện đại & Dữ liệu (xG, Pressing Intensity): Data Analytics đã thay đổi chiến thuật Ngoại hạng Anh và La Liga ra sao?"
+        - "Nghệ thuật quản trị phòng thay đồ của các HLV huyền thoại (Ancelotti, Mourinho, Pep, Klopp) và bài học cho Tech Lead"
+        - "Những quyết định lịch sử thay đổi thế giới công nghệ: Từ Unix, Linux, Git đến sự trỗi dậy của Cloud Computing"
+        - "Chống Burnout cho dân IT: Nghệ thuật nghỉ ngơi sâu, giữ năng lượng bền bỉ và cân bằng gia đình - sự nghiệp"
+        - "Những sự cố công nghệ kinh điển đi vào lịch sử (Y2K, Knight Capital mất 440 triệu USD trong 45 phút, CrowdStrike) và bài học nhớ đời"
+        - "Tâm lý học hiệu suất cao: Trạng thái Flow khi lập trình và cách bảo vệ thời gian Deep Work"

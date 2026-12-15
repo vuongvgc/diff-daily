@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-15 08:34 ICT",
+  "generated_at": "2026-12-15 08:46 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -65,6 +65,18 @@ window.__DASHBOARD_DATA__ = {
           "status": "next",
           "completed_date": ""
         }
+      },
+      "episode_4": {
+        "theme": "AI Thực Chiến & Năng Suất Kỹ Sư",
+        "description": "15 phút mổ xẻ 1 kỹ thuật/workflow AI ứng dụng ngay vào công việc: AI Coding Agents, Context Engineering, MCP và tự động hóa cá nhân.",
+        "seed_topics": [
+          "Context Engineering cho AI Coding Agents: Cách viết rules, skills và cấu trúc repo để AI code chuẩn như Senior",
+          "Model Context Protocol (MCP) thực chiến: Biến AI thành trợ lý thao tác trực tiếp trên Jira, GitHub, Slack và Database",
+          "Agentic Workflows vs Autonomous Agents: Khi nào nên dùng luồng cố định, khi nào thả vòng lặp agent để không đốt tiền API",
+          "Review code do AI sinh ra: Những lỗi ngầm nguy hiểm nhất và checklist kiểm soát chất lượng cho team",
+          "Xây trợ lý cá nhân tự động hóa việc lặp lại hàng ngày với LLM, Cron và Webhook",
+          "Prompt Caching & Model Routing: Cách cắt giảm 70% chi phí AI mà chất lượng không giảm"
+        ]
       }
     },
     {
@@ -114,6 +126,18 @@ window.__DASHBOARD_DATA__ = {
           "status": "next",
           "completed_date": ""
         }
+      },
+      "episode_4": {
+        "theme": "Tài Chính Cá Nhân, Đầu Tư & Kinh Tế Vĩ Mô",
+        "description": "15 phút đổi gió khỏi code: phân tích vĩ mô, lãi suất, mô hình kinh doanh Big Tech/SaaS và tư duy quản trị tài sản dài hạn cho dân IT.",
+        "seed_topics": [
+          "Lãi suất Fed, tỷ giá và dòng tiền toàn cầu: Dân IT cần hiểu gì để không bị lạm phát bào mòn thu nhập?",
+          "Phân tích mô hình kinh doanh SaaS (Salesforce, ServiceNow, Datadog): ARR, Net Dollar Retention và Rule of 40",
+          "Phân bổ tài sản cho kỹ sư thu nhập cao: Cân bằng Cổ phiếu/ETF, Vàng, Bất động sản và Quỹ dự phòng",
+          "Tâm lý học đầu tư: Vì sao người thông minh và giỏi logic như dân IT vẫn hay đu đỉnh bán đáy?",
+          "Kinh tế học AI: Ai thực sự đang kiếm tiền thật — NVIDIA, Cloud Hyperscalers hay ứng dụng Enterprise?",
+          "Đọc nhanh báo cáo tài chính công ty công nghệ: Free Cash Flow, Stock-Based Compensation và biên lợi nhuận"
+        ]
       }
     },
     {
@@ -163,6 +187,18 @@ window.__DASHBOARD_DATA__ = {
           "status": "next",
           "completed_date": ""
         }
+      },
+      "episode_4": {
+        "theme": "Architect Leadership & Giao Tiếp Stakeholder",
+        "description": "15 phút kỹ năng lên tầm Principal/CTA: trình bày ROI với C-level, xử lý bất đồng kiến trúc, quản trị rủi ro dự án và chiến lược sự nghiệp.",
+        "seed_topics": [
+          "Nói chuyện với C-Level (CTO/CFO): Quy đổi Technical Debt và Refactor thành bài toán ROI & rủi ro kinh doanh",
+          "Ảnh hưởng không cần chức danh (Influence without Authority): Làm sao thuyết phục nhiều team theo chuẩn kiến trúc mới?",
+          "Nghệ thuật nói 'Không' với Scope Creep và thương lượng lại kỳ vọng khách hàng mà vẫn giữ uy tín",
+          "Viết RFC và Architecture Decision Record (ADR) sắc bén: Cách chốt quyết định nhanh thay vì họp vô tận",
+          "Quản trị rủi ro dự án Enterprise: Nhận diện sớm Red Flags trước khi dự án trễ 3 tháng",
+          "Chuyển dịch tư duy từ Senior Developer sang Solution/Technical Architect: Những thói quen cũ cần bỏ"
+        ]
       }
     },
     {
@@ -212,6 +248,18 @@ window.__DASHBOARD_DATA__ = {
           "status": "next",
           "completed_date": ""
         }
+      },
+      "episode_4": {
+        "theme": "Điểm Sách Kinh Điển & Mental Models",
+        "description": "15 phút mổ xẻ sâu 1 ý tưởng đắt giá từ sách kinh điển về tư duy, chiến lược, tài chính hoặc kỹ nghệ phần mềm.",
+        "seed_topics": [
+          "The Psychology of Money (Morgan Housel): Biết đủ (Enough), sức mạnh lãi kép và sai lầm của sự so sánh",
+          "Good Strategy Bad Strategy (Richard Rumelt): Phân biệt chiến lược thật với danh sách mục tiêu sáo rỗng",
+          "The Staff Engineer's Path (Tanya Reilly): 3 trụ cột Big-Picture Thinking, Execution và Leveling Up",
+          "Thinking, Fast and Slow (Daniel Kahneman): Thiên kiến nhận thức (Cognitive Biases) hay bẫy kỹ sư khi estimate & debug",
+          "The Phoenix Project & Theory of Constraints: Tìm đúng cổ chai duy nhất đang kìm hãm cả tổ chức",
+          "Atomic Habits & Hệ thống hóa thói quen: Vì sao mục tiêu không giúp bạn tiến bộ bằng quy trình hàng ngày"
+        ]
       }
     },
     {
@@ -261,6 +309,18 @@ window.__DASHBOARD_DATA__ = {
           "status": "next",
           "completed_date": ""
         }
+      },
+      "episode_4": {
+        "theme": "AI Architecture & Sản Phẩm AI Thực Chiến",
+        "description": "15 phút bóc tách kiến trúc phía sau các hệ thống AI hiện đại: RAG, Evals, Voice/Multimodal AI, Guardrails và xây side-project với AI.",
+        "seed_topics": [
+          "Production RAG không bịa chuyện: Hybrid Search, Reranking, Chunking và Citation Grounding",
+          "LLM Evaluation (Evals): Cách xây bộ test tự động cho hệ thống AI không xác định trước khi lên Production",
+          "AI Security & Guardrails: Prompt Injection, Data Exfiltration và phòng thủ đa lớp cho doanh nghiệp",
+          "Kiến trúc Memory cho AI Agents: Short-term, Episodic & Semantic Memory mà không làm phình context",
+          "Voice AI & Real-time Multimodal: Cách hệ thống giọng nói đạt độ trễ dưới 500ms",
+          "Tận dụng AI để solo-build sản phẩm nhỏ (Micro-SaaS): Chọn bài toán, kiến trúc tinh gọn và tránh bẫy over-engineering"
+        ]
       }
     },
     {
@@ -294,6 +354,18 @@ window.__DASHBOARD_DATA__ = {
         "completed_count": 0,
         "total_count": 0,
         "next_lesson": null
+      },
+      "episode_4": {
+        "theme": "Thư Giãn Cuối Tuần: Ô Tô, Phần Cứng & Khoa Học Ứng Dụng",
+        "description": "15 phút nghe giải trí giàu kiến thức về công nghệ ô tô, cơ khí chính xác, hàng không và những điều kỳ thú quanh ta.",
+        "seed_topics": [
+          "Xe Hybrid (HEV/PHEV) vs Xe thuần điện (EV) vs Xe xăng: So sánh sâu kiến trúc truyền động, pin và chi phí vận hành thực tế",
+          "Công nghệ ADAS và xe tự lái (LiDAR vs Camera-only của Tesla): Bài toán kỹ thuật đằng sau vô lăng",
+          "Cơ khí chính xác trên đồng hồ Thụy Sĩ và hộp số ô tô: Vì sao những thiết kế trăm tuổi vẫn đáng nể?",
+          "Hạ tầng hàng không & kiểm soát không lưu: Làm sao hàng trăm nghìn chuyến bay mỗi ngày giữ tỷ lệ an toàn cực cao?",
+          "Âm thanh Hi-Fi, chống ồn chủ động (ANC) và cách tai người cảm nhận âm học trong khoang lái ô tô",
+          "Năng lượng tương lai: Điện hạt nhân SMR cho Data Center AI và bài toán làm mát hàng trăm megawatt"
+        ]
       }
     },
     {
@@ -335,6 +407,18 @@ window.__DASHBOARD_DATA__ = {
         "completed_count": 0,
         "total_count": 0,
         "next_lesson": null
+      },
+      "episode_4": {
+        "theme": "Chủ Nhật Nạp Năng Lượng: Chiến Thuật Bóng Đá & Lịch Sử Công Nghệ",
+        "description": "15 phút nhẹ nhàng kết thúc cuối tuần: phân tích chiến thuật bóng đá đỉnh cao, chuyện hậu trường giới công nghệ và tâm lý nạp năng lượng cho tuần mới.",
+        "seed_topics": [
+          "Bóng đá hiện đại & Dữ liệu (xG, Pressing Intensity): Data Analytics đã thay đổi chiến thuật Ngoại hạng Anh và La Liga ra sao?",
+          "Nghệ thuật quản trị phòng thay đồ của các HLV huyền thoại (Ancelotti, Mourinho, Pep, Klopp) và bài học cho Tech Lead",
+          "Những quyết định lịch sử thay đổi thế giới công nghệ: Từ Unix, Linux, Git đến sự trỗi dậy của Cloud Computing",
+          "Chống Burnout cho dân IT: Nghệ thuật nghỉ ngơi sâu, giữ năng lượng bền bỉ và cân bằng gia đình - sự nghiệp",
+          "Những sự cố công nghệ kinh điển đi vào lịch sử (Y2K, Knight Capital mất 440 triệu USD trong 45 phút, CrowdStrike) và bài học nhớ đời",
+          "Tâm lý học hiệu suất cao: Trạng thái Flow khi lập trình và cách bảo vệ thời gian Deep Work"
+        ]
       }
     }
   ],

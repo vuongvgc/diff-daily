@@ -776,7 +776,7 @@ async def build_episode_audio(
                 "-b:a",
                 bitrate,
                 "-metadata",
-                f"title=Tập {episode.episode_num}/3 - {episode.title}",
+                f"title=Tập {episode.episode_num}/{int(schedule_cfg.get('podcast', {}).get('total_episodes', 4))} - {episode.title}",
                 "-metadata",
                 "artist=Cron-Cast (Minh & Linh)",
                 "-metadata",

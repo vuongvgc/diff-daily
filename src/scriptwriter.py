@@ -233,6 +233,8 @@ class ScriptWriter:
             else "(Chưa có lịch sử)"
         )
 
+        total_episodes = int(schedule_cfg.get("podcast", {}).get("total_episodes", 4))
+
         if episode_num == 1:
             ep1_cfg = schedule_cfg["episode_1_daily"]
             system_msg = (
@@ -241,7 +243,7 @@ class ScriptWriter:
             )
             brief = f"""
 Ngày phát sóng: {day_vn}, {date_str}
-Tập 1/3: {ep1_cfg['title_prefix']}
+Tập 1/{total_episodes}: {ep1_cfg['title_prefix']}
 
 Yêu cầu biên tập:
 {ep1_cfg['instructions']}
@@ -313,11 +315,41 @@ Lộ trình học có hệ thống (Curriculum):
             )
             brief = f"""
 Ngày phát sóng: {day_vn}, {date_str}
-Tập 2/3 — Chuyên đề: {ep2_cfg['theme']}
+Tập 2/{total_episodes} — Chuyên đề: {ep2_cfg['theme']}
 Mô tả: {ep2_cfg['description']}
 {curriculum_block}{weekly_context}{rss_grounding}
 
 Các chủ đề đã phát trước đây (TUYỆT ĐỐI KHÔNG LẶP LẠI NỘI DUNG CŨ):
+{avoid_str}
+"""
+            return system_msg, brief
+
+        if episode_num == 4:
+            ep4_cfg = day_cfg["episode_4"]
+            topic_block = (
+                f"\nChủ đề ưu tiên cho hôm nay: {selected_seed_topic}\n"
+                if selected_seed_topic
+                else ""
+            )
+            rss_block = (
+                f"\nTin tức / bài viết tham khảo gần đây (có thể chọn 2-3 URL liên quan đưa vào `selected_urls` để làm ví dụ thực tế mới nhất):\n{news_digest}\n"
+                if news_digest
+                else ""
+            )
+            system_msg = (
+                "Bạn là nhà phân tích đa ngành sắc sảo (AI Engineering, Tài chính/Kinh doanh, Tech Leadership, Sách & Văn hóa kỹ sư). "
+                "Nhiệm vụ: biên tập tập podcast 15 phút súc tích, giàu góc nhìn thực tế, dễ nghe và truyền cảm hứng cho 15 phút cuối chuyến lái xe."
+            )
+            brief = f"""
+Ngày phát sóng: {day_vn}, {date_str}
+Tập 4/{total_episodes} — Chuyên đề 15 Phút Xoay Vòng: {ep4_cfg['theme']}
+Mô tả: {ep4_cfg['description']}
+{topic_block}{rss_block}
+Lưu ý:
+- Đây là tập 15 phút gọn gàng, súc tích, không dài dòng; tất cả các chương đều dùng tiếng Việt (anh Minh & em Linh, `contains_english_dialogue = false`).
+- Xưng hô `anh - em` thân thiện, tranh luận sắc bén, rút ra bài học áp dụng được ngay.
+
+Các chủ đề Tập 4 đã phát gần đây (TUYỆT ĐỐI KHÔNG LẶP LẠI):
 {avoid_str}
 """
             return system_msg, brief
@@ -347,7 +379,7 @@ Các chủ đề đã phát trước đây (TUYỆT ĐỐI KHÔNG LẶP LẠI N�
             )
             brief = f"""
 Ngày phát sóng: {day_vn}, {date_str}
-Tập 3/3 — Luyện Nghe & Phản Xạ Tiếng Anh Công Sở Thực Chiến (20 phút — Ưu tiên 65-75% Tiếng Anh)
+Tập 3/{total_episodes} — Luyện Nghe & Phản Xạ Tiếng Anh Công Sở Thực Chiến (20 phút — Ưu tiên 65-75% Tiếng Anh)
 {priority_override}
 YÊU CẦU CỐT LÕI:
 - TỶ LỆ TIẾNG ANH BẮT BUỘC: Tối thiểu 65% đến 75% tổng số từ của CẢ TẬP phải là lời thoại tiếng Anh của Andrew và Ava (`lang: "en"`).
@@ -378,7 +410,7 @@ Các chủ đề đã phát gần đây (tránh lặp tình huống y hệt):
             )
             brief = f"""
 Ngày phát sóng: {day_vn}, {date_str}
-Tập 3/3 — Cuối Tuần Thư Giãn, Công Nghệ & Chiến Thuật Bóng Đá (20 phút)
+Tập 3/{total_episodes} — Cuối Tuần Thư Giãn, Công Nghệ & Chiến Thuật Bóng Đá (20 phút)
 {priority_override}
 Mô tả: {ep3_cfg['description']}
 Lưu ý: Tất cả các chương đều dùng tiếng Việt (Minh và Linh), `contains_english_dialogue = false`.
@@ -412,7 +444,19 @@ Các chủ đề đã phát gần đây (tránh lặp lại):
         day_vn = schedule_cfg["days"][day_name]["vn_name"]
         date_str = now.strftime("%Y-%m-%d")
         podcast_cfg = schedule_cfg["podcast"]
-        sections_count = int(podcast_cfg.get("sections_per_episode", 5))
+        total_episodes = int(podcast_cfg.get("total_episodes", 4))
+        if episode_num == 4:
+            sections_count = int(podcast_cfg.get("episode_4_sections", 4))
+            target_total_words = int(podcast_cfg.get("episode_4_target_words", 2000))
+            sec_min_words = int(podcast_cfg.get("episode_4_words_per_section_min", 460))
+            sec_max_words = int(podcast_cfg.get("episode_4_words_per_section_max", 560))
+            target_minutes = 15
+        else:
+            sections_count = int(podcast_cfg.get("sections_per_episode", 5))
+            target_total_words = int(podcast_cfg.get("target_words_per_episode", 2800))
+            sec_min_words = int(podcast_cfg.get("words_per_section_min", 550))
+            sec_max_words = int(podcast_cfg.get("words_per_section_max", 700))
+            target_minutes = 20
 
         # Route Episode 2 (technical deep dive) to stronger model with automatic fallback to flash-lite
         self.model_name = self.ep2_model if episode_num == 2 else self.default_model
@@ -454,12 +498,12 @@ Các chủ đề đã phát gần đây (tránh lặp lại):
             else ""
         )
         outline_prompt = f"""
-Hãy lập dàn ý chi tiết cho tập podcast dài ~20 phút (~2.800 từ) gồm đúng {sections_count} chương nối tiếp nhau mạch lạc.
+Hãy lập dàn ý chi tiết cho tập podcast dài ~{target_minutes} phút (~{target_total_words} từ) gồm đúng {sections_count} chương nối tiếp nhau mạch lạc.
 
 {brief}{extra_ref_preview}
 
 Yêu cầu:
-- Tổng `target_words` của {sections_count} chương cộng lại nằm trong khoảng 2700 - 3000 từ.
+- Tổng `target_words` của {sections_count} chương cộng lại nằm trong khoảng {target_total_words - 100} - {target_total_words + 150} từ (mỗi chương khoảng {sec_min_words} - {sec_max_words} từ).
 - Mỗi chương phải có góc nhìn sâu, ví dụ cụ thể, có điểm đáng tranh luận, không chung chung.
 - `summary_bullets` gồm 4-5 gạch đầu dòng ngắn gọn, súc tích.
 {url_pick_rule}
@@ -524,7 +568,7 @@ Dữ liệu đầu vào / Nguồn tin:
 {brief}{grounding_section}
 
 Yêu cầu cấu trúc file Markdown:
-1. `# {outline.episode_title}` và metadata (Ngày, Tập {episode_num}/3, Chủ đề).
+1. `# {outline.episode_title}` và metadata (Ngày, Tập {episode_num}/{total_episodes}, Chủ đề).
 2. `## Tóm tắt nhanh (Executive Summary)` với các bullet chính.
 3. Các phần phân tích sâu theo từng chương: nêu rõ nguyên lý, SỐ LIỆU THẬT, trích dẫn/case study production cụ thể (từ toàn văn bài báo gốc hoặc nguồn thực tế uy tín), trade-offs, các điểm gây tranh cãi (để 2 host phản biện nhau), bảng so sánh (nếu phù hợp).
    - Nếu là Tập 1: trình bày đầy đủ 10-14 tin nóng cụ thể (mỗi chương 2-3 tin rõ ràng + mục điểm tin nhanh nếu có), giữ nguyên tên nguồn, link bài gốc và số liệu thật từ toàn văn bài báo, tránh suy diễn lý thuyết chung chung.
@@ -596,16 +640,16 @@ QUY TẮC BẮT BUỘC ĐỂ NGHE TỰ NHIÊN, THÂN THIỆN VÀ TRANH LUẬN TH
 
             flow_rule = ""
             if is_first:
-                flow_rule = f"Đây là CHƯƠNG MỞ ĐẦU của Tập {episode_num}/3 ngày {day_vn}. Chào buổi sáng thân thiện (1-2 câu) rồi đi thẳng vào nội dung chính."
+                flow_rule = f"Đây là CHƯƠNG MỞ ĐẦU của Tập {episode_num}/{total_episodes} ngày {day_vn}. Chào buổi sáng thân thiện (1-2 câu) rồi đi thẳng vào nội dung chính."
             elif is_last:
                 flow_rule = "Đây là CHƯƠNG CUỐI CÙNG. Không chào lại từ đầu. Kết thúc bằng 1-2 phút đúc kết ngắn gọn và chúc thính giả lái xe an toàn, một ngày làm việc hiệu quả."
             else:
                 flow_rule = "Đây là CHƯƠNG GIỮA. KHÔNG chào buổi sáng lại, KHÔNG giới thiệu lại tên podcast. Nối tiếp tự nhiên từ lượt thoại ngay trước đó."
 
             sec_prompt = f"""
-Tập {episode_num}/3: {outline.episode_title}
+Tập {episode_num}/{total_episodes}: {outline.episode_title}
 Đang viết Chương {idx}/{len(outline.sections)}: {sec.title}
-Độ dài mục tiêu BẮT BUỘC: tối thiểu {sec.target_words} từ (khoảng 580 - 720 từ).
+Độ dài mục tiêu BẮT BUỘC: tối thiểu {sec.target_words} từ (khoảng {sec_min_words} - {sec_max_words} từ).
 
 Các ý chính cần đào sâu trong chương này:
 {chr(10).join(f"- {kp}" for kp in sec.key_points)}

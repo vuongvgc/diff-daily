@@ -188,6 +188,7 @@ def build_dashboard_data() -> dict[str, Any]:
         vn_name = str(day_cfg.get("vn_name", day_key))
         ep2_cfg = day_cfg.get("episode_2", {})
         ep3_cfg = day_cfg.get("episode_3", {})
+        ep4_cfg = day_cfg.get("episode_4", {})
         t2 = tracks_ep2_by_day.get(day_key)
         t3 = tracks_ep3_by_day.get(day_key)
 
@@ -221,6 +222,11 @@ def build_dashboard_data() -> dict[str, Any]:
                     "completed_count": t3["completed_count"] if t3 else 0,
                     "total_count": t3["total_count"] if t3 else 0,
                     "next_lesson": t3["next_lesson"] if t3 else None,
+                },
+                "episode_4": {
+                    "theme": str(ep4_cfg.get("theme", "")),
+                    "description": str(ep4_cfg.get("description", "")),
+                    "seed_topics": ep4_cfg.get("seed_topics", []),
                 },
             }
         )

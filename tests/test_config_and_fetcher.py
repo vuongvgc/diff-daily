@@ -32,6 +32,8 @@ def test_schedule_config_has_all_7_days() -> None:
         assert day in cfg["days"], f"Missing {day} in schedule_config.yaml"
         assert "episode_2" in cfg["days"][day]
         assert "episode_3" in cfg["days"][day]
+        assert "episode_4" in cfg["days"][day]
+        assert cfg["days"][day]["episode_4"].get("seed_topics")
 
     assert "tech_ai" in cfg["rss_feeds"]
     assert "software_engineering" in cfg["rss_feeds"]
