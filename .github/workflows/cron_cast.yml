@@ -3,12 +3,12 @@ name: cron-cast Daily Morning & Afternoon Pipeline
 on:
   schedule:
     # Off-peak odd minutes to avoid GitHub Actions :00/:30 global queue drops:
-    # Morning:   Primary 05:17 AM VN (22:17 UTC) | Backup 05:47 AM VN (22:47 UTC, auto-skips if primary already succeeded)
-    # Afternoon: Primary 16:17 PM VN (09:17 UTC) | Backup 16:47 PM VN (09:47 UTC, auto-skips if primary already succeeded)
-    - cron: "17 22 * * *"
-    - cron: "47 22 * * *"
-    - cron: "17 9 * * *"
-    - cron: "47 9 * * *"
+    # Morning:   Primary 03:07 AM VN (20:07 UTC) | Backup 03:37 AM VN (20:37 UTC, auto-skips if primary already succeeded)
+    # Afternoon: Primary 15:07 PM VN (08:07 UTC) | Backup 15:37 PM VN (08:37 UTC, auto-skips if primary already succeeded)
+    - cron: "7 20 * * *"
+    - cron: "37 20 * * *"
+    - cron: "7 8 * * *"
+    - cron: "37 8 * * *"
   workflow_dispatch:
     inputs:
       session:
