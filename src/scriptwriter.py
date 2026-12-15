@@ -448,6 +448,7 @@ Các chủ đề đã phát gần đây (tránh lặp lại):
         previous_lesson: dict[str, Any] | None = None,
         spaced_rep_lesson: dict[str, Any] | None = None,
         extra_reference_docs: str = "",
+        session: str = "morning",
     ) -> EpisodeContent:
         """Run 3-step pipeline: 1) Outline -> 1.5) Deep Article Fetch -> 2) Grounded Source MD -> 3) Debate Script."""
         recent_topics = recent_topics or []
@@ -632,7 +633,12 @@ QUY TẮC BẮT BUỘC ĐỂ NGHE TỰ NHIÊN, THÂN THIỆN VÀ TRANH LUẬN TH
 """
 
         generated_sections: list[SectionScript] = []
-        rolling_context = "Bắt đầu tập podcast. Minh và Linh chào buổi sáng thính giả đang lái xe đi làm và giới thiệu ngắn gọn chủ đề hôm nay."
+        is_afternoon = session == "afternoon"
+        rolling_context = (
+            "Bắt đầu tập podcast buổi chiều. Minh và Linh chào buổi chiều thính giả đang lái xe từ công ty về nhà và giới thiệu ngắn gọn chủ đề hôm nay."
+            if is_afternoon
+            else "Bắt đầu tập podcast. Minh và Linh chào buổi sáng thính giả đang lái xe đi làm và giới thiệu ngắn gọn chủ đề hôm nay."
+        )
         last_turns_preview = ""
 
         is_english_ep3 = (
@@ -687,11 +693,17 @@ QUY TẮC BẮT BUỘC ĐỂ NGHE TỰ NHIÊN, THÂN THIỆN VÀ TRANH LUẬN TH
 
             flow_rule = ""
             if is_first:
-                flow_rule = f"Đây là CHƯƠNG MỞ ĐẦU của Tập {episode_num}/{total_episodes} ngày {day_vn}. Chào buổi sáng thân thiện (1-2 câu) rồi đi thẳng vào nội dung chính."
+                if is_afternoon:
+                    flow_rule = f"Đây là CHƯƠNG MỞ ĐẦU của Tập {episode_num}/{total_episodes} ca chiều ngày {day_vn}. Chào buổi chiều thân thiện anh em đang lái xe về nhà (1-2 câu) rồi đi thẳng vào nội dung chính."
+                else:
+                    flow_rule = f"Đây là CHƯƠNG MỞ ĐẦU của Tập {episode_num}/{total_episodes} ngày {day_vn}. Chào buổi sáng thân thiện (1-2 câu) rồi đi thẳng vào nội dung chính."
             elif is_last:
-                flow_rule = "Đây là CHƯƠNG CUỐI CÙNG. Không chào lại từ đầu. Kết thúc bằng 1-2 phút đúc kết ngắn gọn và chúc thính giả lái xe an toàn, một ngày làm việc hiệu quả."
+                if is_afternoon:
+                    flow_rule = "Đây là CHƯƠNG CUỐI CÙNG. Không chào lại từ đầu. Kết thúc bằng 1-2 phút đúc kết ngắn gọn và chúc anh em lái xe về nhà an toàn, buổi tối thư giãn."
+                else:
+                    flow_rule = "Đây là CHƯƠNG CUỐI CÙNG. Không chào lại từ đầu. Kết thúc bằng 1-2 phút đúc kết ngắn gọn và chúc thính giả lái xe an toàn, một ngày làm việc hiệu quả."
             else:
-                flow_rule = "Đây là CHƯƠNG GIỮA. KHÔNG chào buổi sáng lại, KHÔNG giới thiệu lại tên podcast. Nối tiếp tự nhiên từ lượt thoại ngay trước đó."
+                flow_rule = "Đây là CHƯƠNG GIỮA. KHÔNG chào lại, KHÔNG giới thiệu lại tên podcast. Nối tiếp tự nhiên từ lượt thoại ngay trước đó."
 
             sec_prompt = f"""
 Tập {episode_num}/{total_episodes}: {outline.episode_title}
@@ -772,6 +784,7 @@ Tài liệu tham khảo chi tiết (dùng làm nền kiến thức chuẩn xác 
             metadata={
                 "episode_num": episode_num,
                 "date": date_str,
+                "session": session,
                 "day_name": day_name,
                 "day_vn": day_vn,
                 "title": outline.episode_title,

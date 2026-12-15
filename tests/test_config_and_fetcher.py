@@ -161,4 +161,23 @@ def test_youtube_id_and_html_article_extraction() -> None:
     assert "https://example.com/pg" in md
 
 
+def test_history_keeps_morning_and_afternoon_sessions_distinct(tmp_path: Path) -> None:
+    from src.main import _resolve_session
+
+    hist_file = tmp_path / "history.json"
+    save_history_entry("2026-12-15", 1, "Tuesday", "Morning News", "AI Chips", history_path=hist_file, session="morning")
+    save_history_entry("2026-12-15", 1, "Tuesday", "Afternoon News", "Cloud Outage", history_path=hist_file, session="afternoon")
+    # Re-saving afternoon overwrites afternoon only, preserving morning
+    save_history_entry("2026-12-15", 1, "Tuesday", "Afternoon News v2", "Cloud Outage v2", history_path=hist_file, session="afternoon")
+
+    recent = get_recent_topics(1, day_name="Tuesday", history_path=hist_file)
+    assert recent == ["AI Chips", "Cloud Outage v2"]
+
+    assert _resolve_session("morning", datetime(2026, 12, 15, 16, 0)) == "morning"
+    assert _resolve_session("afternoon", datetime(2026, 12, 15, 5, 0)) == "afternoon"
+    assert _resolve_session("auto", datetime(2026, 12, 15, 5, 17)) == "morning"
+    assert _resolve_session("auto", datetime(2026, 12, 15, 16, 17)) == "afternoon"
+
+
+
 

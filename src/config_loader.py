@@ -52,9 +52,10 @@ def save_history_entry(
     title: str,
     topic: str,
     history_path: Path | None = None,
-    max_entries: int = 120,
+    max_entries: int = 240,
+    session: str = "morning",
 ) -> None:
-    """Append a generated episode to history.json (deduplicated by date + episode_num)."""
+    """Append a generated episode to history.json (deduplicated by date + session + episode_num)."""
     path = history_path or DEFAULT_HISTORY_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
     episodes = load_history(path)
@@ -62,11 +63,16 @@ def save_history_entry(
     episodes = [
         ep
         for ep in episodes
-        if not (ep.get("date") == date_str and ep.get("episode_num") == episode_num)
+        if not (
+            ep.get("date") == date_str
+            and ep.get("episode_num") == episode_num
+            and ep.get("session", "morning") == session
+        )
     ]
     episodes.append(
         {
             "date": date_str,
+            "session": session,
             "episode_num": episode_num,
             "day_name": day_name,
             "title": title,

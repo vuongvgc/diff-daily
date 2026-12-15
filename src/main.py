@@ -57,21 +57,37 @@ def _resolve_target_datetime(date_override: str | None) -> datetime:
     return get_local_now(tz_name)
 
 
+def _resolve_session(session: str | None, now: datetime) -> str:
+    """Resolve 'morning' or 'afternoon' from explicit flag or current local hour."""
+    if session in ("morning", "afternoon"):
+        return session
+    return "afternoon" if now.hour >= 12 else "morning"
+
+
 async def run_generate(
     episodes: list[int],
     output_dir: Path,
     date_override: str | None = None,
     tts_engine: str | None = None,
     skip_audio: bool = False,
+    session: str | None = None,
 ) -> list[Path]:
     """Generate requested episode(s): NotebookLM .md source file, metadata .json, and .mp3 audio."""
     cfg = load_schedule_config()
     now = _resolve_target_datetime(date_override)
+    resolved_session = _resolve_session(session, now)
+    session_tag = "Chieu" if resolved_session == "afternoon" else "Sang"
     date_str = now.strftime("%Y-%m-%d")
     day_name = now.strftime("%A")
     day_cfg = cfg["days"][day_name]
 
-    logger.info("Running cron-cast generate for %s (%s) | Episodes: %s", date_str, day_name, episodes)
+    logger.info(
+        "Running cron-cast generate for %s (%s, session=%s) | Episodes: %s",
+        date_str,
+        day_name,
+        resolved_session,
+        episodes,
+    )
     day_out_dir = output_dir / date_str
     day_out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -209,14 +225,15 @@ async def run_generate(
             previous_lesson=previous_lesson,
             spaced_rep_lesson=spaced_rep_lesson,
             extra_reference_docs=extra_reference_docs,
+            session=resolved_session,
         )
 
         # Clean, sortable filenames for Google Drive & NotebookLM
         total_episodes = int(cfg.get("podcast", {}).get("total_episodes", 4))
-        base_name = f"Tap_{ep_num}_of_{total_episodes}_{date_str}_{_slugify(content.chosen_topic)}"
+        base_name = f"Tap_{ep_num}_of_{total_episodes}_{date_str}_{session_tag}_{_slugify(content.chosen_topic)}"
         md_path = day_out_dir / f"{base_name}.md"
         mp3_path = day_out_dir / f"{base_name}.mp3"
-        meta_path = day_out_dir / f"ep{ep_num}_metadata.json"
+        meta_path = day_out_dir / f"ep{ep_num}_{resolved_session}_metadata.json"
 
         md_path.write_text(content.source_markdown, encoding="utf-8")
         created_files.append(md_path)
@@ -256,19 +273,37 @@ def run_publish(
     date_override: str | None = None,
     skip_drive: bool = False,
     update_history: bool = True,
+    session: str | None = None,
 ) -> None:
-    """Upload all generated .mp3 and .md files for the date to Google Drive & update history.json."""
+    """Upload all generated .mp3 and .md files for the date & session to Google Drive & update history.json."""
     now = _resolve_target_datetime(date_override)
+    resolved_session = _resolve_session(session, now)
     date_str = now.strftime("%Y-%m-%d")
     day_out_dir = output_dir / date_str
 
     if not day_out_dir.exists():
         raise FileNotFoundError(f"No output directory found for {date_str}: {day_out_dir}")
 
-    meta_files = sorted(day_out_dir.glob("ep*_metadata.json"))
-    upload_targets: list[Path] = sorted(
-        list(day_out_dir.glob("*.mp3")) + list(day_out_dir.glob("*.md"))
-    )
+    meta_files = sorted(day_out_dir.glob(f"ep*_{resolved_session}_metadata.json"))
+    if not meta_files:
+        # Backward compatibility with legacy metadata filenames
+        meta_files = sorted(day_out_dir.glob("ep*_metadata.json"))
+
+    if meta_files:
+        referenced_targets: list[Path] = []
+        for mf in meta_files:
+            meta = json.loads(mf.read_text(encoding="utf-8"))
+            for key in ("mp3_file", "md_file"):
+                fname = meta.get(key)
+                if fname:
+                    fpath = day_out_dir / fname
+                    if fpath.exists() and fpath not in referenced_targets:
+                        referenced_targets.append(fpath)
+        upload_targets = sorted(referenced_targets)
+    else:
+        upload_targets = sorted(
+            list(day_out_dir.glob("*.mp3")) + list(day_out_dir.glob("*.md"))
+        )
 
     if not upload_targets:
         raise RuntimeError(f"No .mp3 or .md files found in {day_out_dir} to upload.")
@@ -280,9 +315,10 @@ def run_publish(
             files_to_upload=upload_targets,
         )
         logger.info(
-            "Uploaded %d files to Google Drive folder '%s': %s",
+            "Uploaded %d files to Google Drive folder '%s' (session=%s): %s",
             len(uploaded),
             date_str,
+            resolved_session,
             folder_link,
         )
         uploaded_by_name = {item.name: item for item in uploaded}
@@ -291,6 +327,7 @@ def run_publish(
 
         # Build catalog.json entries for external player apps (e.g. Minimal-Offline-Audio-)
         catalog_entries = []
+        total_episodes = int(load_schedule_config().get("podcast", {}).get("total_episodes", 4))
         for mf in meta_files:
             meta = json.loads(mf.read_text(encoding="utf-8"))
             mp3_name = meta.get("mp3_file", "")
@@ -299,14 +336,21 @@ def run_publish(
             md_info = uploaded_by_name.get(md_name)
             if not mp3_info:
                 continue
-            total_episodes = int(load_schedule_config().get("podcast", {}).get("total_episodes", 4))
+            ep_session = meta.get("session", resolved_session)
+            session_vn = "Chiều" if ep_session == "afternoon" else "Sáng"
+            entry_id = (
+                f"{meta['date']}-ep{meta['episode_num']}"
+                if ep_session == "morning"
+                else f"{meta['date']}-{ep_session}-ep{meta['episode_num']}"
+            )
             catalog_entries.append(
                 {
-                    "id": f"{meta['date']}-ep{meta['episode_num']}",
+                    "id": entry_id,
                     "date": meta["date"],
+                    "session": ep_session,
                     "day_vn": meta.get("day_vn", ""),
                     "episode_num": int(meta["episode_num"]),
-                    "title": f"Tập {meta['episode_num']}/{total_episodes} ({meta['date']}) - {meta['title']}",
+                    "title": f"Tập {meta['episode_num']}/{total_episodes} ({session_vn} {meta['date']}) - {meta['title']}",
                     "raw_title": meta["title"],
                     "summary_bullets": meta.get("summary_bullets", []),
                     "duration_seconds": int(meta.get("duration_seconds", 0)),
@@ -326,12 +370,14 @@ def run_publish(
         for mf in meta_files:
             meta = json.loads(mf.read_text(encoding="utf-8"))
             ep_num = int(meta["episode_num"])
+            ep_session = meta.get("session", resolved_session)
             save_history_entry(
                 date_str=meta["date"],
                 episode_num=ep_num,
                 day_name=meta["day_name"],
                 title=meta["title"],
                 topic=meta["chosen_topic"],
+                session=ep_session,
             )
             if meta.get("from_queue") and meta.get("queued_topic"):
                 if consume_topic_queue_item(meta["queued_topic"], episode_num=ep_num):
@@ -361,6 +407,7 @@ def parse_args() -> argparse.Namespace:
         help="Episode number (1, 2, 3, 4) or 'all'",
     )
     gen_p.add_argument("--date", type=str, default=None, help="Override date (YYYY-MM-DD)")
+    gen_p.add_argument("--session", type=str, default="auto", choices=["auto", "morning", "afternoon"], help="Broadcast session (morning/afternoon/auto)")
     gen_p.add_argument("--tts-engine", type=str, default=None, choices=["vieneu", "gemini", "edge"])
     gen_p.add_argument("--skip-audio", action="store_true", help="Only generate NotebookLM .md docs")
     gen_p.add_argument("--output-dir", type=Path, default=Path(os.getenv("OUTPUT_DIR", "output")))
@@ -368,13 +415,15 @@ def parse_args() -> argparse.Namespace:
     # publish
     pub_p = sub.add_parser("publish", help="Upload generated .mp3 + .md files to Google Drive & update history")
     pub_p.add_argument("--date", type=str, default=None, help="Override date (YYYY-MM-DD)")
+    pub_p.add_argument("--session", type=str, default="auto", choices=["auto", "morning", "afternoon"], help="Broadcast session (morning/afternoon/auto)")
     pub_p.add_argument("--skip-drive", action="store_true", help="Skip Google Drive upload (dry run)")
     pub_p.add_argument("--no-history", action="store_true", help="Do not update state/history.json")
     pub_p.add_argument("--output-dir", type=Path, default=Path(os.getenv("OUTPUT_DIR", "output")))
 
     # run-all (convenience for local runs)
-    all_p = sub.add_parser("run-all", help="Generate all 3 episodes and upload to Google Drive")
+    all_p = sub.add_parser("run-all", help="Generate all 4 episodes and upload to Google Drive")
     all_p.add_argument("--date", type=str, default=None, help="Override date (YYYY-MM-DD)")
+    all_p.add_argument("--session", type=str, default="auto", choices=["auto", "morning", "afternoon"], help="Broadcast session (morning/afternoon/auto)")
     all_p.add_argument("--tts-engine", type=str, default=None, choices=["vieneu", "gemini", "edge"])
     all_p.add_argument("--skip-audio", action="store_true")
     all_p.add_argument("--skip-drive", action="store_true")
@@ -396,6 +445,7 @@ def main() -> None:
                 date_override=args.date,
                 tts_engine=args.tts_engine,
                 skip_audio=args.skip_audio,
+                session=args.session,
             )
         )
     elif args.command == "publish":
@@ -404,6 +454,7 @@ def main() -> None:
             date_override=args.date,
             skip_drive=args.skip_drive,
             update_history=not args.no_history,
+            session=args.session,
         )
     elif args.command == "run-all":
         asyncio.run(
@@ -413,6 +464,7 @@ def main() -> None:
                 date_override=args.date,
                 tts_engine=args.tts_engine,
                 skip_audio=args.skip_audio,
+                session=args.session,
             )
         )
         run_publish(
@@ -420,6 +472,7 @@ def main() -> None:
             date_override=args.date,
             skip_drive=args.skip_drive,
             update_history=True,
+            session=args.session,
         )
 
 

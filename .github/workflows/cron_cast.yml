@@ -1,13 +1,25 @@
-name: cron-cast Daily Morning Pipeline
+name: cron-cast Daily Morning & Afternoon Pipeline
 
 on:
   schedule:
     # Off-peak odd minutes to avoid GitHub Actions :00/:30 global queue drops:
-    # Primary: 05:17 AM VN (22:17 UTC) | Backup: 05:47 AM VN (22:47 UTC, auto-skips if primary already succeeded)
+    # Morning:   Primary 05:17 AM VN (22:17 UTC) | Backup 05:47 AM VN (22:47 UTC, auto-skips if primary already succeeded)
+    # Afternoon: Primary 16:17 PM VN (09:17 UTC) | Backup 16:47 PM VN (09:47 UTC, auto-skips if primary already succeeded)
     - cron: "17 22 * * *"
     - cron: "47 22 * * *"
+    - cron: "17 9 * * *"
+    - cron: "47 9 * * *"
   workflow_dispatch:
     inputs:
+      session:
+        description: "Broadcast session (auto = detect by VN hour, morning = Sáng, afternoon = Chiều)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - morning
+          - afternoon
       tts_engine:
         description: "TTS Engine (vieneu = natural VN + native EN hybrid 0 VND unlimited, gemini = 20 RPD, edge = fast)"
         required: false
@@ -37,42 +49,58 @@ concurrency:
 
 jobs:
   guard:
-    name: Check If Daily Run Needed
+    name: Check If Session Run Needed
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       should_run: ${{ steps.check.outputs.should_run }}
+      session: ${{ steps.check.outputs.session }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check today's completion in state/history.json
+      - name: Check today's session completion in state/history.json
         id: check
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ]; then
-            echo "Manual trigger (${{ github.event_name }}) -> always run."
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
           python3 - <<'PY'
           import json, os
           from datetime import datetime
           from pathlib import Path
           from zoneinfo import ZoneInfo
 
-          today = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).strftime("%Y-%m-%d")
+          event_name = "${{ github.event_name }}"
+          input_session = "${{ inputs.session }}"
+          date_override = "${{ inputs.date_override }}"
+
+          now_vn = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh"))
+          today = date_override if date_override else now_vn.strftime("%Y-%m-%d")
+
+          if input_session in ("morning", "afternoon"):
+              session = input_session
+          else:
+              session = "afternoon" if now_vn.hour >= 12 else "morning"
+
+          if event_name != "schedule":
+              print(f"Manual trigger ({event_name}) -> always run session={session} for {today}.")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+                  f.write(f"should_run=true\nsession={session}\n")
+              raise SystemExit(0)
+
           hist_path = Path("state/history.json")
           done_eps = set()
           if hist_path.exists():
               data = json.loads(hist_path.read_text(encoding="utf-8"))
               for ep in data.get("episodes", []):
-                  if ep.get("date") == today:
+                  if ep.get("date") == today and ep.get("session", "morning") == session:
                       done_eps.add(int(ep.get("episode_num", 0)))
 
           already_done = len(done_eps) >= 4
-          print(f"Today ({today}) completed episodes in history.json: {sorted(done_eps)} -> already_done={already_done}")
+          print(
+              f"Today ({today}, session={session}) completed episodes in history.json: "
+              f"{sorted(done_eps)} -> already_done={already_done}"
+          )
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"should_run={'false' if already_done else 'true'}\n")
+              f.write(f"should_run={'false' if already_done else 'true'}\nsession={session}\n")
           PY
 
   generate:
@@ -130,7 +158,7 @@ jobs:
           if [ "${{ inputs.skip_audio }}" = "true" ]; then
             EXTRA_ARGS="$EXTRA_ARGS --skip-audio"
           fi
-          python -m src.main generate --episode ${{ matrix.episode }} $EXTRA_ARGS
+          python -m src.main generate --episode ${{ matrix.episode }} --session ${{ needs.guard.outputs.session }} $EXTRA_ARGS
 
       - name: Upload episode artifact
         uses: actions/upload-artifact@v4
@@ -179,7 +207,7 @@ jobs:
           if [ -n "${{ inputs.date_override }}" ]; then
             EXTRA_ARGS="$EXTRA_ARGS --date ${{ inputs.date_override }}"
           fi
-          python -m src.main publish $EXTRA_ARGS
+          python -m src.main publish --session ${{ needs.guard.outputs.session }} $EXTRA_ARGS
 
       - name: Sync latest main & rebuild GitHub Pages dashboard data
         run: |
@@ -192,7 +220,7 @@ jobs:
         run: |
           git add state/history.json state/progress.json config/topic_queue.yaml docs/data.json docs/data.js
           if ! git diff --cached --quiet; then
-            git commit -m "chore(state): update daily history, curriculum progress and dashboard [skip ci]"
+            git commit -m "chore(state): update ${{ needs.guard.outputs.session }} history, curriculum progress and dashboard [skip ci]"
             git pull --rebase origin main
             git push
           fi
