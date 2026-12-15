@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15 06:43 ICT",
+  "generated_at": "2026-12-15 08:34 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,15 +7,15 @@
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 2,
+    "ep2_done": 0,
     "ep2_total": 72,
-    "ep2_percent": 3,
+    "ep2_percent": 0,
     "ep3_done": 2,
     "ep3_total": 20,
     "ep3_percent": 10,
     "queue_count": 0,
     "episodes_generated": 6,
-    "rss_count": 25
+    "rss_count": 27
   },
   "weekly_schedule": [
     {
@@ -32,27 +32,27 @@
         ]
       },
       "episode_2": {
-        "theme": "Software Architecture & Design Patterns",
-        "description": "Từ nguyên lý cốt lõi đến trade-offs thực tế trong hệ thống production.",
+        "theme": "Salesforce Platform & System Architecture",
+        "description": "Kiến trúc lõi Multi-Tenant, Hyperforce, Order of Execution, Apex Enterprise Patterns, Flow vs Apex và chiến lược Single-Org vs Multi-Org.",
         "is_weekly_review": false,
-        "track_id": "arch",
-        "completed_count": 1,
+        "track_id": "sf-sys",
+        "completed_count": 0,
         "total_count": 12,
         "next_lesson": {
-          "index": 2,
-          "id": "arch-02",
+          "index": 1,
+          "id": "sf-sys-01",
           "level": "L1",
-          "title": "Modular Monolith vs Microservices: Khi nào tách service là sai lầm đắt giá?",
-          "focus": "Conway's Law, chi phí mạng/vận hành và tiêu chí thực tế để giữ Modular Monolith.",
+          "title": "Kiến trúc Multi-Tenant của Salesforce, Hyperforce & Metadata-Driven Engine",
+          "focus": "Cách Salesforce vận hành multi-tenancy trên Hyperforce, cơ chế Metadata UDD và tại sao Governor Limits tồn tại.",
           "status": "next",
           "completed_date": ""
         }
       },
       "episode_3": {
         "mode": "english_workplace_and_relax",
-        "scenario": "Daily Standup & Blocking Issues",
-        "focus": "Cách báo cáo tiến độ ngắn gọn, nêu blocker rõ ràng, xin hỗ trợ mà không bị cảm giác đổ lỗi (level B1-B2).",
-        "relax_theme": "Chuyện nghề dev đầu tuần (Monday deploy disasters, chuyện intern hài hước) & 1 ý tưởng khoa học/tư duy thú vị.",
+        "scenario": "Daily Standup, Sprint Updates & Unblocking Technical Issues",
+        "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về báo cáo tiến độ, nêu blocker kỹ thuật, hỏi đáp nhanh trong Standup (level B1-B2).",
+        "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-standup",
         "completed_count": 1,
         "total_count": 4,
@@ -81,27 +81,27 @@
         ]
       },
       "episode_2": {
-        "theme": "Database Internals & Distributed Systems",
-        "description": "Cơ chế lưu trữ, indexing, replication, consensus và xử lý dữ liệu lớn.",
+        "theme": "Salesforce Data Architecture, LDV & Performance",
+        "description": "Data Modeling, Large Data Volumes (LDV), Selective SOQL, Query Optimizer, Custom Indexes, Skinny Tables, Data Skew, Archiving & Data Cloud.",
         "is_weekly_review": false,
-        "track_id": "db",
-        "completed_count": 1,
+        "track_id": "sf-data",
+        "completed_count": 0,
         "total_count": 12,
         "next_lesson": {
-          "index": 2,
-          "id": "db-02",
+          "index": 1,
+          "id": "sf-data-01",
           "level": "L1",
-          "title": "B-Tree Internals: Cấu trúc Index kinh điển & tối ưu truy vấn",
-          "focus": "Page split, B+Tree leaf nodes, Clustered vs Non-Clustered Index.",
+          "title": "Salesforce Data Modeling chuẩn Enterprise: Standard vs Custom Objects & Relationships",
+          "focus": "Master-Detail vs Lookup, Junction Objects, Roll-up Summary limits và khi nào nên giữ Standard Object.",
           "status": "next",
           "completed_date": ""
         }
       },
       "episode_3": {
         "mode": "english_workplace_and_relax",
-        "scenario": "Pull Request & Code Review Discussions",
-        "focus": "Cách góp ý code review lịch sự nhưng sắc bén, phản hồi khi không đồng ý với reviewer và đề xuất refactor (level B1-B2).",
-        "relax_theme": "Hài lập trình (từ điển thuật ngữ code review kiểu 'nitpick', 'LGTM') & 1 nghịch lý toán học/tâm lý học thú vị.",
+        "scenario": "Pull Request, Code Review & Architecture Feedback",
+        "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về góp ý PR/Apex/LWC code review, tranh luận kỹ thuật lịch sự và đề xuất refactor (level B1-B2).",
+        "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-pr",
         "completed_count": 1,
         "total_count": 4,
@@ -130,27 +130,27 @@
         ]
       },
       "episode_2": {
-        "theme": "Salesforce Enterprise Architecture & Agentforce",
-        "description": "Multi-tenancy, governor limits, integration patterns và xây dựng AI Agents trên Salesforce.",
+        "theme": "Salesforce Sharing, Visibility & Security Architecture",
+        "description": "OWD, Role Hierarchy, Sharing Rules, Apex Managed Sharing, Implicit Sharing, Shield Encryption, Event Monitoring & Identity (SSO/OAuth 2.0).",
         "is_weekly_review": false,
-        "track_id": "sf",
+        "track_id": "sf-sec",
         "completed_count": 0,
         "total_count": 12,
         "next_lesson": {
           "index": 1,
-          "id": "sf-01",
+          "id": "sf-sec-01",
           "level": "L1",
-          "title": "Kiến trúc Multi-Tenant của Salesforce & Metadata-Driven Engine",
-          "focus": "Cách Salesforce dùng chung hạ tầng cho hàng trăm nghìn doanh nghiệp và vai trò của Governor Limits.",
+          "title": "Mô hình Bảo mật đa tầng của Salesforce: Object, Field (FLS) & Record-Level Access",
+          "focus": "Tại sao Salesforce khuyến nghị bỏ Profile sang Permission Sets & Permission Set Groups (Least Privilege).",
           "status": "next",
           "completed_date": ""
         }
       },
       "episode_3": {
         "mode": "english_workplace_and_relax",
-        "scenario": "Debugging Production Incidents & War Room",
-        "focus": "Giao tiếp bình tĩnh trong sự cố production: mô tả triệu chứng, khoanh vùng root cause, đề xuất rollback/hotfix và viết postmortem (level B1-B2).",
-        "relax_theme": "Chuyện 'intern xóa nhầm DB production' kinh điển trong lịch sử công nghệ & 1 kiến thức thú vị về lịch sử máy tính.",
+        "scenario": "Production Incidents, Debugging & War Room Communication",
+        "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về mô tả sự cố production, đặt giả thuyết root cause, quyết định rollback/hotfix (level B1-B2).",
+        "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-incident",
         "completed_count": 0,
         "total_count": 4,
@@ -179,27 +179,27 @@
         ]
       },
       "episode_2": {
-        "theme": "Case Study Hệ Thống Thực Tế",
-        "description": "Phân tích kiến trúc của các hệ thống lớn: Payment, Order Management, ERP, High-scale.",
+        "theme": "Salesforce Integration & Event-Driven Architecture",
+        "description": "Integration Patterns, Platform Events, Change Data Capture (CDC), Pub/Sub API (gRPC), MuleSoft, Named Credentials, External Services & Idempotency.",
         "is_weekly_review": false,
-        "track_id": "case",
+        "track_id": "sf-int",
         "completed_count": 0,
         "total_count": 12,
         "next_lesson": {
           "index": 1,
-          "id": "case-01",
+          "id": "sf-int-01",
           "level": "L1",
-          "title": "URL Shortener & Paste Service ở quy mô hàng tỷ request",
-          "focus": "Base62 encoding, distributed ID generator (Snowflake ID) và chiến lược cache.",
+          "title": "Tổng quan 6 Salesforce Integration Patterns chuẩn CTA",
+          "focus": "Request-Reply, Fire-and-Forget, Batch Data Sync, Remote Call-In, UI Update & Data Virtualization: chọn mẫu nào cho đúng?",
           "status": "next",
           "completed_date": ""
         }
       },
       "episode_3": {
         "mode": "english_workplace_and_relax",
-        "scenario": "Technical Design Review & Trade-off Discussions",
-        "focus": "Cách trình bày RFC/Design Doc, bảo vệ phương án kiến trúc, nói về trade-offs (latency vs consistency, build vs buy) (level B1-B2).",
-        "relax_theme": "Hài nghề Architect ('It depends!') & 1 câu chuyện kinh doanh/sản phẩm công nghệ bất ngờ.",
+        "scenario": "Architecture Design Review, Trade-offs & Client Discovery",
+        "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về trình bày giải pháp kiến trúc, phân tích trade-offs và trả lời câu hỏi hóc búa từ khách hàng/Architect (level B1-B2).",
+        "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-design",
         "completed_count": 0,
         "total_count": 4,
@@ -228,27 +228,27 @@
         ]
       },
       "episode_2": {
-        "theme": "AI Engineering & Developer Productivity",
-        "description": "LLM workflows, Model Context Protocol (MCP), AI coding agents và automation thực chiến.",
+        "theme": "Salesforce Async, Agentforce AI & Enterprise DevOps",
+        "description": "Apex Async Architecture, Agentforce (Atlas Reasoning Engine, Topics, Actions, Trust Layer), Data Cloud RAG và Enterprise CI/CD với Unlocked Packages.",
         "is_weekly_review": false,
-        "track_id": "ai",
+        "track_id": "sf-ai",
         "completed_count": 0,
         "total_count": 12,
         "next_lesson": {
           "index": 1,
-          "id": "ai-01",
+          "id": "sf-ai-01",
           "level": "L1",
-          "title": "LLM Internals cho Kỹ sư Phần mềm: Tokenization, Context Window, KV Cache & Latency",
-          "focus": "TTFT vs TPOT, vì sao prompt dài tốn tiền/chậm và tác động tới thiết kế UX.",
+          "title": "Apex Async Architecture: Future, Queueable (Finalizers), Batch Apex & Schedulable",
+          "focus": "Chọn đúng công cụ async cho từng bài toán CPU/Heap, chaining Queueable an toàn và dùng Transaction Finalizers ghi log lỗi.",
           "status": "next",
           "completed_date": ""
         }
       },
       "episode_3": {
         "mode": "english_workplace_and_relax",
-        "scenario": "Async Slack Communication & Stakeholder Alignment",
-        "focus": "Cách viết tin nhắn Slack/Teams súc tích, thương lượng deadline với PM/Product Owner khi scope phình to (level B1-B2).",
-        "relax_theme": "Chuyện vui ngày Thứ 6 ('Never deploy on Friday') & 1 phát minh hoặc xu hướng tương lai truyền cảm hứng.",
+        "scenario": "Stakeholder Alignment, Scope Negotiation & Executive Updates",
+        "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về thương lượng scope/deadline với PM/khách hàng và giải thích vấn đề kỹ thuật dễ hiểu (level B1-B2).",
+        "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-slack",
         "completed_count": 0,
         "total_count": 4,
@@ -277,8 +277,8 @@
         ]
       },
       "episode_2": {
-        "theme": "Deep Dive Tổng Hợp Kiến Trúc Tuần",
-        "description": "Kết nối các chủ đề kỹ thuật đã nghe từ Thứ 2 đến Thứ 6 thành một bức tranh hệ thống hoàn chỉnh.",
+        "theme": "Salesforce CTA Scenario & Tổng Hợp Kiến Trúc Tuần",
+        "description": "Giải một bài toán Salesforce Certified Technical Architect (CTA) thực tế, kết nối các mảng Platform, Data, Sharing, Integration và Agentforce đã học trong tuần.",
         "is_weekly_review": true,
         "track_id": null,
         "completed_count": 0,
@@ -343,126 +343,126 @@
       "day_key": "Monday",
       "vn_name": "Thứ 2",
       "episode_num": 2,
-      "track_id": "arch",
-      "name": "Software Architecture & Design Patterns",
-      "completed_count": 1,
+      "track_id": "sf-sys",
+      "name": "Salesforce Platform & System Architecture",
+      "completed_count": 0,
       "total_count": 12,
-      "percent": 8,
+      "percent": 0,
       "next_lesson": {
-        "index": 2,
-        "id": "arch-02",
+        "index": 1,
+        "id": "sf-sys-01",
         "level": "L1",
-        "title": "Modular Monolith vs Microservices: Khi nào tách service là sai lầm đắt giá?",
-        "focus": "Conway's Law, chi phí mạng/vận hành và tiêu chí thực tế để giữ Modular Monolith.",
+        "title": "Kiến trúc Multi-Tenant của Salesforce, Hyperforce & Metadata-Driven Engine",
+        "focus": "Cách Salesforce vận hành multi-tenancy trên Hyperforce, cơ chế Metadata UDD và tại sao Governor Limits tồn tại.",
         "status": "next",
         "completed_date": ""
       },
       "lessons": [
         {
           "index": 1,
-          "id": "arch-01",
+          "id": "sf-sys-01",
           "level": "L1",
-          "title": "Coupling, Cohesion & ranh giới Module trong hệ thống phần mềm",
-          "focus": "Tại sao hệ thống thối rữa theo thời gian, Connascence và cách định nghĩa module boundary sạch.",
-          "status": "done",
-          "completed_date": "2026-12-14"
-        },
-        {
-          "index": 2,
-          "id": "arch-02",
-          "level": "L1",
-          "title": "Modular Monolith vs Microservices: Khi nào tách service là sai lầm đắt giá?",
-          "focus": "Conway's Law, chi phí mạng/vận hành và tiêu chí thực tế để giữ Modular Monolith.",
+          "title": "Kiến trúc Multi-Tenant của Salesforce, Hyperforce & Metadata-Driven Engine",
+          "focus": "Cách Salesforce vận hành multi-tenancy trên Hyperforce, cơ chế Metadata UDD và tại sao Governor Limits tồn tại.",
           "status": "next",
           "completed_date": ""
         },
         {
-          "index": 3,
-          "id": "arch-03",
+          "index": 2,
+          "id": "sf-sys-02",
           "level": "L1",
-          "title": "Hexagonal Architecture (Ports & Adapters) & Clean Architecture thực chiến",
-          "focus": "Tách domain logic khỏi framework/DB mà không rơi vào bẫy over-engineering.",
+          "title": "Order of Execution & Trigger Frameworks chuẩn Enterprise",
+          "focus": "Toàn bộ vòng đời 20 bước từ Before-Save Flow, Apex Trigger, Validation đến After Commit và cách chống recursion sạch.",
+          "status": "upcoming",
+          "completed_date": ""
+        },
+        {
+          "index": 3,
+          "id": "sf-sys-03",
+          "level": "L1",
+          "title": "Salesforce Flow vs Apex: Ranh giới quyết định ở quy mô Enterprise",
+          "focus": "So sánh hiệu năng bulk (100k records), CPU limit, testability, version control và khi nào bắt buộc chuyển logic sang Apex.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 4,
-          "id": "arch-04",
+          "id": "sf-sys-04",
           "level": "L2",
-          "title": "Domain-Driven Design (DDD): Bounded Context, Aggregates & Anti-Corruption Layer",
-          "focus": "Cách sống chung và tách dần hệ thống legacy bằng Anti-Corruption Layer.",
+          "title": "Apex Enterprise Patterns (fflib): Selector, Domain, Service & Unit of Work",
+          "focus": "Áp dụng Separation of Concerns trên Salesforce để code dễ test, tái sử dụng và giảm coupling giữa các module.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 5,
-          "id": "arch-05",
+          "id": "sf-sys-05",
           "level": "L2",
-          "title": "Sync vs Async Communication: REST, gRPC, Message Queue & Event Streaming",
-          "focus": "Khi nào dùng Request-Response, khi nào dùng Kafka/RabbitMQ và bài toán backpressure.",
+          "title": "LWC Architecture & Client-Side Performance: LDS, Wire Adapters & Caching",
+          "focus": "Tối ưu tốc độ trang Lightning, giảm Apex server round-trips, quản lý state và tránh memory leak trên UI.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 6,
-          "id": "arch-06",
+          "id": "sf-sys-06",
           "level": "L2",
-          "title": "Outbox Pattern & Idempotency: Đảm bảo không mất tin và không xử lý trùng",
-          "focus": "Dual-write problem, Transactional Outbox, CDC và thiết kế Idempotency Key.",
+          "title": "Transaction Management, Savepoints & Record Locking (UNABLE_TO_LOCK_ROW)",
+          "focus": "Hiểu thứ tự lock bảng cha-con, FOR UPDATE, deadlock trong bulk transaction và cách thiết kế tránh lock contention.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 7,
-          "id": "arch-07",
+          "id": "sf-sys-07",
           "level": "L2",
-          "title": "Event-Driven Architecture: Choreographed vs Orchestrated Saga Pattern",
-          "focus": "Distributed transactions, compensating actions và cách debug luồng sự kiện phức tạp.",
+          "title": "Custom Metadata Types, Custom Settings & Platform Cache Architecture",
+          "focus": "Thiết kế hệ thống cấu hình động không tốn SOQL và chiến lược cache (Org Cache vs Session Cache) an toàn.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 8,
-          "id": "arch-08",
+          "id": "sf-sys-08",
           "level": "L2",
-          "title": "Resilience Patterns: Timeout, Retry with Jitter, Circuit Breaker & Bulkhead",
-          "focus": "Ngăn hiệu ứng domino (cascading failure) trong kiến trúc phân tán.",
+          "title": "Modular Salesforce Architecture với Unlocked Packages & Dependency Injection",
+          "focus": "Phá vỡ Happy Soup (Org Monolith) thành các domain package độc lập với ranh giới rõ ràng.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 9,
-          "id": "arch-09",
+          "id": "sf-sys-09",
           "level": "L3",
-          "title": "CQRS & Event Sourcing: Lợi ích thực sự và những cái bẫy vận hành",
-          "focus": "Eventual consistency, schema evolution, snapshots và khi nào KHÔNG nên dùng Event Sourcing.",
+          "title": "Single-Org vs Multi-Org Strategy: Quyết định kiến trúc cho tập đoàn đa quốc gia",
+          "focus": "Đánh đổi giữa Customer 360, data residency (GDPR), governor limits, chi phí license và độ phức tạp báo cáo liên org.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 10,
-          "id": "arch-10",
+          "id": "sf-sys-10",
           "level": "L3",
-          "title": "Strangler Fig Pattern: Di trú hệ thống Legacy không downtime",
-          "focus": "Shadow traffic, dark launching, dual-read/dual-write và kế hoạch rollback.",
+          "title": "Salesforce Licensing & Product Architecture: Sales, Service, Experience & Platform Licenses",
+          "focus": "Tối ưu chi phí license hàng triệu đô bằng cách chọn đúng loại user license, permission set groups và external identities.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 11,
-          "id": "arch-11",
+          "id": "sf-sys-11",
           "level": "L3",
-          "title": "Multi-Region & Active-Active Architecture: CAP, PACELC trong thực tế",
-          "focus": "Latency vs Consistency, conflict resolution và chi phí hạ tầng đa vùng.",
+          "title": "High-Scale Experience Cloud (B2B/B2C Portal): CDN, Caching & Concurrency Limits",
+          "focus": "Thiết kế portal phục vụ hàng trăm nghìn người dùng đồng thời mà không chạm trần concurrent Apex limits.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 12,
-          "id": "arch-12",
+          "id": "sf-sys-12",
           "level": "L3",
-          "title": "Architecture Decision Records (ADR) & Fitness Functions",
-          "focus": "Cách duy trì kỷ luật kiến trúc khi team tăng từ 10 lên 100 kỹ sư.",
+          "title": "Governance, Architecture Decision Records (ADR) & Center of Excellence (CoE) trên Salesforce",
+          "focus": "Xây dựng kỷ luật kiến trúc khi 5-10 squad cùng phát triển trên một Enterprise Salesforce Org.",
           "status": "upcoming",
           "completed_date": ""
         }
@@ -472,126 +472,126 @@
       "day_key": "Tuesday",
       "vn_name": "Thứ 3",
       "episode_num": 2,
-      "track_id": "db",
-      "name": "Database Internals & Distributed Systems",
-      "completed_count": 1,
+      "track_id": "sf-data",
+      "name": "Salesforce Data Architecture, LDV & Performance",
+      "completed_count": 0,
       "total_count": 12,
-      "percent": 8,
+      "percent": 0,
       "next_lesson": {
-        "index": 2,
-        "id": "db-02",
+        "index": 1,
+        "id": "sf-data-01",
         "level": "L1",
-        "title": "B-Tree Internals: Cấu trúc Index kinh điển & tối ưu truy vấn",
-        "focus": "Page split, B+Tree leaf nodes, Clustered vs Non-Clustered Index.",
+        "title": "Salesforce Data Modeling chuẩn Enterprise: Standard vs Custom Objects & Relationships",
+        "focus": "Master-Detail vs Lookup, Junction Objects, Roll-up Summary limits và khi nào nên giữ Standard Object.",
         "status": "next",
         "completed_date": ""
       },
       "lessons": [
         {
           "index": 1,
-          "id": "db-01",
+          "id": "sf-data-01",
           "level": "L1",
-          "title": "Storage Engine 101: Pages, Heap Files, Buffer Pool và chi phí Disk I/O",
-          "focus": "Cách PostgreSQL/MySQL thực sự đọc ghi dữ liệu xuống SSD/NVMe.",
-          "status": "done",
-          "completed_date": "2026-12-15"
-        },
-        {
-          "index": 2,
-          "id": "db-02",
-          "level": "L1",
-          "title": "B-Tree Internals: Cấu trúc Index kinh điển & tối ưu truy vấn",
-          "focus": "Page split, B+Tree leaf nodes, Clustered vs Non-Clustered Index.",
+          "title": "Salesforce Data Modeling chuẩn Enterprise: Standard vs Custom Objects & Relationships",
+          "focus": "Master-Detail vs Lookup, Junction Objects, Roll-up Summary limits và khi nào nên giữ Standard Object.",
           "status": "next",
           "completed_date": ""
         },
         {
-          "index": 3,
-          "id": "db-03",
+          "index": 2,
+          "id": "sf-data-02",
           "level": "L1",
-          "title": "LSM-Tree & Write Amplification: Vì sao Cassandra/RocksDB ghi cực nhanh?",
-          "focus": "Memtable, SSTable, Compaction và Bloom Filters so với B-Tree.",
+          "title": "Large Data Volumes (LDV) 101: Query Optimizer & Selective SOQL",
+          "focus": "Ngưỡng selectivity (10%/30%), cách dùng Query Plan Tool và lý do truy vấn bị Full Table Scan trên org lớn.",
+          "status": "upcoming",
+          "completed_date": ""
+        },
+        {
+          "index": 3,
+          "id": "sf-data-03",
+          "level": "L1",
+          "title": "Data Skew trong Salesforce: Ownership Skew, Lookup Skew & Account Skew",
+          "focus": "Tại sao hơn 10.000 bản ghi con trỏ về 1 cha lại gây UNABLE_TO_LOCK_ROW và làm chậm Sharing Recalculation.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 4,
-          "id": "db-04",
+          "id": "sf-data-04",
           "level": "L2",
-          "title": "Write-Ahead Logging (WAL) & Crash Recovery",
-          "focus": "Làm sao database không mất dữ liệu khi sập nguồn đột ngột và vai trò của Checkpointing.",
+          "title": "Custom Indexes, Two-Column Indexes & Skinny Tables",
+          "focus": "Khi nào cần mở case xin Salesforce bật Custom Index hoặc Skinny Table, những bẫy null/formula không dùng được index.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 5,
-          "id": "db-05",
+          "id": "sf-data-05",
           "level": "L2",
-          "title": "MVCC, Locking & Isolation Levels: Read Committed đến Serializable",
-          "focus": "Dirty Read, Non-Repeatable Read, Phantom Read, Write Skew và Vacuum trong Postgres.",
+          "title": "SOQL vs SOSL & Search Architecture ở quy mô hàng chục triệu bản ghi",
+          "focus": "Khi nào SOSL nhanh vượt trội so với SOQL LIKE '%...%' và tối ưu tìm kiếm toàn văn.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 6,
-          "id": "db-06",
+          "id": "sf-data-06",
           "level": "L2",
-          "title": "Query Planner & Indexing nâng cao: Composite, Covering & Partial Index",
-          "focus": "Đọc EXPLAIN ANALYZE, Index Selectivity và lỗi ngầm khiến DB bỏ qua index.",
+          "title": "Bulk API 2.0 & High-Volume Data Migration Strategy",
+          "focus": "Parallel vs Serial mode, thứ tự load dữ liệu cha-con, tắt trigger/validation khi migrate và xử lý Defer Sharing.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 7,
-          "id": "db-07",
+          "id": "sf-data-07",
           "level": "L2",
-          "title": "Caching Strategies: Cache-Aside, Write-Through, Cache Stampede & Redis Internals",
-          "focus": "Single-threaded event loop của Redis, TTL jitter, probabilistic early expiration.",
+          "title": "Data Archiving Strategy: Big Objects, External Storage & Data Retention",
+          "focus": "Giữ org nhẹ và nhanh khi dữ liệu vượt 50-100 triệu dòng bằng chiến lược archiving tự động và tuân thủ pháp lý.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 8,
-          "id": "db-08",
+          "id": "sf-data-08",
           "level": "L2",
-          "title": "Replication: Leader-Follower, Replication Lag & Read-Your-Own-Writes",
-          "focus": "Sync vs Async replication, failover và cách xử lý inconsistency cho user.",
+          "title": "Master Data Management (MDM), Golden Record & Duplicate Management",
+          "focus": "Xử lý trùng lặp khách hàng đa kênh, External IDs, matching rules và đồng bộ nguồn sự thật duy nhất (SSOT).",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 9,
-          "id": "db-09",
+          "id": "sf-data-09",
           "level": "L3",
-          "title": "Distributed Consensus: Trực giác về Raft, Leader Election & Split-Brain",
-          "focus": "Quorum, Fencing Tokens và tại sao distributed lock lại khó đến vậy.",
+          "title": "Salesforce Data Cloud Architecture: Data Streams, DLO, DMO & Identity Resolution",
+          "focus": "Hợp nhất dữ liệu CRM + Web + ERP thành Unified Individual và Calculated Insights thời gian thực.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 10,
-          "id": "db-10",
+          "id": "sf-data-10",
           "level": "L3",
-          "title": "Sharding & Partitioning: Consistent Hashing, Hot Partitions & Rebalancing",
-          "focus": "Chọn Shard Key, Cross-Shard Joins và chiến lược chia tải khi dữ liệu phình to.",
+          "title": "Zero-Copy Data Federation với Snowflake, BigQuery & Databricks",
+          "focus": "Truy vấn dữ liệu kho lớn mà không cần copy sang Salesforce, đánh đổi về latency, chi phí credit và bảo mật.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 11,
-          "id": "db-11",
+          "id": "sf-data-11",
           "level": "L3",
-          "title": "OLTP vs OLAP: Columnar Storage, Parquet & Modern Data Lakehouse",
-          "focus": "Vì sao truy vấn phân tích trên Postgres bị chậm và cách ClickHouse/BigQuery giải quyết.",
+          "title": "Reporting & Analytics ở quy mô LDV: CRM Analytics, Tableau & Data Warehouse Offloading",
+          "focus": "Khi nào báo cáo Salesforce chuẩn bị timeout và cách thiết kế kiến trúc phân tích tách khỏi OLTP.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 12,
-          "id": "db-12",
+          "id": "sf-data-12",
           "level": "L3",
-          "title": "Zero-Downtime Schema Migrations ở quy mô hàng trăm triệu dòng",
-          "focus": "Expand-Contract pattern, lock contention khi ALTER TABLE và backfill an toàn.",
+          "title": "Backup, Recovery & Business Continuity (RPO/RTO) cho Enterprise Salesforce Org",
+          "focus": "Bảo vệ trước lỗi xóa dữ liệu hàng loạt, metadata corruption và quy trình restore bảo toàn quan hệ bảng.",
           "status": "upcoming",
           "completed_date": ""
         }
@@ -601,126 +601,126 @@
       "day_key": "Wednesday",
       "vn_name": "Thứ 4",
       "episode_num": 2,
-      "track_id": "sf",
-      "name": "Salesforce Enterprise Architecture & Agentforce",
+      "track_id": "sf-sec",
+      "name": "Salesforce Sharing, Visibility & Security Architecture",
       "completed_count": 0,
       "total_count": 12,
       "percent": 0,
       "next_lesson": {
         "index": 1,
-        "id": "sf-01",
+        "id": "sf-sec-01",
         "level": "L1",
-        "title": "Kiến trúc Multi-Tenant của Salesforce & Metadata-Driven Engine",
-        "focus": "Cách Salesforce dùng chung hạ tầng cho hàng trăm nghìn doanh nghiệp và vai trò của Governor Limits.",
+        "title": "Mô hình Bảo mật đa tầng của Salesforce: Object, Field (FLS) & Record-Level Access",
+        "focus": "Tại sao Salesforce khuyến nghị bỏ Profile sang Permission Sets & Permission Set Groups (Least Privilege).",
         "status": "next",
         "completed_date": ""
       },
       "lessons": [
         {
           "index": 1,
-          "id": "sf-01",
+          "id": "sf-sec-01",
           "level": "L1",
-          "title": "Kiến trúc Multi-Tenant của Salesforce & Metadata-Driven Engine",
-          "focus": "Cách Salesforce dùng chung hạ tầng cho hàng trăm nghìn doanh nghiệp và vai trò của Governor Limits.",
+          "title": "Mô hình Bảo mật đa tầng của Salesforce: Object, Field (FLS) & Record-Level Access",
+          "focus": "Tại sao Salesforce khuyến nghị bỏ Profile sang Permission Sets & Permission Set Groups (Least Privilege).",
           "status": "next",
           "completed_date": ""
         },
         {
           "index": 2,
-          "id": "sf-02",
+          "id": "sf-sec-02",
           "level": "L1",
-          "title": "Order of Execution & Trigger Frameworks chuẩn Enterprise",
-          "focus": "Vòng đời một bản ghi từ Before Save Flow, Apex Trigger đến After Commit và chống recursion.",
+          "title": "Record Sharing Architecture: OWD, Role Hierarchy, Sharing Rules & Manual Sharing",
+          "focus": "Thiết kế OWD Private làm nền, cách Role Hierarchy hoạt động và tác động hiệu năng của Criteria-based Sharing Rules.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 3,
-          "id": "sf-03",
+          "id": "sf-sec-03",
           "level": "L1",
-          "title": "Salesforce Security & Sharing Architecture: OWD, Role Hierarchy & Sharing Recalculation",
-          "focus": "Tránh Ownership Data Skew và Sharing Skew trong org lớn.",
+          "title": "Implicit Sharing, Account/Opportunity Teams & Enterprise Territory Management",
+          "focus": "Những quy tắc chia sẻ ngầm hay gây bất ngờ khi audit quyền và khi nào cần chuyển từ Role sang Territory Management.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 4,
-          "id": "sf-04",
+          "id": "sf-sec-04",
           "level": "L2",
-          "title": "Apex Async Architecture: Future, Queueable, Batch Apex & Platform Events",
-          "focus": "Chọn công cụ xử lý bất đồng bộ tối ưu cho từng bài toán giới hạn CPU/Heap.",
+          "title": "Apex Managed Sharing & Sharing Recalculation ở quy mô LDV",
+          "focus": "Bảng __Share hoạt động ra sao, cách xử lý Defer Sharing Calculations và Parallel Sharing Rule Recalculation.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 5,
-          "id": "sf-05",
+          "id": "sf-sec-05",
           "level": "L2",
-          "title": "Salesforce Integration Patterns: Request-Reply, Fire-and-Forget & Remote Call-In",
-          "focus": "Named Credentials, External Services, Retry và quản lý API Limits.",
+          "title": "External Sharing Model cho Experience Cloud (Customer & Partner Portals)",
+          "focus": "External OWD, Sharing Sets, Share Groups, Super Users và cách tránh lộ dữ liệu khách hàng trên portal.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 6,
-          "id": "sf-06",
+          "id": "sf-sec-06",
           "level": "L2",
-          "title": "Change Data Capture (CDC) & Event Bus: Đồng bộ thời gian thực với hệ thống ngoài",
-          "focus": "Pub/Sub API (gRPC), Replay ID và thiết kế subscriber idempotent.",
+          "title": "Salesforce Identity & SSO: SAML 2.0, OpenID Connect (OIDC) & My Domain",
+          "focus": "SP-Initiated vs IdP-Initiated SSO, JIT Provisioning và tích hợp với Okta / Entra ID (Azure AD).",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 7,
-          "id": "sf-07",
+          "id": "sf-sec-07",
           "level": "L2",
-          "title": "Large Data Volumes (LDV): Selective SOQL, Custom Indexes & Skinny Tables",
-          "focus": "Tối ưu org hàng chục triệu bản ghi và chiến lược Archiving / Big Objects.",
+          "title": "OAuth 2.0 Flows & External Client Apps trong tích hợp Salesforce",
+          "focus": "Chọn đúng flow: Client Credentials, JWT Bearer, Authorization Code + PKCE và lý do nên bỏ Username-Password Flow.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 8,
-          "id": "sf-08",
+          "id": "sf-sec-08",
           "level": "L2",
-          "title": "Salesforce Flow vs Apex: Ranh giới quyết định ở quy mô Enterprise",
-          "focus": "Hiệu năng bulk, testability, version control và khi nào nên chuyển logic về Apex.",
+          "title": "Secure Coding trên Salesforce: with sharing, WITH USER_MODE & chống SOQL Injection",
+          "focus": "Bảo vệ Apex và LWC khỏi lỗ hổng IDOR, XSS, CSRF và cách áp dụng Security.stripInaccessible.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 9,
-          "id": "sf-09",
+          "id": "sf-sec-09",
           "level": "L3",
-          "title": "Agentforce Architecture: Atlas Reasoning Engine, Topics, Actions & Guardrails",
-          "focus": "Cách Agentforce suy luận, gọi Apex/Flow Action an toàn và Einstein Trust Layer.",
+          "title": "Salesforce Shield Platform Encryption: Deterministic vs Probabilistic & Trade-offs",
+          "focus": "Ảnh hưởng của mã hóa trường dữ liệu tới SOQL WHERE/ORDER BY, formulas, reports và quản lý BYOK.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 10,
-          "id": "sf-10",
+          "id": "sf-sec-10",
           "level": "L3",
-          "title": "Data Cloud & Zero-Copy Integration với Snowflake / BigQuery",
-          "focus": "Hợp nhất dữ liệu khách hàng (DMO/DLO) làm ngữ cảnh cho AI Agents.",
+          "title": "Event Monitoring, Transaction Security Policies & Field Audit Trail",
+          "focus": "Phát hiện sớm hành vi xuất dữ liệu bất thường (data exfiltration) và đẩy log sang SIEM (Splunk/Datadog).",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 11,
-          "id": "sf-11",
+          "id": "sf-sec-11",
           "level": "L3",
-          "title": "Enterprise DevOps trên Salesforce: Unlocked Packages, Scratch Orgs & CI/CD",
-          "focus": "Modular hóa metadata, tách org monolith và giảm rủi ro deploy.",
+          "title": "Restriction Rules, Scoping Rules & Privacy Center (GDPR / Right to be Forgotten)",
+          "focus": "Thu hẹp quyền xem dữ liệu nhạy cảm ngay cả khi OWD mở và tự động hóa ẩn danh dữ liệu khách hàng.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 12,
-          "id": "sf-12",
+          "id": "sf-sec-12",
           "level": "L3",
-          "title": "Multi-Org Strategy vs Single-Org: Quyết định kiến trúc cho tập đoàn đa quốc gia",
-          "focus": "Trade-offs về dữ liệu khách hàng 360, compliance, governor limits và chi phí.",
+          "title": "Kiến trúc Zero-Trust & Compliance cho ngành Ngân hàng / Y tế trên Salesforce",
+          "focus": "Kết hợp Private Connect, IP Restrictions, MFA, Shield và Hyperforce Data Residency trong bài toán CTA.",
           "status": "upcoming",
           "completed_date": ""
         }
@@ -730,126 +730,126 @@
       "day_key": "Thursday",
       "vn_name": "Thứ 5",
       "episode_num": 2,
-      "track_id": "case",
-      "name": "Case Study Hệ Thống Thực Tế",
+      "track_id": "sf-int",
+      "name": "Salesforce Integration & Event-Driven Architecture",
       "completed_count": 0,
       "total_count": 12,
       "percent": 0,
       "next_lesson": {
         "index": 1,
-        "id": "case-01",
+        "id": "sf-int-01",
         "level": "L1",
-        "title": "URL Shortener & Paste Service ở quy mô hàng tỷ request",
-        "focus": "Base62 encoding, distributed ID generator (Snowflake ID) và chiến lược cache.",
+        "title": "Tổng quan 6 Salesforce Integration Patterns chuẩn CTA",
+        "focus": "Request-Reply, Fire-and-Forget, Batch Data Sync, Remote Call-In, UI Update & Data Virtualization: chọn mẫu nào cho đúng?",
         "status": "next",
         "completed_date": ""
       },
       "lessons": [
         {
           "index": 1,
-          "id": "case-01",
+          "id": "sf-int-01",
           "level": "L1",
-          "title": "URL Shortener & Paste Service ở quy mô hàng tỷ request",
-          "focus": "Base62 encoding, distributed ID generator (Snowflake ID) và chiến lược cache.",
+          "title": "Tổng quan 6 Salesforce Integration Patterns chuẩn CTA",
+          "focus": "Request-Reply, Fire-and-Forget, Batch Data Sync, Remote Call-In, UI Update & Data Virtualization: chọn mẫu nào cho đúng?",
           "status": "next",
           "completed_date": ""
         },
         {
           "index": 2,
-          "id": "case-02",
+          "id": "sf-int-02",
           "level": "L1",
-          "title": "Distributed Rate Limiter: Token Bucket, Sliding Window & Redis Lua Script",
-          "focus": "Chống DDoS/abuse chính xác trên nhiều API Gateway nodes mà không bị race condition.",
+          "title": "Salesforce APIs Deep Dive: REST, Composite, Graph API & Bulk API 2.0",
+          "focus": "Giảm số lượng API calls bằng Composite/Graph API, hiểu giới hạn API 24h và chiến lược tránh chạm trần.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 3,
-          "id": "case-03",
-          "level": "L2",
-          "title": "Notification System gửi hàng triệu Push/SMS/Email mỗi phút",
-          "focus": "Priority queues, deduplication, template engine, provider failover và rate limiting.",
+          "id": "sf-int-03",
+          "level": "L1",
+          "title": "Outbound Callouts an toàn: Named Credentials, External Credentials & External Services",
+          "focus": "Tách biệt cấu hình bảo mật khỏi code Apex, dùng OpenAPI schema gọi API ngoài bằng Flow/Apex không cần boilerplate.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 4,
-          "id": "case-04",
+          "id": "sf-int-04",
           "level": "L2",
-          "title": "Hệ thống Payment (Stripe/Adyen): Double-Entry Ledger, Idempotency & Reconciliation",
-          "focus": "Tại sao không bao giờ chỉ UPDATE balance += amount và cách đối soát cuối ngày.",
+          "title": "Event-Driven Architecture với Platform Events & Pub/Sub API (gRPC)",
+          "focus": "Publish Immediately vs After Commit, Replay ID (72h retention), High-Volume Platform Events và thiết kế subscriber idempotent.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 5,
-          "id": "case-05",
+          "id": "sf-int-05",
           "level": "L2",
-          "title": "Order Management System (OMS) mùa Flash Sale: Chống Oversell tồn kho",
-          "focus": "Inventory reservation, pessimistic vs optimistic locking, Redis atomic decrement & TTL.",
+          "title": "Change Data Capture (CDC): Đồng bộ dữ liệu thời gian thực sang ERP & Data Lake",
+          "focus": "Cơ chế phát hiện thay đổi ở tầng DB, gap events, overflow events và so sánh CDC vs Platform Events vs Outbound Messages.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 6,
-          "id": "case-06",
+          "id": "sf-int-06",
           "level": "L2",
-          "title": "Chat & Messaging Real-Time (WhatsApp / Slack Architecture)",
-          "focus": "WebSocket gateway, presence service, message ordering và offline sync.",
+          "title": "MuleSoft & API-Led Connectivity (System, Process, Experience APIs) quanh Salesforce",
+          "focus": "Khi nào cần Middleware/ESB (MuleSoft/Boomi) thay vì Point-to-Point integration để tránh kiến trúc mì Ý.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 7,
-          "id": "case-07",
+          "id": "sf-int-07",
           "level": "L2",
-          "title": "News Feed & Timeline (X / Facebook): Fan-out on Write vs Fan-out on Read",
-          "focus": "Bài toán Celebrity Problem (tài khoản triệu follower) và Hybrid Fan-out.",
+          "title": "Data Virtualization với Salesforce Connect (OData / Custom Apex Adapters)",
+          "focus": "Hiển thị dữ liệu ERP/SAP trực tiếp trong Salesforce mà không lưu bản sao — đánh đổi về reporting, sharing và latency.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 8,
-          "id": "case-08",
-          "level": "L3",
-          "title": "Uber / Grab Dispatch System: Geospatial Indexing (H3 / QuadTree) & Matching",
-          "focus": "Cập nhật vị trí tài xế mỗi 3 giây, tìm xe gần nhất và dynamic pricing.",
+          "id": "sf-int-08",
+          "level": "L2",
+          "title": "Xử lý Long-Running Callouts: Continuation Class, Queueable & Async Callout Limits",
+          "focus": "Tránh nghẽn Concurrent Long-Running Apex Limit (10 requests > 5s) khi gọi hệ thống legacy chậm chạp.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 9,
-          "id": "case-09",
+          "id": "sf-int-09",
           "level": "L3",
-          "title": "Kiến trúc ERP hiện đại: Tách lõi tài chính kế toán khỏi luồng vận hành tốc độ cao",
-          "focus": "Sub-ledger vs General Ledger, auditability, multi-currency và closing period.",
+          "title": "Resilient Integration: Idempotency Keys, Retry with Backoff, Circuit Breaker & DLQ",
+          "focus": "Đảm bảo không tạo đơn hàng trùng, không mất dữ liệu khi hệ thống ERP bảo trì hoặc mạng chập chờn.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 10,
-          "id": "case-10",
+          "id": "sf-int-10",
           "level": "L3",
-          "title": "Video Streaming Platform (YouTube / Netflix): Transcoding, Adaptive Bitrate & CDN",
-          "focus": "HLS/DASH, DAG pipeline nén video và tối ưu chi phí băng thông toàn cầu.",
+          "title": "Two-Way Sync & Conflict Resolution giữa Salesforce và SAP/Oracle ERP",
+          "focus": "Chống vòng lặp vô tận (infinite sync loop), chọn System of Record cho từng field và quy trình đối soát (Reconciliation).",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 11,
-          "id": "case-11",
+          "id": "sf-int-11",
           "level": "L3",
-          "title": "Distributed Job Scheduler & Workflow Engine (Temporal / Airflow)",
-          "focus": "Durable execution, cron quy mô lớn, worker heartbeats và zombie task recovery.",
+          "title": "Event Relay với Amazon EventBridge & AWS Private Connect",
+          "focus": "Đẩy sự kiện Salesforce thẳng vào hệ sinh thái AWS Serverless (Lambda/SQS) qua kết nối mạng riêng không đi qua Internet.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 12,
-          "id": "case-12",
+          "id": "sf-int-12",
           "level": "L3",
-          "title": "Search Engine & Autocomplete (Elasticsearch / Trie) ở độ trễ dưới 50ms",
-          "focus": "Inverted index, ranking, typo tolerance và cập nhật index thời gian thực.",
+          "title": "Integration Security & Governance: mTLS, API Gateway, Rate Limiting & Contract Testing",
+          "focus": "Bảo vệ Inbound/Outbound API ở cấp độ doanh nghiệp và quản lý phiên bản schema không làm gãy consumer.",
           "status": "upcoming",
           "completed_date": ""
         }
@@ -859,126 +859,126 @@
       "day_key": "Friday",
       "vn_name": "Thứ 6",
       "episode_num": 2,
-      "track_id": "ai",
-      "name": "AI Engineering & Developer Productivity",
+      "track_id": "sf-ai",
+      "name": "Salesforce Async, Agentforce AI & Enterprise DevOps",
       "completed_count": 0,
       "total_count": 12,
       "percent": 0,
       "next_lesson": {
         "index": 1,
-        "id": "ai-01",
+        "id": "sf-ai-01",
         "level": "L1",
-        "title": "LLM Internals cho Kỹ sư Phần mềm: Tokenization, Context Window, KV Cache & Latency",
-        "focus": "TTFT vs TPOT, vì sao prompt dài tốn tiền/chậm và tác động tới thiết kế UX.",
+        "title": "Apex Async Architecture: Future, Queueable (Finalizers), Batch Apex & Schedulable",
+        "focus": "Chọn đúng công cụ async cho từng bài toán CPU/Heap, chaining Queueable an toàn và dùng Transaction Finalizers ghi log lỗi.",
         "status": "next",
         "completed_date": ""
       },
       "lessons": [
         {
           "index": 1,
-          "id": "ai-01",
+          "id": "sf-ai-01",
           "level": "L1",
-          "title": "LLM Internals cho Kỹ sư Phần mềm: Tokenization, Context Window, KV Cache & Latency",
-          "focus": "TTFT vs TPOT, vì sao prompt dài tốn tiền/chậm và tác động tới thiết kế UX.",
+          "title": "Apex Async Architecture: Future, Queueable (Finalizers), Batch Apex & Schedulable",
+          "focus": "Chọn đúng công cụ async cho từng bài toán CPU/Heap, chaining Queueable an toàn và dùng Transaction Finalizers ghi log lỗi.",
           "status": "next",
           "completed_date": ""
         },
         {
           "index": 2,
-          "id": "ai-02",
+          "id": "sf-ai-02",
           "level": "L1",
-          "title": "Structured Outputs, Tool Calling & Function Schema Design",
-          "focus": "Biến LLM từ chatbot thành component phần mềm tin cậy với JSON Schema & validation.",
+          "title": "Agentforce Architecture: Atlas Reasoning Engine, Topics, Instructions & Actions",
+          "focus": "Cách Agentforce lập kế hoạch đa bước, gọi Apex/Flow/Prompt Actions và khác biệt so với chatbot kịch bản cũ.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 3,
-          "id": "ai-03",
+          "id": "sf-ai-03",
           "level": "L1",
-          "title": "RAG Foundations: Embeddings, Vector Search & Chunking Strategy",
-          "focus": "Semantic chunking, overlap và tại sao Naive RAG hay trả lời sai.",
+          "title": "Einstein Trust Layer: Data Masking, Zero Data Retention & Toxicity Guardrails",
+          "focus": "Kiến trúc bảo mật giúp doanh nghiệp dùng LLM với dữ liệu CRM nhạy cảm mà không lo rò rỉ PII.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 4,
-          "id": "ai-04",
+          "id": "sf-ai-04",
           "level": "L2",
-          "title": "Production RAG: Hybrid Search (BM25 + Vector), Reranking & Citation Grounding",
-          "focus": "Tăng độ chính xác truy hồi và kiểm soát trích dẫn nguồn thực tế.",
+          "title": "Prompt Builder & Grounding với CRM Data, Flow và Apex",
+          "focus": "Thiết kế Prompt Template chuẩn, kiểm soát context window, chi phí Einstein Requests và tránh hallucination.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 5,
-          "id": "ai-05",
+          "id": "sf-ai-05",
           "level": "L2",
-          "title": "Model Context Protocol (MCP): Chuẩn hóa cách AI Agents kết nối Tool & Data",
-          "focus": "Kiến trúc MCP Server/Client, bảo mật quyền truy cập và tái sử dụng trong doanh nghiệp.",
+          "title": "Data Cloud Vector Database & RAG cho Agentforce",
+          "focus": "Đưa tài liệu PDF, Knowledge Articles và lịch sử Case vào Hybrid Search làm nguồn tri thức tin cậy cho AI Agents.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 6,
-          "id": "ai-06",
+          "id": "sf-ai-06",
           "level": "L2",
-          "title": "Agentic Workflows vs Autonomous Agents: Router, Evaluator-Optimizer & Human-in-the-Loop",
-          "focus": "Khi nào dùng workflow cố định, khi nào thả vòng lặp agent để tránh tốn token vô ích.",
+          "title": "Testing & Evaluating Agentforce: Agentforce Testing Center & Guardrail Verification",
+          "focus": "Xây dựng bộ test tự động kiểm tra Topic Selection, Action Accuracy và phòng chống Prompt Injection trên Salesforce.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 7,
-          "id": "ai-07",
+          "id": "sf-ai-07",
           "level": "L2",
-          "title": "AI Coding Agents & Context Engineering trong quy trình Engineering Team",
-          "focus": "Thiết kế rules/skills, review code do AI sinh và giữ kiến trúc sạch.",
+          "title": "Enterprise Salesforce DevOps: SFDX, Scratch Orgs, Dev Hub & Sandbox Strategy",
+          "focus": "Thiết kế luồng phát triển từ Scratch Org / Dev Sandbox -> Integration -> UAT -> Partial/Full Copy -> Production.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 8,
-          "id": "ai-08",
+          "id": "sf-ai-08",
           "level": "L2",
-          "title": "LLM Evaluation (Evals): Xây bộ test tự động cho hệ thống AI không xác định",
-          "focus": "Golden datasets, LLM-as-a-Judge, regression testing trước khi deploy prompt mới.",
+          "title": "CI/CD Pipeline trên Salesforce: Delta Deployments, Git Branching & DevOps Center",
+          "focus": "So sánh Org-based vs Package-based deployment, giảm thời gian deploy từ 2 tiếng xuống 10 phút với sgd (git delta).",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 9,
-          "id": "ai-09",
+          "id": "sf-ai-09",
           "level": "L3",
-          "title": "LLM Cost & Latency Optimization: Prompt Caching, Model Routing & Distillation",
-          "focus": "Giảm 70% hóa đơn API bằng cách phân luồng model nhỏ/lớn thông minh.",
+          "title": "Apex Testing nâng cao: Stub API, Dependency Injection & Fast Unit Tests",
+          "focus": "Tách logic khỏi DML thật để chạy hàng nghìn unit test trong vài giây mà vẫn đảm bảo code coverage thực chất.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 10,
-          "id": "ai-10",
+          "id": "sf-ai-10",
           "level": "L3",
-          "title": "AI Security & Guardrails: Chống Prompt Injection, Data Exfiltration & Hallucination",
-          "focus": "Privilege separation cho tool calls và phòng thủ đa lớp trong production.",
+          "title": "Observability trên Salesforce: Nebula Logger, Event Monitoring & Scale Center",
+          "focus": "Chẩn đoán điểm nghẽn CPU, Apex Errors và DB contention trên Production một cách chủ động.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 11,
-          "id": "ai-11",
+          "id": "sf-ai-11",
           "level": "L3",
-          "title": "Memory Architecture cho AI Agents: Short-term, Episodic & Semantic Memory",
-          "focus": "Quản lý bộ nhớ dài hạn không làm phình context và tránh nhiễu ký ức cũ.",
+          "title": "Agentforce Multi-Agent & MCP (Model Context Protocol) trong hệ sinh thái Enterprise",
+          "focus": "Kết nối Agentforce với công cụ ngoài, Slack và các hệ thống nội bộ qua chuẩn mở an toàn.",
           "status": "upcoming",
           "completed_date": ""
         },
         {
           "index": 12,
-          "id": "ai-12",
+          "id": "sf-ai-12",
           "level": "L3",
-          "title": "Multi-Agent Systems: Coordination, Shared State & Failure Modes thực tế",
-          "focus": "Khi nào 1 agent tốt hơn nhiều agent và cách tránh vòng lặp nói chuyện vô tận.",
+          "title": "Tối ưu Chi phí & ROI cho Agentforce + Data Cloud ở quy mô Enterprise",
+          "focus": "Dự toán Consumption Credits, khi nào nên dùng Deterministic Flow thay vì LLM Agent để tiết kiệm chi phí vận hành.",
           "status": "upcoming",
           "completed_date": ""
         }
@@ -1120,7 +1120,7 @@
       "vn_name": "Thứ 2",
       "episode_num": 3,
       "track_id": "eng-standup",
-      "name": "Daily Standup & Blocking Issues",
+      "name": "Daily Standup, Sprint Updates & Unblocking Technical Issues",
       "completed_count": 1,
       "total_count": 4,
       "percent": 25,
@@ -1177,7 +1177,7 @@
       "vn_name": "Thứ 3",
       "episode_num": 3,
       "track_id": "eng-pr",
-      "name": "Pull Request & Code Review Discussions",
+      "name": "Pull Request, Code Review & Architecture Feedback",
       "completed_count": 1,
       "total_count": 4,
       "percent": 25,
@@ -1234,7 +1234,7 @@
       "vn_name": "Thứ 4",
       "episode_num": 3,
       "track_id": "eng-incident",
-      "name": "Debugging Production Incidents & War Room",
+      "name": "Production Incidents, Debugging & War Room Communication",
       "completed_count": 0,
       "total_count": 4,
       "percent": 0,
@@ -1291,7 +1291,7 @@
       "vn_name": "Thứ 5",
       "episode_num": 3,
       "track_id": "eng-design",
-      "name": "Technical Design Review & Trade-off Discussions",
+      "name": "Architecture Design Review, Trade-offs & Client Discovery",
       "completed_count": 0,
       "total_count": 4,
       "percent": 0,
@@ -1348,7 +1348,7 @@
       "vn_name": "Thứ 6",
       "episode_num": 3,
       "track_id": "eng-slack",
-      "name": "Async Slack Communication & Stakeholder Alignment",
+      "name": "Stakeholder Alignment, Scope Negotiation & Executive Updates",
       "completed_count": 0,
       "total_count": 4,
       "percent": 0,
@@ -1453,38 +1453,43 @@
       "feeds": [
         {
           "name": "Hacker News Frontpage",
-          "url": "https://hnrss.org/frontpage?count=15",
-          "max_items": 8
+          "url": "https://hnrss.org/frontpage?count=20",
+          "max_items": 10
         },
         {
           "name": "Simon Willison's Weblog",
           "url": "https://simonwillison.net/atom/everything/",
-          "max_items": 5
+          "max_items": 6
         },
         {
           "name": "TechCrunch AI",
           "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
-          "max_items": 6
+          "max_items": 8
         },
         {
           "name": "The Verge Tech",
           "url": "https://www.theverge.com/rss/index.xml",
-          "max_items": 5
+          "max_items": 6
         },
         {
           "name": "Ars Technica",
           "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
-          "max_items": 5
+          "max_items": 6
         },
         {
           "name": "OpenAI News",
           "url": "https://openai.com/news/rss.xml",
-          "max_items": 3
+          "max_items": 4
         },
         {
           "name": "Google AI Blog",
           "url": "https://blog.google/technology/ai/rss/",
-          "max_items": 3
+          "max_items": 4
+        },
+        {
+          "name": "VnExpress So Hoa",
+          "url": "https://vnexpress.net/rss/so-hoa.rss",
+          "max_items": 6
         }
       ]
     },
@@ -1495,32 +1500,32 @@
         {
           "name": "InfoQ",
           "url": "https://feed.infoq.com/",
-          "max_items": 5
+          "max_items": 6
         },
         {
           "name": "Cloudflare Blog",
           "url": "https://blog.cloudflare.com/rss/",
-          "max_items": 4
+          "max_items": 5
         },
         {
           "name": "GitHub Blog Engineering",
           "url": "https://github.blog/engineering/feed/",
-          "max_items": 4
+          "max_items": 5
         },
         {
           "name": "Martin Fowler",
           "url": "https://martinfowler.com/feed.atom",
-          "max_items": 3
+          "max_items": 4
         },
         {
           "name": "Netflix TechBlog",
           "url": "https://netflixtechblog.com/feed",
-          "max_items": 3
+          "max_items": 4
         },
         {
           "name": "Stripe Blog",
           "url": "https://stripe.com/blog/feed.rss",
-          "max_items": 3
+          "max_items": 4
         }
       ]
     },
@@ -1531,27 +1536,27 @@
         {
           "name": "Salesforce Engineering Blog",
           "url": "https://engineering.salesforce.com/feed",
-          "max_items": 4
+          "max_items": 5
         },
         {
           "name": "Salesforce Architects",
           "url": "https://www.salesforce.com/blog/category/architects/feed/",
-          "max_items": 4
+          "max_items": 5
         },
         {
           "name": "Salesforce Agentic AI",
           "url": "https://www.salesforce.com/blog/category/agentic-ai/feed/",
-          "max_items": 4
+          "max_items": 5
         },
         {
           "name": "Salesforce AI Research",
           "url": "https://www.salesforce.com/blog/category/ai-research/feed/",
-          "max_items": 3
+          "max_items": 4
         },
         {
           "name": "Salesforce Recent Stories",
           "url": "https://www.salesforce.com/blog/feed/",
-          "max_items": 4
+          "max_items": 5
         }
       ]
     },
@@ -1562,17 +1567,22 @@
         {
           "name": "BBC Business",
           "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
-          "max_items": 5
+          "max_items": 6
         },
         {
           "name": "CNBC World",
           "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362",
-          "max_items": 5
+          "max_items": 6
         },
         {
           "name": "VnExpress Kinh Doanh",
           "url": "https://vnexpress.net/rss/kinh-doanh.rss",
-          "max_items": 5
+          "max_items": 6
+        },
+        {
+          "name": "VnExpress The Gioi",
+          "url": "https://vnexpress.net/rss/the-gioi.rss",
+          "max_items": 6
         }
       ]
     },
@@ -1598,7 +1608,7 @@
         {
           "name": "VnExpress The Thao",
           "url": "https://vnexpress.net/rss/the-thao.rss",
-          "max_items": 5
+          "max_items": 6
         }
       ]
     }
