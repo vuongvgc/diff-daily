@@ -2,8 +2,10 @@ name: cron-cast Daily Morning Pipeline
 
 on:
   schedule:
-    # 05:30 AM Vietnam Time (UTC+7) = 22:30 UTC daily (buffer for GitHub cron delay -> ready well before 06:45 AM)
-    - cron: "30 22 * * *"
+    # Off-peak odd minutes to avoid GitHub Actions :00/:30 global queue drops:
+    # Primary: 05:17 AM VN (22:17 UTC) | Backup: 05:47 AM VN (22:47 UTC, auto-skips if primary already succeeded)
+    - cron: "17 22 * * *"
+    - cron: "47 22 * * *"
   workflow_dispatch:
     inputs:
       tts_engine:
@@ -29,9 +31,54 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: cron-cast-daily
+  cancel-in-progress: false
+
 jobs:
+  guard:
+    name: Check If Daily Run Needed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check today's completion in state/history.json
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "Manual trigger (${{ github.event_name }}) -> always run."
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          today = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).strftime("%Y-%m-%d")
+          hist_path = Path("state/history.json")
+          done_eps = set()
+          if hist_path.exists():
+              data = json.loads(hist_path.read_text(encoding="utf-8"))
+              for ep in data.get("episodes", []):
+                  if ep.get("date") == today:
+                      done_eps.add(int(ep.get("episode_num", 0)))
+
+          already_done = len(done_eps) >= 4
+          print(f"Today ({today}) completed episodes in history.json: {sorted(done_eps)} -> already_done={already_done}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"should_run={'false' if already_done else 'true'}\n")
+          PY
+
   generate:
     name: Generate Episode ${{ matrix.episode }}/4
+    needs: guard
+    if: ${{ needs.guard.outputs.should_run == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -94,8 +141,8 @@ jobs:
 
   publish:
     name: Upload to Google Drive & Update History
-    needs: generate
-    if: ${{ !cancelled() }}
+    needs: [guard, generate]
+    if: ${{ needs.guard.outputs.should_run == 'true' && !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
