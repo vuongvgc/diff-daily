@@ -10,13 +10,13 @@ podcast:
   hosts:
     minh:
       name: "Minh"
-      role: "Host A - Principal Architect (Phe Nguyên lý & Dài hạn): điềm tĩnh nhưng bảo vệ quan điểm rất sắc bén, thích kiến trúc sạch, boring tech và cảnh báo nợ kỹ thuật; không giảng bài mà tranh luận ngang cơ"
+      role: "Host A - Salesforce Principal Architect (Phe Nguyên lý & Dài hạn): xưng 'anh' gọi Linh là 'em', gọi thính giả là 'anh em'; điềm tĩnh, thân thiện nhưng bảo vệ quan điểm rất sắc bén, thích kiến trúc sạch, boring tech và cảnh báo nợ kỹ thuật; không giảng bài mà tranh luận ngang cơ như đồng nghiệp thân thiết"
       edge_voice: "vi-VN-NamMinhNeural"
       gemini_voice: "Charon"
       vieneu_voice: "Hải Đăng"
     linh:
       name: "Linh"
-      role: "Host B - Staff Product/Infra Engineer (Phe Thực chiến & Phản biện gắt): thực dụng, thẳng tính, hay bắt bẻ lý thuyết sách giáo khoa bằng case cháy production thật; có lập trường riêng ngang cơ Minh, sẵn sàng phản bác và trêu ngược lại Minh"
+      role: "Host B - Staff Product/Platform Engineer (Phe Thực chiến & Phản biện gắt): xưng 'em' gọi Minh là 'anh Minh' hoặc 'anh', gọi thính giả là 'anh em'; thực dụng, thẳng tính, thân thiện, hay bắt bẻ lý thuyết sách giáo khoa bằng case cháy production thật; có lập trường riêng ngang cơ, sẵn sàng phản bác và trêu ngược lại anh Minh"
       edge_voice: "vi-VN-HoaiMyNeural"
       gemini_voice: "Aoede"
       vieneu_voice: "Trúc Ly"
@@ -47,74 +47,80 @@ podcast:
 rss_feeds:
   tech_ai:
     - name: "Hacker News Frontpage"
-      url: "https://hnrss.org/frontpage?count=15"
-      max_items: 8
+      url: "https://hnrss.org/frontpage?count=20"
+      max_items: 10
     - name: "Simon Willison's Weblog"
       url: "https://simonwillison.net/atom/everything/"
-      max_items: 5
+      max_items: 6
     - name: "TechCrunch AI"
       url: "https://techcrunch.com/category/artificial-intelligence/feed/"
-      max_items: 6
+      max_items: 8
     - name: "The Verge Tech"
       url: "https://www.theverge.com/rss/index.xml"
-      max_items: 5
+      max_items: 6
     - name: "Ars Technica"
       url: "https://feeds.arstechnica.com/arstechnica/technology-lab"
-      max_items: 5
+      max_items: 6
     - name: "OpenAI News"
       url: "https://openai.com/news/rss.xml"
-      max_items: 3
+      max_items: 4
     - name: "Google AI Blog"
       url: "https://blog.google/technology/ai/rss/"
-      max_items: 3
+      max_items: 4
+    - name: "VnExpress So Hoa"
+      url: "https://vnexpress.net/rss/so-hoa.rss"
+      max_items: 6
 
   software_engineering:
     - name: "InfoQ"
       url: "https://feed.infoq.com/"
-      max_items: 5
+      max_items: 6
     - name: "Cloudflare Blog"
       url: "https://blog.cloudflare.com/rss/"
-      max_items: 4
+      max_items: 5
     - name: "GitHub Blog Engineering"
       url: "https://github.blog/engineering/feed/"
-      max_items: 4
+      max_items: 5
     - name: "Martin Fowler"
       url: "https://martinfowler.com/feed.atom"
-      max_items: 3
+      max_items: 4
     - name: "Netflix TechBlog"
       url: "https://netflixtechblog.com/feed"
-      max_items: 3
+      max_items: 4
     - name: "Stripe Blog"
       url: "https://stripe.com/blog/feed.rss"
-      max_items: 3
+      max_items: 4
 
   salesforce:
     - name: "Salesforce Engineering Blog"
       url: "https://engineering.salesforce.com/feed"
-      max_items: 4
+      max_items: 5
     - name: "Salesforce Architects"
       url: "https://www.salesforce.com/blog/category/architects/feed/"
-      max_items: 4
+      max_items: 5
     - name: "Salesforce Agentic AI"
       url: "https://www.salesforce.com/blog/category/agentic-ai/feed/"
-      max_items: 4
+      max_items: 5
     - name: "Salesforce AI Research"
       url: "https://www.salesforce.com/blog/category/ai-research/feed/"
-      max_items: 3
+      max_items: 4
     - name: "Salesforce Recent Stories"
       url: "https://www.salesforce.com/blog/feed/"
-      max_items: 4
+      max_items: 5
 
   world_economy:
     - name: "BBC Business"
       url: "https://feeds.bbci.co.uk/news/business/rss.xml"
-      max_items: 5
+      max_items: 6
     - name: "CNBC World"
       url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362"
-      max_items: 5
+      max_items: 6
     - name: "VnExpress Kinh Doanh"
       url: "https://vnexpress.net/rss/kinh-doanh.rss"
-      max_items: 5
+      max_items: 6
+    - name: "VnExpress The Gioi"
+      url: "https://vnexpress.net/rss/the-gioi.rss"
+      max_items: 6
 
   football:
     - name: "BBC Football"
@@ -128,7 +134,7 @@ rss_feeds:
       max_items: 5
     - name: "VnExpress The Thao"
       url: "https://vnexpress.net/rss/the-thao.rss"
-      max_items: 5
+      max_items: 6
 
 # Episode 1 is fixed daily (24h News & Tech Pulse)
 episode_1_daily:
@@ -136,114 +142,116 @@ episode_1_daily:
   categories: ["tech_ai", "software_engineering", "salesforce", "world_economy", "football"]
   max_age_hours: 36
   instructions: >
-    Chọn lọc 5 đến 7 tin đắt giá và có tác động thực tế nhất trong 24 giờ qua
-    (phải phủ đủ: AI/Công nghệ & Kỹ thuật phần mềm, Kinh tế/Thế giới, và điểm nhấn Bóng đá
-    Ngoại hạng Anh / La Liga / Real Madrid nếu có tin nổi bật).
-    KHÔNG đọc điểm tin khô khan kiểu bản tin thời sự. Hãy phân tích sâu:
-    Vì sao sự kiện này xảy ra? Tác động gì tới kỹ sư phần mềm, doanh nghiệp hoặc người dùng?
-    Góc nhìn phản biện của Linh và phân tích hệ thống của Minh là gì?
+    Chọn lọc TỐI THIỂU 10 đến 14 tin nóng đắt giá và đa dạng nhất trong 24-36 giờ qua
+    (phải phủ đủ cả 5 mảng: AI & Công nghệ mới, Kỹ thuật phần mềm & Cloud, Salesforce/Enterprise Tech nếu có tin,
+    Kinh tế & Thời sự Việt Nam/Thế giới, và Bóng đá Ngoại hạng Anh / La Liga / Real Madrid).
+    MỖI CHƯƠNG BẮT BUỘC phải đề cập và phân tích từ 2 đến 3 tin tức cụ thể riêng biệt (tổng cả tập 10-14 tin) —
+    TUYỆT ĐỐI KHÔNG chỉ lấy 1 tin rồi nói lan man lý thuyết chung chung hết cả một chương!
+    Trong đó, chương 4 hoặc chương 5 nên có thêm mục "Điểm tin nhanh 60 giây" lướt qua 3-4 tin đáng chú ý khác.
+    Giữ mật độ thông tin, số liệu thật và sự kiện thật cực cao; anh Minh và em Linh tranh luận ngắn gọn, sắc bén
+    vào đúng trọng tâm (vì sao xảy ra, tác động thực tế gì) rồi chuyển nhanh sang tin tiếp theo.
 
 # 7-Day Rotation Schedule for Episode 2 & Episode 3
 days:
   Monday:
     vn_name: "Thứ 2"
     episode_2:
-      theme: "Software Architecture & Design Patterns"
-      description: "Từ nguyên lý cốt lõi đến trade-offs thực tế trong hệ thống production."
+      theme: "Salesforce Platform & System Architecture"
+      description: "Kiến trúc lõi Multi-Tenant, Hyperforce, Order of Execution, Apex Enterprise Patterns, Flow vs Apex và chiến lược Single-Org vs Multi-Org."
       seed_topics:
-        - "Modular Monolith vs Microservices: Khi nào tách service là sai lầm đắt giá?"
-        - "Hexagonal Architecture (Ports & Adapters) & Clean Architecture trong dự án thực tế"
-        - "Event-Driven Architecture: Choreographed vs Orchestrated Saga Pattern"
-        - "CQRS & Event Sourcing: Lợi ích thực sự và những cái bẫy vận hành"
-        - "Resilience Patterns: Circuit Breaker, Bulkhead, Retry with Jitter & Idempotency"
-        - "Domain-Driven Design (DDD): Bounded Context & Anti-Corruption Layer trong hệ thống legacy"
+        - "Kiến trúc Multi-Tenant của Salesforce, Hyperforce & cách Governor Limits định hình tư duy thiết kế"
+        - "Order of Execution & Trigger Frameworks chuẩn Enterprise (fflib / Separation of Concerns)"
+        - "Salesforce Flow vs Apex: Ranh giới quyết định ở quy mô Enterprise khi bulk 100k records"
+        - "Single-Org vs Multi-Org Strategy: Quyết định kiến trúc cho tập đoàn đa quốc gia"
+        - "LWC Architecture & Client-Side Performance: LDS, Wire Adapters, State Management & Caching"
+        - "Modular Salesforce Architecture với Unlocked Packages & Dependency Injection"
     episode_3:
       mode: "english_workplace_and_relax"
-      english_scenario: "Daily Standup & Blocking Issues"
-      english_focus: "Cách báo cáo tiến độ ngắn gọn, nêu blocker rõ ràng, xin hỗ trợ mà không bị cảm giác đổ lỗi (level B1-B2)."
-      relax_theme: "Chuyện nghề dev đầu tuần (Monday deploy disasters, chuyện intern hài hước) & 1 ý tưởng khoa học/tư duy thú vị."
+      english_scenario: "Daily Standup, Sprint Updates & Unblocking Technical Issues"
+      english_focus: "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về báo cáo tiến độ, nêu blocker kỹ thuật, hỏi đáp nhanh trong Standup (level B1-B2)."
+      relax_theme: "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh."
 
   Tuesday:
     vn_name: "Thứ 3"
     episode_2:
-      theme: "Database Internals & Distributed Systems"
-      description: "Cơ chế lưu trữ, indexing, replication, consensus và xử lý dữ liệu lớn."
+      theme: "Salesforce Data Architecture, LDV & Performance"
+      description: "Data Modeling, Large Data Volumes (LDV), Selective SOQL, Query Optimizer, Custom Indexes, Skinny Tables, Data Skew, Archiving & Data Cloud."
       seed_topics:
-        - "B-Tree vs LSM-Tree: Vì sao Postgres chọn B-Tree còn Cassandra/RocksDB chọn LSM-Tree?"
-        - "MVCC & Isolation Levels: Read Committed, Repeatable Read, Serializable và Phantom Reads"
-        - "Database Indexing nâng cao: Composite Index, Covering Index và chi phí Write Amplification"
-        - "Replication & Consensus: Leader-Follower, Split-Brain và trực giác về Raft"
-        - "Sharding & Partitioning: Consistent Hashing, Hot Partition và chiến lược rebalance"
-        - "Write-Ahead Logging (WAL) & Crash Recovery: Làm sao DB không mất dữ liệu khi mất điện?"
+        - "Large Data Volumes (LDV) trong Salesforce: Selective SOQL, Query Optimizer & Custom Indexes"
+        - "Data Skew trong Salesforce: Ownership Skew, Lookup Skew, Account Skew và cách phòng tránh"
+        - "Skinny Tables, Dividers & Archiving Strategy: Big Objects, External Objects và chiến lược lưu trữ lịch sử"
+        - "Salesforce Data Modeling chuẩn Enterprise: Standard vs Custom Objects, Polymorphic Lookups & Junction Objects"
+        - "Bulk API 2.0 & High-Volume Data Migration: Parallel vs Serial Mode, Lock Contention và tối ưu throughput"
+        - "Salesforce Data Cloud Architecture: DLO, DMO, Identity Resolution & Zero-Copy với Snowflake/BigQuery"
     episode_3:
       mode: "english_workplace_and_relax"
-      english_scenario: "Pull Request & Code Review Discussions"
-      english_focus: "Cách góp ý code review lịch sự nhưng sắc bén, phản hồi khi không đồng ý với reviewer và đề xuất refactor (level B1-B2)."
-      relax_theme: "Hài lập trình (từ điển thuật ngữ code review kiểu 'nitpick', 'LGTM') & 1 nghịch lý toán học/tâm lý học thú vị."
+      english_scenario: "Pull Request, Code Review & Architecture Feedback"
+      english_focus: "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về góp ý PR/Apex/LWC code review, tranh luận kỹ thuật lịch sự và đề xuất refactor (level B1-B2)."
+      relax_theme: "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh."
 
   Wednesday:
     vn_name: "Thứ 4"
     episode_2:
-      theme: "Salesforce Enterprise Architecture & Agentforce"
-      description: "Multi-tenancy, governor limits, integration patterns và xây dựng AI Agents trên Salesforce."
+      theme: "Salesforce Sharing, Visibility & Security Architecture"
+      description: "OWD, Role Hierarchy, Sharing Rules, Apex Managed Sharing, Implicit Sharing, Shield Encryption, Event Monitoring & Identity (SSO/OAuth 2.0)."
       seed_topics:
-        - "Kiến trúc Multi-Tenant của Salesforce & cách Governor Limits định hình tư duy code Apex"
-        - "Salesforce Integration Patterns: Request-Reply, Fire-and-Forget, Batch Sync & Platform Events"
-        - "Agentforce Architecture: Atlas Reasoning Engine, Topics, Actions và Guardrails trong doanh nghiệp"
-        - "Large Data Volumes (LDV) trong Salesforce: Skinny Tables, Selective Queries & Archiving Strategy"
-        - "Apex Async Architecture: Queueable, Batch Apex, Platform Events & Change Data Capture (CDC)"
-        - "Data Cloud & Zero-Copy Integration: Kết nối Salesforce với Snowflake/BigQuery cho AI Agents"
+        - "Salesforce Sharing Architecture: OWD, Role Hierarchy, Sharing Rules & Sharing Recalculation"
+        - "Implicit Sharing, Apex Managed Sharing & Territory Management ở quy mô org lớn"
+        - "Salesforce Identity & Access Management: OAuth 2.0 Flows, OIDC, SAML SSO & External Client Apps"
+        - "Salesforce Shield: Platform Encryption, Event Monitoring & Field Audit Trail cho Compliance"
+        - "Secure Coding trên Salesforce: CRUD/FLS Enforcement, with sharing vs without sharing & chống SOQL Injection"
+        - "Experience Cloud (Customer/Partner Portal) Security & External Sharing Model"
     episode_3:
       mode: "english_workplace_and_relax"
-      english_scenario: "Debugging Production Incidents & War Room"
-      english_focus: "Giao tiếp bình tĩnh trong sự cố production: mô tả triệu chứng, khoanh vùng root cause, đề xuất rollback/hotfix và viết postmortem (level B1-B2)."
-      relax_theme: "Chuyện 'intern xóa nhầm DB production' kinh điển trong lịch sử công nghệ & 1 kiến thức thú vị về lịch sử máy tính."
+      english_scenario: "Production Incidents, Debugging & War Room Communication"
+      english_focus: "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về mô tả sự cố production, đặt giả thuyết root cause, quyết định rollback/hotfix (level B1-B2)."
+      relax_theme: "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh."
 
   Thursday:
     vn_name: "Thứ 5"
     episode_2:
-      theme: "Case Study Hệ Thống Thực Tế"
-      description: "Phân tích kiến trúc của các hệ thống lớn: Payment, Order Management, ERP, High-scale."
+      theme: "Salesforce Integration & Event-Driven Architecture"
+      description: "Integration Patterns, Platform Events, Change Data Capture (CDC), Pub/Sub API (gRPC), MuleSoft, Named Credentials, External Services & Idempotency."
       seed_topics:
-        - "Kiến trúc hệ thống Payment (Stripe/Adyen): Double-entry Ledger, Idempotency & Reconciliation"
-        - "Order Management System (OMS) quy mô Flash Sale: Giữ tồn kho (Inventory Reservation) không bị oversell"
-        - "Kiến trúc Notification System gửi hàng triệu tin nhắn/phút không trùng lặp"
-        - "Thiết kế Rate Limiter phân tán (Token Bucket, Sliding Window với Redis Lua Script)"
-        - "Kiến trúc ERP hiện đại: Tách lõi tài chính kế toán khỏi luồng vận hành tốc độ cao"
-        - "Uber / Grab Dispatch System: Geospatial Indexing (H3/QuadTree) & Matching thời gian thực"
+        - "Salesforce Integration Patterns chuẩn CTA: Request-Reply, Fire-and-Forget, Batch Sync & Remote Call-In"
+        - "Event-Driven trên Salesforce: Platform Events, Change Data Capture (CDC) & Pub/Sub API (gRPC)"
+        - "MuleSoft & API-Led Connectivity (System, Process, Experience APIs) tích hợp ERP/SAP với Salesforce"
+        - "Outbound Integration an toàn: Named Credentials, External Credentials, External Services & Callout Limits"
+        - "Data Virtualization với Salesforce Connect (OData / Custom Adapters) vs Data Replication"
+        - "Thiết kế Integration chịu lỗi: Idempotency, Dead Letter Queue, Retry Backoff & Reconciliation"
     episode_3:
       mode: "english_workplace_and_relax"
-      english_scenario: "Technical Design Review & Trade-off Discussions"
-      english_focus: "Cách trình bày RFC/Design Doc, bảo vệ phương án kiến trúc, nói về trade-offs (latency vs consistency, build vs buy) (level B1-B2)."
-      relax_theme: "Hài nghề Architect ('It depends!') & 1 câu chuyện kinh doanh/sản phẩm công nghệ bất ngờ."
+      english_scenario: "Architecture Design Review, Trade-offs & Client Discovery"
+      english_focus: "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về trình bày giải pháp kiến trúc, phân tích trade-offs và trả lời câu hỏi hóc búa từ khách hàng/Architect (level B1-B2)."
+      relax_theme: "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh."
 
   Friday:
     vn_name: "Thứ 6"
     episode_2:
-      theme: "AI Engineering & Developer Productivity"
-      description: "LLM workflows, Model Context Protocol (MCP), AI coding agents và automation thực chiến."
+      theme: "Salesforce Async, Agentforce AI & Enterprise DevOps"
+      description: "Apex Async Architecture, Agentforce (Atlas Reasoning Engine, Topics, Actions, Trust Layer), Data Cloud RAG và Enterprise CI/CD với Unlocked Packages."
       seed_topics:
-        - "Model Context Protocol (MCP): Chuẩn hóa cách AI Agents kết nối công cụ và dữ liệu doanh nghiệp"
-        - "Agentic Workflows vs Simple Prompt Chains: Thiết kế Router, Tool-Use, Evaluator-Optimizer"
-        - "RAG Production Grade: Hybrid Search, Reranking, Chunking Strategy và đánh giá bằng Evals"
-        - "AI Coding Agents trong quy trình team: Context Engineering, Review tự động và kiểm soát chất lượng"
-        - "LLM Cost & Latency Optimization: Prompt Caching, Model Routing và Structured Outputs"
-        - "Observability & Guardrails cho hệ thống AI: Chống Prompt Injection và Hallucination"
+        - "Apex Async Architecture: Future, Queueable (Transaction Finalizers), Batch Apex & Schedulable"
+        - "Agentforce Architecture: Atlas Reasoning Engine, Topics, Actions & Einstein Trust Layer"
+        - "Data Cloud RAG & Prompt Builder: Grounding AI Agents bằng dữ liệu CRM và unstructured data"
+        - "Enterprise Salesforce DevOps: Unlocked Packages, Scratch Orgs, Branching Strategy & CI/CD Pipeline"
+        - "Salesforce Testing & Observability: Apex Stub API, Dependency Mocking, Nebula Logger & Scale Center"
+        - "Governance & Center of Excellence (CoE) cho dự án Salesforce nhiều team cùng phát triển"
     episode_3:
       mode: "english_workplace_and_relax"
-      english_scenario: "Async Slack Communication & Stakeholder Alignment"
-      english_focus: "Cách viết tin nhắn Slack/Teams súc tích, thương lượng deadline với PM/Product Owner khi scope phình to (level B1-B2)."
-      relax_theme: "Chuyện vui ngày Thứ 6 ('Never deploy on Friday') & 1 phát minh hoặc xu hướng tương lai truyền cảm hứng."
+      english_scenario: "Stakeholder Alignment, Scope Negotiation & Executive Updates"
+      english_focus: "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về thương lượng scope/deadline với PM/khách hàng và giải thích vấn đề kỹ thuật dễ hiểu (level B1-B2)."
+      relax_theme: "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh."
 
   Saturday:
     vn_name: "Thứ 7"
     episode_2:
-      theme: "Deep Dive Tổng Hợp Kiến Trúc Tuần"
-      description: "Kết nối các chủ đề kỹ thuật đã nghe từ Thứ 2 đến Thứ 6 thành một bức tranh hệ thống hoàn chỉnh."
+      theme: "Salesforce CTA Scenario & Tổng Hợp Kiến Trúc Tuần"
+      description: "Giải một bài toán Salesforce Certified Technical Architect (CTA) thực tế, kết nối các mảng Platform, Data, Sharing, Integration và Agentforce đã học trong tuần."
       seed_topics:
-        - "Kết nối kiến trúc tuần: Xây dựng một nền tảng thương mại tích hợp AI Agent từ Architecture, DB, Salesforce đến Production"
-        - "Mental Models của Staff/Principal Engineer: Cách ghép nối các mảnh ghép hệ thống thành quyết định thực tế"
-        - "Từ lý thuyết đến vận hành: Những trade-off xuyên suốt giữa Software Architecture, Data và AI Engineering"
+        - "CTA Scenario: Thiết kế hệ thống Salesforce Multi-Region cho tập đoàn Bán lẻ & Thương mại điện tử tích hợp ERP + Agentforce"
+        - "CTA Scenario: Kiến trúc Salesforce Financial Services (Ngân hàng/Bảo hiểm) với yêu cầu Shield Compliance, LDV 100 triệu bản ghi và Real-time CDC"
+        - "CTA Scenario: Chuyển đổi từ Legacy Org Monolith sang Modular Unlocked Packages & Multi-Org Governance"
     episode_3:
       mode: "weekend_relax"
       rss_categories: ["football", "tech_ai"]

@@ -40,7 +40,7 @@ class EpisodeOutline(BaseModel):
     )
     selected_urls: list[str] = Field(
         default_factory=list,
-        description="Danh sách 5-7 URL bài báo gốc chính xác đã chọn từ nguồn RSS để hệ thống tải toàn văn (để rỗng nếu không dùng RSS)",
+        description="Danh sách URL bài báo gốc chính xác đã chọn từ nguồn RSS để hệ thống tải toàn văn: 10-12 URL cho Tập 1, 2-4 URL cho Tập 2/3 (để rỗng nếu không dùng RSS)",
     )
     sections: list[OutlineSection] = Field(description="Danh sách 4 đến 5 chương mạch lạc")
 
@@ -292,11 +292,20 @@ Lộ trình học có hệ thống (Curriculum):
                     "hoàn toàn mới, không trùng khái niệm với các bài đã học bên dưới.\n"
                 )
 
-            system_msg = (
-                "Bạn là Principal Software Architect & Systems Engineer. "
-                "Bạn dạy theo lộ trình có hệ thống (từ nguyên lý gốc đến trade-offs thực tế trong production), "
-                "biết móc nối bài cũ với bài mới để người nghe xây dựng mental model vững chắc."
-            )
+            if day_name == "Sunday":
+                system_msg = (
+                    "Bạn là Principal Software Architect & Systems Engineer. "
+                    "Bạn dạy theo lộ trình có hệ thống (từ nguyên lý gốc đến trade-offs thực tế trong production), "
+                    "biết móc nối bài cũ với bài mới để người nghe xây dựng mental model vững chắc."
+                )
+            else:
+                system_msg = (
+                    "Bạn là Salesforce Certified Technical Architect (CTA) & Principal Enterprise Architect. "
+                    "Bạn chuyên sâu kiến trúc Salesforce (Multi-tenant, Hyperforce, Governor Limits, LDV, Data Skew, "
+                    "Sharing & Visibility, Integration Patterns, Platform Events/CDC, Agentforce, Data Cloud, Enterprise DevOps). "
+                    "Bạn dạy theo lộ trình có hệ thống từ nguyên lý gốc đến trade-offs thực chiến trong dự án Enterprise lớn, "
+                    "biết móc nối bài cũ với bài mới để anh em xây dựng mental model chuẩn CTA."
+                )
             rss_grounding = (
                 f"\nCác bài viết mới nhất từ blog chuyên ngành (chọn 2-4 URL liên quan nhất đưa vào `selected_urls` để tải toàn văn và lồng ghép ví dụ thực tế mới nhất vào bài):\n{news_digest}\n"
                 if news_digest
@@ -332,21 +341,32 @@ Các chủ đề đã phát trước đây (TUYỆT ĐỐI KHÔNG LẶP LẠI N�
             )
         if mode == "english_workplace_and_relax":
             system_msg = (
-                "Bạn là chuyên gia đào tạo tiếng Anh công sở cho Software Engineers (level B1-B2) "
-                "kiêm host podcast hài hước, sâu sắc."
+                "Bạn là chuyên gia đào tạo tiếng Anh giao tiếp công sở cho Software / Salesforce Engineers (level B1-B2). "
+                "Mục tiêu số 1 là giúp người nghe TẮM TIẾNG ANH và luyện phản xạ nghe-nói thực tế (65-75% thời lượng là tiếng Anh chuẩn), "
+                "KHÔNG lan man nói chuyện cách làm việc bằng tiếng Việt."
             )
             brief = f"""
 Ngày phát sóng: {day_vn}, {date_str}
-Tập 3/3 — Luyện Nghe Tiếng Anh Công Sở & Thư Giãn Cuối Chuyến (20 phút)
+Tập 3/3 — Luyện Nghe & Phản Xạ Tiếng Anh Công Sở Thực Chiến (20 phút — Ưu tiên 65-75% Tiếng Anh)
 {priority_override}
+YÊU CẦU CỐT LÕI:
+- TỶ LỆ TIẾNG ANH BẮT BUỘC: Tối thiểu 65% đến 75% tổng số từ của CẢ TẬP phải là lời thoại tiếng Anh của Andrew và Ava (`lang: "en"`).
+- CẤM anh Minh & em Linh nói dài dòng về "cách làm việc / văn hóa công sở / kỹ năng mềm" bằng tiếng Việt. Tiếng Việt chỉ dùng cực ngắn gọn để mở ngữ cảnh, giải thích nhanh cụm từ/sắc thái (nuance) và lỗi dịch word-by-word, rồi nhường mic ngay cho Andrew & Ava nói tiếng Anh!
+- QUAN TRỌNG: BẮT BUỘC đánh dấu `contains_english_dialogue = true` cho TẤT CẢ 5 chương (Chương 1, 2, 3, 4, 5).
+
 Cấu trúc BẮT BUỘC gồm 5 chương:
-- Chương 1, 2, 3 (tổng ~12 phút, ~1.700 từ): Luyện phản xạ tiếng Anh chuyên ngành Software Engineering (B1-B2).
+- Chương 1 (`contains_english_dialogue = true`): Mở đầu ngữ cảnh nhanh & Hội thoại tiếng Anh Part 1.
   + Tình huống hôm nay: {ep3_cfg['english_scenario']}
   + Trọng tâm: {ep3_cfg['english_focus']}
-  + QUAN TRỌNG: Đánh dấu `contains_english_dialogue = true` cho Chương 1, 2, 3.
-  + Trong mỗi chương tiếng Anh: Minh & Linh giới thiệu ngữ cảnh bằng tiếng Việt -> Andrew & Ava đóng vai hội thoại tiếng Anh chuẩn, chậm rõ (mỗi câu ngắn vừa phải, tự nhiên) -> Minh & Linh phân tích cụm từ hay, sắc thái giao tiếp (nuance) và lỗi hay gặp của dev Việt.
-- Chương 4 & 5 (tổng ~8 phút, ~1.100 từ): Thư giãn cuối chuyến (`contains_english_dialogue = false`).
-  + Chủ đề: {ep3_cfg['relax_theme']}
+  + Anh Minh & em Linh giới thiệu tình huống cực ngắn (~60-80 từ tiếng Việt) -> Andrew & Ava hội thoại tiếng Anh dài, tự nhiên (10-14 lượt, ~320-380 từ tiếng Anh) -> anh Minh & em Linh chốt nhanh 3 cụm từ đắt giá.
+- Chương 2 (`contains_english_dialogue = true`): Hội thoại tiếng Anh Part 2 (Đào sâu kỹ thuật / Phản biện / Xử lý vấn đề).
+  + Tiếp nối câu chuyện với 10-14 lượt hội thoại tiếng Anh (~320-380 từ tiếng Anh) có hỏi ngược, làm rõ giải pháp/trade-offs (ưu tiên bối cảnh Software / Salesforce project) -> anh Minh & em Linh phân tích cực ngắn sắc thái giao tiếp (nuance).
+- Chương 3 (`contains_english_dialogue = true`): Luyện Câu Mẫu, Phrasal Verbs & Shadowing Drill (Luyện nói nhẩm theo khi lái xe).
+  + Andrew & Ava lần lượt đọc 6-8 cấu trúc câu thực chiến + câu biến thể (paraphrase) hoàn chỉnh bằng tiếng Anh (12-16 lượt, ~350-420 từ tiếng Anh, chậm rõ để người lái xe nhẩm theo). Anh Minh & em Linh chỉ chêm 1 câu tiếng Việt cực ngắn nêu nghĩa/ngữ cảnh cho mỗi cụm.
+- Chương 4 (`contains_english_dialogue = true`): Extended English Immersion (Hội thoại mở rộng gần như 100% tiếng Anh).
+  + Andrew & Ava đóng vai một biến thể khác của tình huống (ví dụ trao đổi với Client / Architect / PM) trong 12-16 lượt tiếng Anh liên tục (~380-450 từ tiếng Anh) để người nghe tắm tiếng Anh không bị ngắt quãng. Anh Minh & em Linh chỉ tóm tắt 2-3 câu cuối chương.
+- Chương 5 (`contains_english_dialogue = true`): Listening Recap & Active Challenge.
+  + Andrew & Ava tóm tắt lại tình huống bằng tiếng Anh tự nhiên + đặt 2-3 câu hỏi phản xạ bằng tiếng Anh cho người nghe tự trả lời trong đầu (~250-320 từ tiếng Anh) -> anh Minh & em Linh chào kết ngắn gọn, thân thiện kiểu anh em.
 
 Các chủ đề đã phát gần đây (tránh lặp tình huống y hệt):
 {avoid_str}
@@ -413,18 +433,28 @@ Các chủ đề đã phát gần đây (tránh lặp lại):
 
         # STEP 1: Generate Outline
         logger.info("[Ep %d] Step 1/3: Generating %d-chapter outline...", episode_num, sections_count)
-        url_pick_rule = (
-            "- BẮT BUỘC điền `selected_urls` gồm đúng 5-7 URL bài báo gốc (copy nguyên văn trường `Link` từ nguồn tin RSS bên trên) mà bạn chọn để phân tích sâu, giúp hệ thống tải toàn văn bài gốc trước khi viết."
-            if news_digest
-            else "- Để `selected_urls: []`."
-        )
+        if news_digest:
+            if episode_num == 1:
+                url_pick_rule = (
+                    "- BẮT BUỘC điền `selected_urls` gồm đúng 10-12 URL bài báo gốc đa dạng các mảng "
+                    "(copy nguyên văn trường `Link` từ nguồn tin RSS bên trên) để hệ thống tải toàn văn bài gốc trước khi viết.\n"
+                    "- MỖI CHƯƠNG trong 5 chương PHẢI gom 2-3 tin tức cụ thể riêng biệt (tổng cả tập 10-14 tin nóng), "
+                    "không dành cả chương chỉ để nói lý thuyết quanh 1 tin duy nhất."
+                )
+            else:
+                url_pick_rule = (
+                    "- BẮT BUỘC điền `selected_urls` gồm 3-5 URL bài báo gốc liên quan nhất "
+                    "(copy nguyên văn trường `Link` từ nguồn tin RSS bên trên) để hệ thống tải toàn văn trước khi viết."
+                )
+        else:
+            url_pick_rule = "- Để `selected_urls: []`."
         extra_ref_preview = (
             f"\nTài liệu gốc người nghe cung cấp (ưu tiên bám sát số liệu/luận điểm trong đây):\n{extra_reference_docs[:6000]}\n"
             if extra_reference_docs
             else ""
         )
         outline_prompt = f"""
-Hãy lập dàn ý chi tiết cho tập podcast dài ~20 phút (~2.800 từ tiếng Việt) gồm đúng {sections_count} chương nối tiếp nhau mạch lạc.
+Hãy lập dàn ý chi tiết cho tập podcast dài ~20 phút (~2.800 từ) gồm đúng {sections_count} chương nối tiếp nhau mạch lạc.
 
 {brief}{extra_ref_preview}
 
@@ -440,6 +470,10 @@ Yêu cầu:
             system_instruction=system_msg,
             temperature=0.65,
         )
+        # Safeguard: ensure all chapters of weekday Episode 3 enforce English-heavy dialogue
+        if episode_num == 3 and schedule_cfg["days"][day_name]["episode_3"].get("mode") == "english_workplace_and_relax":
+            for sec in outline.sections:
+                sec.contains_english_dialogue = True
         logger.info(
             "[Ep %d] Outline created: %s (%d chapters, %d selected URLs)",
             episode_num,
@@ -448,14 +482,16 @@ Yêu cầu:
             len(outline.selected_urls),
         )
 
-        # STEP 1.5: Deep Full-Article Extraction for selected RSS URLs (Ep 1 & Weekend Ep 3)
+        # STEP 1.5: Deep Full-Article Extraction for selected RSS URLs
         deep_articles_md = ""
         if outline.selected_urls:
+            max_fetch_urls = 12 if episode_num == 1 else 6
+            max_chars = 2400 if episode_num == 1 else 3200
             logger.info("[Ep %d] Extracting full text for %d selected articles...", episode_num, len(outline.selected_urls))
             docs = await fetch_urls_content(
                 outline.selected_urls,
-                max_chars_per_url=3200,
-                max_urls=7,
+                max_chars_per_url=max_chars,
+                max_urls=max_fetch_urls,
             )
             deep_articles_md = format_extracted_documents(docs)
 
@@ -491,8 +527,8 @@ Yêu cầu cấu trúc file Markdown:
 1. `# {outline.episode_title}` và metadata (Ngày, Tập {episode_num}/3, Chủ đề).
 2. `## Tóm tắt nhanh (Executive Summary)` với các bullet chính.
 3. Các phần phân tích sâu theo từng chương: nêu rõ nguyên lý, SỐ LIỆU THẬT, trích dẫn/case study production cụ thể (từ toàn văn bài báo gốc hoặc nguồn thực tế uy tín), trade-offs, các điểm gây tranh cãi (để 2 host phản biện nhau), bảng so sánh (nếu phù hợp).
-   - Nếu là Tập 1: giữ lại đầy đủ tên nguồn và link bài gốc, tuyệt đối bám sát chi tiết từ toàn văn bài báo gốc thay vì suy diễn chung chung.
-   - Nếu là Tập 3 (Thứ 2-Thứ 6): trình bày rõ kịch bản hội thoại tiếng Anh mẫu + bảng từ vựng / cấu trúc câu (Expression, Nghĩa, Cách dùng thực tế).
+   - Nếu là Tập 1: trình bày đầy đủ 10-14 tin nóng cụ thể (mỗi chương 2-3 tin rõ ràng + mục điểm tin nhanh nếu có), giữ nguyên tên nguồn, link bài gốc và số liệu thật từ toàn văn bài báo, tránh suy diễn lý thuyết chung chung.
+   - Nếu là Tập 3 (Thứ 2-Thứ 6): trình bày đầy đủ các kịch bản hội thoại tiếng Anh dài của Andrew & Ava xuyên suốt cả 5 chương + bảng từ vựng / cấu trúc câu (Expression, Nghĩa, Paraphrase, Cách dùng thực tế) + câu hỏi luyện phản xạ cuối bài.
 4. `## Câu hỏi gợi mở cho NotebookLM / Tự suy ngẫm`: 3-5 câu hỏi hay để đào sâu thêm.
 Viết giàu thông tin, mật độ kiến thức cao (~1.400 - 2.000 từ), rõ ràng, sạch đẹp.
 """
@@ -515,22 +551,28 @@ Nhân vật (NGANG CƠ — KHÔNG CÓ THẦY VÀ TRÒ):
 - Andrew (`speaker: "Andrew"`, `lang: "en"`): {hosts_cfg['andrew']['role']} (CHỈ dùng khi chương có `contains_english_dialogue: true`).
 - Ava (`speaker: "Ava"`, `lang: "en"`): {hosts_cfg['ava']['role']} (CHỈ dùng khi chương có `contains_english_dialogue: true`).
 
-QUY TẮC BẮT BUỘC ĐỂ NGHE NHƯ TRANH LUẬN THẬT (CHỐNG CẢM GIÁC "TRẢ BÀI / HỎI-ĐÁP"):
-1. CẤM TUYỆT ĐỐI kiểu Hỏi-Đáp sách giáo khoa: Cấm Linh đóng vai người hỏi ("Minh ơi, X là gì?", "Vậy ưu điểm của Y là gì?") rồi Minh đọc bài giải thích dài. Cả hai đều là kỹ sư kỳ cựu đã biết khái niệm đó rồi — họ đang ĐÁNH GIÁ, BẮT BẺ và TRANH LUẬN xem cách nào đúng, cách nào overrated, và đánh đổi thực tế ra sao!
-2. BẮT BUỘC CÓ XUNG ĐỘT QUAN ĐIỂM LÀNH MẠNH (Healthy Friction) trong MỖI chương:
-   - Phải có ít nhất 1-2 lần hai người BẤT ĐỒNG rõ rệt: Minh bảo vệ nguyên lý/dài hạn, Linh phản pháo gắt bằng thực tế startup/deadline/production (hoặc ngược lại: Linh thích cách làm thực dụng nhanh gọn, Minh chỉ ra cái bẫy chết người sau 6 tháng).
-   - Dùng những cú phản đòn tự nhiên: "Khoan đã Minh, nghe lý thuyết thì mượt lắm, nhưng...", "Ủa nói vậy hơi oan cho team product đấy!", "Tôi không đồng ý đoạn này nha...", "Hồi trước tôi cũng tin sái cổ cái đó, cho tới lúc production sập 3 tiếng...".
-   - Sau khi tranh luận qua lại, hai người mới cùng chốt ra góc nhìn sắc bén (hoặc đồng ý rằng "tùy ngữ cảnh" với điều kiện rõ ràng).
-3. NHỊP ĐIỆU TỰ NHIÊN, ĐA DẠNG ĐỘ DÀI LƯỢT THOẠI:
+QUY TẮC BẮT BUỘC ĐỂ NGHE TỰ NHIÊN, THÂN THIỆN VÀ TRANH LUẬN THẬT (CHỐNG CẢM GIÁC "TRẢ BÀI / HỎI-ĐÁP"):
+1. XƯNG HÔ THÂN THIỆN `ANH - EM` (BẮT BUỘC 100% LƯỢT THOẠI TIẾNG VIỆT):
+   - Minh luôn xưng **"anh"**, gọi Linh là **"em"** (hoặc **"Linh"**).
+   - Linh luôn xưng **"em"**, gọi Minh là **"anh"** (hoặc **"anh Minh"**).
+   - Khi nói chuyện với thính giả đang lái xe, cả hai gọi thân mật là **"anh em"** hoặc **"mọi người"**.
+   - TUYỆT ĐỐI KHÔNG xưng hô xa cách kiểu `"tôi - bạn"`, `"mình - cậu"`, hay gọi thính giả là `"quý vị"`.
+   - Quan trọng: Xưng hô `anh - em` thân thiện như hai anh em đồng nghiệp lâu năm đi uống cà phê, nhưng tranh luận vẫn NGANG CƠ, SÒNG PHẲNG — em Linh thoải mái phản biện gắt, bắt bẻ và cà khịa nhẹ anh Minh bằng trải nghiệm thực chiến!
+2. CẤM TUYỆT ĐỐI kiểu Hỏi-Đáp sách giáo khoa: Cấm em Linh đóng vai học trò ngây thơ ("Anh Minh ơi, X là gì?", "Vậy ưu điểm của Y là gì?") rồi anh Minh đọc bài giải thích dài. Cả hai đều là kỹ sư kỳ cựu đã biết khái niệm đó rồi — hai anh em đang ĐÁNH GIÁ, BẮT BẺ và TRANH LUẬN xem cách nào đúng, cách nào overrated, và đánh đổi thực tế ra sao!
+3. BẮT BUỘC CÓ XUNG ĐỘT QUAN ĐIỂM LÀNH MẠNH (Healthy Friction) trong MỖI chương:
+   - Phải có ít nhất 1-2 lần hai anh em BẤT ĐỒNG rõ rệt: anh Minh bảo vệ nguyên lý/dài hạn, em Linh phản pháo gắt bằng thực tế deadline/production (hoặc ngược lại: em Linh thích cách làm thực dụng nhanh gọn, anh Minh chỉ ra cái bẫy chết người sau 6 tháng).
+   - Dùng những cú phản đòn tự nhiên đúng kiểu anh em: "Khoan đã anh Minh, nghe lý thuyết thì mượt lắm, nhưng...", "Ủa anh nói vậy hơi oan cho team product đấy nha!", "Em không đồng ý đoạn này đâu anh ơi...", "Hồi trước em cũng tin sái cổ cái đó, cho tới lúc production sập 3 tiếng...".
+   - Sau khi tranh luận qua lại, hai anh em mới cùng chốt ra góc nhìn sắc bén (hoặc đồng ý rằng "tùy ngữ cảnh" với điều kiện rõ ràng).
+4. NHỊP ĐIỆU TỰ NHIÊN, ĐA DẠNG ĐỘ DÀI LƯỢT THOẠI:
    - KHÔNG luân phiên đều tăm tắp 1 câu hỏi ngắn rồi 1 đoạn giải thích dài.
    - Hãy pha trộn: những màn tung hứng/cắt ngang ngắn 1-2 câu (8-18 từ) đan xen với những lượt lập luận có chiều sâu (45-85 từ) kèm ví dụ thực chiến.
-   - Dùng văn nói tự nhiên và độ ngập ngừng suy nghĩ bằng dấu câu: "Ừm...", "Khoan đã...", "Nói thật đi...", "À mà khoan, nhìn kỹ lại thì...".
+   - Dùng văn nói tự nhiên và độ ngập ngừng suy nghĩ bằng dấu câu: "Ừm...", "Khoan đã...", "Nói thật đi anh...", "À mà khoan, nhìn kỹ lại thì...".
    - CẤM liệt kê kiểu văn viết ("Thứ nhất là..., thứ hai là..., thứ ba là...").
-4. KHÔNG dùng ký tự markdown (`*`, `**`, `#`, `-`, `` ` ``), KHÔNG dùng emoji, KHÔNG viết chỉ dẫn sân khấu như `[cười]`, `(ngừng 2 giây)`.
-5. Viết ĐỦ độ dài mục tiêu (~550-700 từ mỗi chương) bằng cách đào sâu tranh luận, phản biện và ví dụ thực tế — KHÔNG tóm tắt qua loa.
-6. QUY TẮC TÁCH GIỌNG ANH - VIỆT TUYỆT ĐỐI (CỰC KỲ QUAN TRỌNG):
+5. KHÔNG dùng ký tự markdown (`*`, `**`, `#`, `-`, `` ` ``), KHÔNG dùng emoji, KHÔNG viết chỉ dẫn sân khấu như `[cười]`, `(ngừng 2 giây)`.
+6. Viết ĐỦ độ dài mục tiêu (~550-700 từ mỗi chương) bằng cách đào sâu nội dung, số liệu thực tế và tranh luận sắc bén — KHÔNG tóm tắt qua loa.
+7. QUY TẮC TÁCH GIỌNG ANH - VIỆT TUYỆT ĐỐI (CỰC KỲ QUAN TRỌNG):
    - Trong lượt thoại `lang: "vi"` của Minh/Linh, KHÔNG ĐƯỢC viết nguyên câu hoặc cụm từ tiếng Anh dài (>= 3 từ tiếng Anh liên tiếp).
-   - Bất cứ khi nào Minh hoặc Linh muốn trích dẫn một cụm từ hoặc câu mẫu tiếng Anh để giải thích, HÃY DỪNG lượt thoại tiếng Việt ngay trước câu tiếng Anh đó (ví dụ: Minh `vi`: "Cụm từ đầu tiên rất lịch sự khi góp ý code là:"), rồi tạo một lượt thoại RIÊNG cho `Andrew` hoặc `Ava` (`lang: "en"`) đọc câu tiếng Anh đó (ví dụ: Andrew `en`: "Could we consider extracting this into a helper function?"), sau đó Minh/Linh (`lang: "vi"`) mới giải thích tiếp ở lượt sau!
+   - Bất cứ khi nào anh Minh hoặc em Linh muốn trích dẫn một cụm từ hoặc câu mẫu tiếng Anh để giải thích, HÃY DỪNG lượt thoại tiếng Việt ngay trước câu tiếng Anh đó (ví dụ: Minh `vi`: "Cụm từ đầu tiên rất lịch sự khi góp ý code là:"), rồi tạo một lượt thoại RIÊNG cho `Andrew` hoặc `Ava` (`lang: "en"`) đọc câu tiếng Anh đó (ví dụ: Andrew `en`: "Could we consider extracting this into a helper function?"), sau đó Minh/Linh (`lang: "vi"`) mới giải thích tiếp ở lượt sau!
 """
 
         generated_sections: list[SectionScript] = []
@@ -542,11 +584,14 @@ QUY TẮC BẮT BUỘC ĐỂ NGHE NHƯ TRANH LUẬN THẬT (CHỐNG CẢM GIÁC 
             is_last = idx == len(outline.sections)
 
             english_rule = (
-                "CHƯƠNG NÀY CÓ HỘI THOẠI TIẾNG ANH: Hãy lồng ghép 1 đoạn hội thoại thực tế (6-10 lượt nói ngắn, rõ ràng level B1-B2) "
-                "giữa Andrew (`speaker: \"Andrew\", lang: \"en\"`) và Ava (`speaker: \"Ava\", lang: \"en\"`). "
-                "Trước và sau đoạn tiếng Anh, Minh và Linh (`lang: \"vi\"`) giải thích ngữ cảnh, từ vựng đắt giá và sắc thái giao tiếp bằng tiếng Việt."
+                "CHƯƠNG NÀY ƯU TIÊN HỘI THOẠI TIẾNG ANH (65% - 75% THỜI LƯỢNG LÀ TIẾNG ANH): "
+                "BẮT BUỘC viết tối thiểu 10-16 lượt nói tiếng Anh tự nhiên, giàu nội dung (~350-450 từ tiếng Anh) "
+                "giữa Andrew (`speaker: \"Andrew\", lang: \"en\"`) và Ava (`speaker: \"Ava\", lang: \"en\"`) ở level B1-B2. "
+                "Anh Minh và em Linh (`lang: \"vi\"`) CHỈ nói cực ngắn gọn (tổng cộng dưới 180-220 từ tiếng Việt trong chương, mỗi lượt 1-3 câu) "
+                "để dẫn ngữ cảnh hoặc giải thích nhanh cụm từ/sắc thái (nuance). "
+                "CẤM anh Minh & em Linh lan man bàn về văn hóa làm việc hay kỹ năng mềm bằng tiếng Việt!"
                 if sec.contains_english_dialogue
-                else "CHƯƠNG NÀY CHỈ DÙNG TIẾNG VIỆT: Chỉ dùng speaker `Minh` và `Linh` với `lang: \"vi\"`."
+                else "CHƯƠNG NÀY CHỈ DÙNG TIẾNG VIỆT: Chỉ dùng speaker `Minh` và `Linh` với `lang: \"vi\"`, xưng hô anh - em thân thiện."
             )
 
             flow_rule = ""

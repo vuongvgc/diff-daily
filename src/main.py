@@ -104,7 +104,7 @@ async def run_generate(
                 categories=ep1_cfg["categories"],
                 max_age_hours=int(ep1_cfg.get("max_age_hours", 36)),
             )
-            news_digest = format_news_digest(items)
+            news_digest = format_news_digest(items, max_items_per_cat=18)
 
         elif ep_num == 2:
             if queued_item:
@@ -137,8 +137,8 @@ async def run_generate(
                 else:
                     logger.info("[Ep 2] Track %s completed all predefined lessons -> Level 4 deep dive.", day_name)
 
-            # Ground Wednesday's Salesforce Enterprise Architecture & Agentforce episode with fresh Salesforce Blog RSS
-            if day_name == "Wednesday" and "salesforce" in cfg.get("rss_feeds", {}):
+            # Ground Mon-Sat Salesforce Architecture episodes with fresh Salesforce Blog RSS
+            if day_name != "Sunday" and "salesforce" in cfg.get("rss_feeds", {}):
                 sf_items = await fetch_news_for_categories(
                     rss_config=cfg["rss_feeds"],
                     categories=["salesforce"],
@@ -173,7 +173,7 @@ async def run_generate(
                     categories=ep3_cfg.get("rss_categories", ["football", "tech_ai"]),
                     max_age_hours=48,
                 )
-                news_digest = format_news_digest(items)
+                news_digest = format_news_digest(items, max_items_per_cat=18)
 
         content = await writer.generate_episode(
             episode_num=ep_num,
