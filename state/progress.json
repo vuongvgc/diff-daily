@@ -69,6 +69,20 @@
       "date": "2026-12-16",
       "title": "Phối hợp khoanh vùng Root Cause trong War Room",
       "episode_num": 3
+    },
+    {
+      "lesson_id": "sf-int-01",
+      "track_id": "sf-int",
+      "date": "2026-12-17",
+      "title": "Tổng quan 6 Salesforce Integration Patterns chuẩn CTA",
+      "episode_num": 2
+    },
+    {
+      "lesson_id": "eng-thu-01",
+      "track_id": "eng-design",
+      "date": "2026-12-17",
+      "title": "Trình bày tổng quan RFC / Technical Design Doc",
+      "episode_num": 3
     }
   ]
 }

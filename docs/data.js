@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-16 16:25 ICT",
+  "generated_at": "2026-12-17 02:01 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@ window.__DASHBOARD_DATA__ = {
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 3,
+    "ep2_done": 4,
     "ep2_total": 72,
-    "ep2_percent": 4,
-    "ep3_done": 5,
+    "ep2_percent": 6,
+    "ep3_done": 6,
     "ep3_total": 20,
-    "ep3_percent": 25,
+    "ep3_percent": 30,
     "queue_count": 0,
-    "episodes_generated": 18,
+    "episodes_generated": 21,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -219,14 +219,14 @@ window.__DASHBOARD_DATA__ = {
         "description": "Integration Patterns, Platform Events, Change Data Capture (CDC), Pub/Sub API (gRPC), MuleSoft, Named Credentials, External Services & Idempotency.",
         "is_weekly_review": false,
         "track_id": "sf-int",
-        "completed_count": 0,
+        "completed_count": 1,
         "total_count": 12,
         "next_lesson": {
-          "index": 1,
-          "id": "sf-int-01",
+          "index": 2,
+          "id": "sf-int-02",
           "level": "L1",
-          "title": "Tổng quan 6 Salesforce Integration Patterns chuẩn CTA",
-          "focus": "Request-Reply, Fire-and-Forget, Batch Data Sync, Remote Call-In, UI Update & Data Virtualization: chọn mẫu nào cho đúng?",
+          "title": "Salesforce APIs Deep Dive: REST, Composite, Graph API & Bulk API 2.0",
+          "focus": "Giảm số lượng API calls bằng Composite/Graph API, hiểu giới hạn API 24h và chiến lược tránh chạm trần.",
           "status": "next",
           "completed_date": ""
         }
@@ -237,14 +237,14 @@ window.__DASHBOARD_DATA__ = {
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về trình bày giải pháp kiến trúc, phân tích trade-offs và trả lời câu hỏi hóc búa từ khách hàng/Architect (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-design",
-        "completed_count": 0,
+        "completed_count": 1,
         "total_count": 4,
         "next_lesson": {
-          "index": 1,
-          "id": "eng-thu-01",
-          "level": "B1",
-          "title": "Trình bày tổng quan RFC / Technical Design Doc",
-          "focus": "Mở đầu vấn đề, mục tiêu (Goals / Non-goals) và kiến trúc đề xuất.",
+          "index": 2,
+          "id": "eng-thu-02",
+          "level": "B2",
+          "title": "Thảo luận Trade-offs: Latency vs Consistency, Build vs Buy",
+          "focus": "Cấu trúc so sánh sắc bén ('On the flip side...', 'The trade-off here is...').",
           "status": "next",
           "completed_date": ""
         }
@@ -816,15 +816,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 2,
       "track_id": "sf-int",
       "name": "Salesforce Integration & Event-Driven Architecture",
-      "completed_count": 0,
+      "completed_count": 1,
       "total_count": 12,
-      "percent": 0,
+      "percent": 8,
       "next_lesson": {
-        "index": 1,
-        "id": "sf-int-01",
+        "index": 2,
+        "id": "sf-int-02",
         "level": "L1",
-        "title": "Tổng quan 6 Salesforce Integration Patterns chuẩn CTA",
-        "focus": "Request-Reply, Fire-and-Forget, Batch Data Sync, Remote Call-In, UI Update & Data Virtualization: chọn mẫu nào cho đúng?",
+        "title": "Salesforce APIs Deep Dive: REST, Composite, Graph API & Bulk API 2.0",
+        "focus": "Giảm số lượng API calls bằng Composite/Graph API, hiểu giới hạn API 24h và chiến lược tránh chạm trần.",
         "status": "next",
         "completed_date": ""
       },
@@ -835,8 +835,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "L1",
           "title": "Tổng quan 6 Salesforce Integration Patterns chuẩn CTA",
           "focus": "Request-Reply, Fire-and-Forget, Batch Data Sync, Remote Call-In, UI Update & Data Virtualization: chọn mẫu nào cho đúng?",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-17"
         },
         {
           "index": 2,
@@ -844,7 +844,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "L1",
           "title": "Salesforce APIs Deep Dive: REST, Composite, Graph API & Bulk API 2.0",
           "focus": "Giảm số lượng API calls bằng Composite/Graph API, hiểu giới hạn API 24h và chiến lược tránh chạm trần.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1376,15 +1376,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 3,
       "track_id": "eng-design",
       "name": "Architecture Design Review, Trade-offs & Client Discovery",
-      "completed_count": 0,
+      "completed_count": 1,
       "total_count": 4,
-      "percent": 0,
+      "percent": 25,
       "next_lesson": {
-        "index": 1,
-        "id": "eng-thu-01",
-        "level": "B1",
-        "title": "Trình bày tổng quan RFC / Technical Design Doc",
-        "focus": "Mở đầu vấn đề, mục tiêu (Goals / Non-goals) và kiến trúc đề xuất.",
+        "index": 2,
+        "id": "eng-thu-02",
+        "level": "B2",
+        "title": "Thảo luận Trade-offs: Latency vs Consistency, Build vs Buy",
+        "focus": "Cấu trúc so sánh sắc bén ('On the flip side...', 'The trade-off here is...').",
         "status": "next",
         "completed_date": ""
       },
@@ -1395,8 +1395,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "B1",
           "title": "Trình bày tổng quan RFC / Technical Design Doc",
           "focus": "Mở đầu vấn đề, mục tiêu (Goals / Non-goals) và kiến trúc đề xuất.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-17"
         },
         {
           "index": 2,
@@ -1404,7 +1404,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "B2",
           "title": "Thảo luận Trade-offs: Latency vs Consistency, Build vs Buy",
           "focus": "Cấu trúc so sánh sắc bén ('On the flip side...', 'The trade-off here is...').",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1487,6 +1487,30 @@ window.__DASHBOARD_DATA__ = {
   ],
   "topic_queue": [],
   "history": [
+    {
+      "date": "2026-12-17",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Thursday",
+      "title": "Tư duy nhanh hay chậm: Bẫy nhận thức khi kỹ sư ước lượng và gỡ lỗi",
+      "topic": "Thinking, Fast and Slow - Cognitive Biases in Engineering Estimation and Debugging"
+    },
+    {
+      "date": "2026-12-17",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Thursday",
+      "title": "Trình Bày RFC & Technical Design Doc Hiệu Quả Cho Software & Salesforce Engineers",
+      "topic": "Presenting RFC and Technical Design Doc in Architecture Review"
+    },
+    {
+      "date": "2026-12-17",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Thursday",
+      "title": "Tập 2: Làm Chủ 6 Mẫu Tích Hợp Salesforce Chuẩn CTA và Tư Duy Lựa Chọn Kiến Trúc Enterprise",
+      "topic": "Tổng quan 6 Salesforce Integration Patterns chuẩn CTA và Khai phá Lộ trình Kiến trúc Tích hợp Enterprise"
+    },
     {
       "date": "2026-12-16",
       "session": "morning",

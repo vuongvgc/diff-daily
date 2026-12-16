@@ -137,6 +137,30 @@
       "day_name": "Wednesday",
       "title": "Quản trị rủi ro dự án Enterprise: Nhận diện sớm Red Flags trước khi trễ 3 tháng",
       "topic": "Quản trị rủi ro dự án Enterprise: Nhận diện sớm Red Flags trước khi dự án trễ 3 tháng"
+    },
+    {
+      "date": "2026-12-17",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Thursday",
+      "title": "Tập 2: Làm Chủ 6 Mẫu Tích Hợp Salesforce Chuẩn CTA và Tư Duy Lựa Chọn Kiến Trúc Enterprise",
+      "topic": "Tổng quan 6 Salesforce Integration Patterns chuẩn CTA và Khai phá Lộ trình Kiến trúc Tích hợp Enterprise"
+    },
+    {
+      "date": "2026-12-17",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Thursday",
+      "title": "Trình Bày RFC & Technical Design Doc Hiệu Quả Cho Software & Salesforce Engineers",
+      "topic": "Presenting RFC and Technical Design Doc in Architecture Review"
+    },
+    {
+      "date": "2026-12-17",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Thursday",
+      "title": "Tư duy nhanh hay chậm: Bẫy nhận thức khi kỹ sư ước lượng và gỡ lỗi",
+      "topic": "Thinking, Fast and Slow - Cognitive Biases in Engineering Estimation and Debugging"
     }
   ]
 }
