@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16 07:36 ICT",
+  "generated_at": "2026-12-16 16:25 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 2,
+    "ep2_done": 3,
     "ep2_total": 72,
-    "ep2_percent": 3,
-    "ep3_done": 4,
+    "ep2_percent": 4,
+    "ep3_done": 5,
     "ep3_total": 20,
-    "ep3_percent": 20,
+    "ep3_percent": 25,
     "queue_count": 0,
-    "episodes_generated": 14,
+    "episodes_generated": 18,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -158,14 +158,14 @@
         "description": "OWD, Role Hierarchy, Sharing Rules, Apex Managed Sharing, Implicit Sharing, Shield Encryption, Event Monitoring & Identity (SSO/OAuth 2.0).",
         "is_weekly_review": false,
         "track_id": "sf-sec",
-        "completed_count": 1,
+        "completed_count": 2,
         "total_count": 12,
         "next_lesson": {
-          "index": 2,
-          "id": "sf-sec-02",
+          "index": 3,
+          "id": "sf-sec-03",
           "level": "L1",
-          "title": "Record Sharing Architecture: OWD, Role Hierarchy, Sharing Rules & Manual Sharing",
-          "focus": "Thiết kế OWD Private làm nền, cách Role Hierarchy hoạt động và tác động hiệu năng của Criteria-based Sharing Rules.",
+          "title": "Implicit Sharing, Account/Opportunity Teams & Enterprise Territory Management",
+          "focus": "Những quy tắc chia sẻ ngầm hay gây bất ngờ khi audit quyền và khi nào cần chuyển từ Role sang Territory Management.",
           "status": "next",
           "completed_date": ""
         }
@@ -176,14 +176,14 @@
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về mô tả sự cố production, đặt giả thuyết root cause, quyết định rollback/hotfix (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-incident",
-        "completed_count": 1,
+        "completed_count": 2,
         "total_count": 4,
         "next_lesson": {
-          "index": 2,
-          "id": "eng-wed-02",
-          "level": "B1",
-          "title": "Phối hợp khoanh vùng Root Cause trong War Room",
-          "focus": "Đặt giả thuyết ('My hunch is...', 'Let's rule out...') và phân công kiểm tra log.",
+          "index": 3,
+          "id": "eng-wed-03",
+          "level": "B2",
+          "title": "Đề xuất Hotfix vs Rollback trước áp lực thời gian",
+          "focus": "Cân nhắc rủi ro nhanh và giao tiếp dứt khoát với Incident Commander.",
           "status": "next",
           "completed_date": ""
         }
@@ -687,15 +687,15 @@
       "episode_num": 2,
       "track_id": "sf-sec",
       "name": "Salesforce Sharing, Visibility & Security Architecture",
-      "completed_count": 1,
+      "completed_count": 2,
       "total_count": 12,
-      "percent": 8,
+      "percent": 17,
       "next_lesson": {
-        "index": 2,
-        "id": "sf-sec-02",
+        "index": 3,
+        "id": "sf-sec-03",
         "level": "L1",
-        "title": "Record Sharing Architecture: OWD, Role Hierarchy, Sharing Rules & Manual Sharing",
-        "focus": "Thiết kế OWD Private làm nền, cách Role Hierarchy hoạt động và tác động hiệu năng của Criteria-based Sharing Rules.",
+        "title": "Implicit Sharing, Account/Opportunity Teams & Enterprise Territory Management",
+        "focus": "Những quy tắc chia sẻ ngầm hay gây bất ngờ khi audit quyền và khi nào cần chuyển từ Role sang Territory Management.",
         "status": "next",
         "completed_date": ""
       },
@@ -715,8 +715,8 @@
           "level": "L1",
           "title": "Record Sharing Architecture: OWD, Role Hierarchy, Sharing Rules & Manual Sharing",
           "focus": "Thiết kế OWD Private làm nền, cách Role Hierarchy hoạt động và tác động hiệu năng của Criteria-based Sharing Rules.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-16"
         },
         {
           "index": 3,
@@ -724,7 +724,7 @@
           "level": "L1",
           "title": "Implicit Sharing, Account/Opportunity Teams & Enterprise Territory Management",
           "focus": "Những quy tắc chia sẻ ngầm hay gây bất ngờ khi audit quyền và khi nào cần chuyển từ Role sang Territory Management.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1319,15 +1319,15 @@
       "episode_num": 3,
       "track_id": "eng-incident",
       "name": "Production Incidents, Debugging & War Room Communication",
-      "completed_count": 1,
+      "completed_count": 2,
       "total_count": 4,
-      "percent": 25,
+      "percent": 50,
       "next_lesson": {
-        "index": 2,
-        "id": "eng-wed-02",
-        "level": "B1",
-        "title": "Phối hợp khoanh vùng Root Cause trong War Room",
-        "focus": "Đặt giả thuyết ('My hunch is...', 'Let's rule out...') và phân công kiểm tra log.",
+        "index": 3,
+        "id": "eng-wed-03",
+        "level": "B2",
+        "title": "Đề xuất Hotfix vs Rollback trước áp lực thời gian",
+        "focus": "Cân nhắc rủi ro nhanh và giao tiếp dứt khoát với Incident Commander.",
         "status": "next",
         "completed_date": ""
       },
@@ -1347,8 +1347,8 @@
           "level": "B1",
           "title": "Phối hợp khoanh vùng Root Cause trong War Room",
           "focus": "Đặt giả thuyết ('My hunch is...', 'Let's rule out...') và phân công kiểm tra log.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-16"
         },
         {
           "index": 3,
@@ -1356,7 +1356,7 @@
           "level": "B2",
           "title": "Đề xuất Hotfix vs Rollback trước áp lực thời gian",
           "focus": "Cân nhắc rủi ro nhanh và giao tiếp dứt khoát với Incident Commander.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1497,11 +1497,27 @@
     },
     {
       "date": "2026-12-16",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Wednesday",
+      "title": "Quản trị rủi ro dự án Enterprise: Nhận diện sớm Red Flags trước khi trễ 3 tháng",
+      "topic": "Quản trị rủi ro dự án Enterprise: Nhận diện sớm Red Flags trước khi dự án trễ 3 tháng"
+    },
+    {
+      "date": "2026-12-16",
       "session": "morning",
       "episode_num": 3,
       "day_name": "Wednesday",
       "title": "Tập 3: Xử Lý Sự Cố Production & Mô Tả Impact Hiệu Quả",
       "topic": "Production Incidents, Debugging & War Room Communication"
+    },
+    {
+      "date": "2026-12-16",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Wednesday",
+      "title": "Tập 3: Khoanh vùng Root Cause trong War Room với giả thuyết và log",
+      "topic": "Phối hợp khoanh vùng Root Cause trong War Room (Đặt giả thuyết và kiểm tra log)"
     },
     {
       "date": "2026-12-16",
@@ -1513,11 +1529,27 @@
     },
     {
       "date": "2026-12-16",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Wednesday",
+      "title": "Kiến trúc Bảo mật Record-Level: Tối ưu OWD, Role Hierarchy và Bẫy Hiệu năng Sharing Rules",
+      "topic": "Record Sharing Architecture: OWD, Role Hierarchy, Sharing Rules & Manual Sharing (sf-sec-02)"
+    },
+    {
+      "date": "2026-12-16",
       "session": "morning",
       "episode_num": 1,
       "day_name": "Wednesday",
       "title": "Cron-Cast Morning - Tập 1: Sóng Thần AI Agent, Thảm Họa An Ninh Mạng và Biến Động Thị Trường Toàn Cầu",
       "topic": "Tin nóng 24h & Nhịp đập công nghệ, kinh tế, enterprise tech, bóng đá"
+    },
+    {
+      "date": "2026-12-16",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Wednesday",
+      "title": "Cron-Cast Morning: Lạm phát UK, AI Agent Enterprise và Biến động Thị trường Toàn cầu",
+      "topic": "Tin nóng 24h & Nhịp đập công nghệ: Lạm phát Anh, kiến trúc Agentic AI, Salesforce Agentforce, và biến động Ngoại hạng Anh"
     },
     {
       "date": "2026-12-15",

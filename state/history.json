@@ -105,6 +105,38 @@
       "day_name": "Wednesday",
       "title": "Tập 4/4 - Viết RFC và ADR sắc bén: Chốt quyết định nhanh thay vì họp vô tận",
       "topic": "Viết RFC và Architecture Decision Record (ADR) sắc bén: Cách chốt quyết định nhanh thay vì họp vô tận"
+    },
+    {
+      "date": "2026-12-16",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Wednesday",
+      "title": "Cron-Cast Morning: Lạm phát UK, AI Agent Enterprise và Biến động Thị trường Toàn cầu",
+      "topic": "Tin nóng 24h & Nhịp đập công nghệ: Lạm phát Anh, kiến trúc Agentic AI, Salesforce Agentforce, và biến động Ngoại hạng Anh"
+    },
+    {
+      "date": "2026-12-16",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Wednesday",
+      "title": "Kiến trúc Bảo mật Record-Level: Tối ưu OWD, Role Hierarchy và Bẫy Hiệu năng Sharing Rules",
+      "topic": "Record Sharing Architecture: OWD, Role Hierarchy, Sharing Rules & Manual Sharing (sf-sec-02)"
+    },
+    {
+      "date": "2026-12-16",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Wednesday",
+      "title": "Tập 3: Khoanh vùng Root Cause trong War Room với giả thuyết và log",
+      "topic": "Phối hợp khoanh vùng Root Cause trong War Room (Đặt giả thuyết và kiểm tra log)"
+    },
+    {
+      "date": "2026-12-16",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Wednesday",
+      "title": "Quản trị rủi ro dự án Enterprise: Nhận diện sớm Red Flags trước khi trễ 3 tháng",
+      "topic": "Quản trị rủi ro dự án Enterprise: Nhận diện sớm Red Flags trước khi dự án trễ 3 tháng"
     }
   ]
 }
