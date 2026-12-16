@@ -151,16 +151,16 @@
       "session": "morning",
       "episode_num": 3,
       "day_name": "Thursday",
-      "title": "Trình Bày RFC & Technical Design Doc Hiệu Quả Cho Software & Salesforce Engineers",
-      "topic": "Presenting RFC and Technical Design Doc in Architecture Review"
+      "title": "Tập 3: Luyện Nghe & Phản Xạ - Thảo luận Trade-offs: Latency vs Consistency, Build vs Buy",
+      "topic": "Trade-offs: Latency vs Consistency, Build vs Buy in Architecture Design"
     },
     {
       "date": "2026-12-17",
       "session": "morning",
       "episode_num": 4,
       "day_name": "Thursday",
-      "title": "Tư duy nhanh hay chậm: Bẫy nhận thức khi kỹ sư ước lượng và gỡ lỗi",
-      "topic": "Thinking, Fast and Slow - Cognitive Biases in Engineering Estimation and Debugging"
+      "title": "Bẫy Nhận Thức Trong Kỹ Thuật: Giải Mã Thiên Kiến Từ Tư Duy Nhanh Và Chậm",
+      "topic": "Thinking, Fast and Slow (Daniel Kahneman) - Bẫy tư duy trong estimate và debug kỹ thuật"
     }
   ]
 }

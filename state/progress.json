@@ -83,6 +83,13 @@
       "date": "2026-12-17",
       "title": "Trình bày tổng quan RFC / Technical Design Doc",
       "episode_num": 3
+    },
+    {
+      "lesson_id": "eng-thu-02",
+      "track_id": "eng-design",
+      "date": "2026-12-17",
+      "title": "Thảo luận Trade-offs: Latency vs Consistency, Build vs Buy",
+      "episode_num": 3
     }
   ]
 }

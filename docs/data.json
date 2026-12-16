@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17 02:01 ICT",
+  "generated_at": "2026-12-17 02:12 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -10,9 +10,9 @@
     "ep2_done": 4,
     "ep2_total": 72,
     "ep2_percent": 6,
-    "ep3_done": 6,
+    "ep3_done": 7,
     "ep3_total": 20,
-    "ep3_percent": 30,
+    "ep3_percent": 35,
     "queue_count": 0,
     "episodes_generated": 21,
     "rss_count": 27
@@ -237,14 +237,14 @@
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về trình bày giải pháp kiến trúc, phân tích trade-offs và trả lời câu hỏi hóc búa từ khách hàng/Architect (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-design",
-        "completed_count": 1,
+        "completed_count": 2,
         "total_count": 4,
         "next_lesson": {
-          "index": 2,
-          "id": "eng-thu-02",
+          "index": 3,
+          "id": "eng-thu-03",
           "level": "B2",
-          "title": "Thảo luận Trade-offs: Latency vs Consistency, Build vs Buy",
-          "focus": "Cấu trúc so sánh sắc bén ('On the flip side...', 'The trade-off here is...').",
+          "title": "Trả lời câu hỏi hóc búa (Pushback) từ Staff Engineer / Architect",
+          "focus": "Cách thừa nhận điểm chưa nghĩ tới một cách tự tin ('Great catch, let me follow up...').",
           "status": "next",
           "completed_date": ""
         }
@@ -1376,15 +1376,15 @@
       "episode_num": 3,
       "track_id": "eng-design",
       "name": "Architecture Design Review, Trade-offs & Client Discovery",
-      "completed_count": 1,
+      "completed_count": 2,
       "total_count": 4,
-      "percent": 25,
+      "percent": 50,
       "next_lesson": {
-        "index": 2,
-        "id": "eng-thu-02",
+        "index": 3,
+        "id": "eng-thu-03",
         "level": "B2",
-        "title": "Thảo luận Trade-offs: Latency vs Consistency, Build vs Buy",
-        "focus": "Cấu trúc so sánh sắc bén ('On the flip side...', 'The trade-off here is...').",
+        "title": "Trả lời câu hỏi hóc búa (Pushback) từ Staff Engineer / Architect",
+        "focus": "Cách thừa nhận điểm chưa nghĩ tới một cách tự tin ('Great catch, let me follow up...').",
         "status": "next",
         "completed_date": ""
       },
@@ -1404,8 +1404,8 @@
           "level": "B2",
           "title": "Thảo luận Trade-offs: Latency vs Consistency, Build vs Buy",
           "focus": "Cấu trúc so sánh sắc bén ('On the flip side...', 'The trade-off here is...').",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-17"
         },
         {
           "index": 3,
@@ -1413,7 +1413,7 @@
           "level": "B2",
           "title": "Trả lời câu hỏi hóc búa (Pushback) từ Staff Engineer / Architect",
           "focus": "Cách thừa nhận điểm chưa nghĩ tới một cách tự tin ('Great catch, let me follow up...').",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1492,16 +1492,16 @@
       "session": "morning",
       "episode_num": 4,
       "day_name": "Thursday",
-      "title": "Tư duy nhanh hay chậm: Bẫy nhận thức khi kỹ sư ước lượng và gỡ lỗi",
-      "topic": "Thinking, Fast and Slow - Cognitive Biases in Engineering Estimation and Debugging"
+      "title": "Bẫy Nhận Thức Trong Kỹ Thuật: Giải Mã Thiên Kiến Từ Tư Duy Nhanh Và Chậm",
+      "topic": "Thinking, Fast and Slow (Daniel Kahneman) - Bẫy tư duy trong estimate và debug kỹ thuật"
     },
     {
       "date": "2026-12-17",
       "session": "morning",
       "episode_num": 3,
       "day_name": "Thursday",
-      "title": "Trình Bày RFC & Technical Design Doc Hiệu Quả Cho Software & Salesforce Engineers",
-      "topic": "Presenting RFC and Technical Design Doc in Architecture Review"
+      "title": "Tập 3: Luyện Nghe & Phản Xạ - Thảo luận Trade-offs: Latency vs Consistency, Build vs Buy",
+      "topic": "Trade-offs: Latency vs Consistency, Build vs Buy in Architecture Design"
     },
     {
       "date": "2026-12-17",
