@@ -73,6 +73,38 @@
       "day_name": "Tuesday",
       "title": "Tâm lý học đầu tư: Vì sao người thông minh và giỏi logic như dân IT vẫn hay đu đỉnh bán đáy?",
       "topic": "Tâm lý học đầu tư và bẫy nhận thức của kỹ sư công nghệ trong thị trường tài chính"
+    },
+    {
+      "date": "2026-12-16",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Wednesday",
+      "title": "Cron-Cast Morning - Tập 1: Sóng Thần AI Agent, Thảm Họa An Ninh Mạng và Biến Động Thị Trường Toàn Cầu",
+      "topic": "Tin nóng 24h & Nhịp đập công nghệ, kinh tế, enterprise tech, bóng đá"
+    },
+    {
+      "date": "2026-12-16",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Wednesday",
+      "title": "Kiến trúc Bảo mật Đa tầng Salesforce: Từ Object, FLS đến Cuộc Cách mạng Permission Sets & Permission Set Groups",
+      "topic": "Mô hình Bảo mật đa tầng của Salesforce: Object, Field (FLS) & Record-Level Access, chuyển dịch từ Profile sang Permission Sets (sf-sec-01)"
+    },
+    {
+      "date": "2026-12-16",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Wednesday",
+      "title": "Tập 3: Xử Lý Sự Cố Production & Mô Tả Impact Hiệu Quả",
+      "topic": "Production Incidents, Debugging & War Room Communication"
+    },
+    {
+      "date": "2026-12-16",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Wednesday",
+      "title": "Tập 4/4 - Viết RFC và ADR sắc bén: Chốt quyết định nhanh thay vì họp vô tận",
+      "topic": "Viết RFC và Architecture Decision Record (ADR) sắc bén: Cách chốt quyết định nhanh thay vì họp vô tận"
     }
   ]
 }

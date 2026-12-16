@@ -41,6 +41,20 @@
       "date": "2026-12-15",
       "title": "Phản hồi khi bạn không đồng ý với nhận xét của Reviewer",
       "episode_num": 3
+    },
+    {
+      "lesson_id": "sf-sec-01",
+      "track_id": "sf-sec",
+      "date": "2026-12-16",
+      "title": "Mô hình Bảo mật đa tầng của Salesforce: Object, Field (FLS) & Record-Level Access",
+      "episode_num": 2
+    },
+    {
+      "lesson_id": "eng-wed-01",
+      "track_id": "eng-incident",
+      "date": "2026-12-16",
+      "title": "Mô tả triệu chứng sự cố Production & phạm vi ảnh hưởng (Impact)",
+      "episode_num": 3
     }
   ]
 }
