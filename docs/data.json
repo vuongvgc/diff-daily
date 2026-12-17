@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17 17:01 ICT",
+  "generated_at": "2026-12-18 06:36 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 5,
+    "ep2_done": 6,
     "ep2_total": 72,
-    "ep2_percent": 7,
-    "ep3_done": 8,
+    "ep2_percent": 8,
+    "ep3_done": 9,
     "ep3_total": 20,
-    "ep3_percent": 40,
+    "ep3_percent": 45,
     "queue_count": 0,
-    "episodes_generated": 23,
+    "episodes_generated": 27,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -280,14 +280,14 @@
         "description": "Apex Async Architecture, Agentforce (Atlas Reasoning Engine, Topics, Actions, Trust Layer), Data Cloud RAG và Enterprise CI/CD với Unlocked Packages.",
         "is_weekly_review": false,
         "track_id": "sf-ai",
-        "completed_count": 0,
+        "completed_count": 1,
         "total_count": 12,
         "next_lesson": {
-          "index": 1,
-          "id": "sf-ai-01",
+          "index": 2,
+          "id": "sf-ai-02",
           "level": "L1",
-          "title": "Apex Async Architecture: Future, Queueable (Finalizers), Batch Apex & Schedulable",
-          "focus": "Chọn đúng công cụ async cho từng bài toán CPU/Heap, chaining Queueable an toàn và dùng Transaction Finalizers ghi log lỗi.",
+          "title": "Agentforce Architecture: Atlas Reasoning Engine, Topics, Instructions & Actions",
+          "focus": "Cách Agentforce lập kế hoạch đa bước, gọi Apex/Flow/Prompt Actions và khác biệt so với chatbot kịch bản cũ.",
           "status": "next",
           "completed_date": ""
         }
@@ -298,14 +298,14 @@
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về thương lượng scope/deadline với PM/khách hàng và giải thích vấn đề kỹ thuật dễ hiểu (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-slack",
-        "completed_count": 0,
+        "completed_count": 1,
         "total_count": 4,
         "next_lesson": {
-          "index": 1,
-          "id": "eng-fri-01",
+          "index": 2,
+          "id": "eng-fri-02",
           "level": "B1",
-          "title": "Viết tin nhắn Slack súc tích, rõ ngữ cảnh (Async Communication)",
-          "focus": "Tránh 'Hi' rồi im lặng; cấu trúc TL;DR + Context + Clear Ask.",
+          "title": "Thương lượng Deadline khi Product Manager thêm Scope (Scope Creep)",
+          "focus": "Cách nói 'Không' mang tính xây dựng bằng lựa chọn (A hoặc B).",
           "status": "next",
           "completed_date": ""
         }
@@ -945,15 +945,15 @@
       "episode_num": 2,
       "track_id": "sf-ai",
       "name": "Salesforce Async, Agentforce AI & Enterprise DevOps",
-      "completed_count": 0,
+      "completed_count": 1,
       "total_count": 12,
-      "percent": 0,
+      "percent": 8,
       "next_lesson": {
-        "index": 1,
-        "id": "sf-ai-01",
+        "index": 2,
+        "id": "sf-ai-02",
         "level": "L1",
-        "title": "Apex Async Architecture: Future, Queueable (Finalizers), Batch Apex & Schedulable",
-        "focus": "Chọn đúng công cụ async cho từng bài toán CPU/Heap, chaining Queueable an toàn và dùng Transaction Finalizers ghi log lỗi.",
+        "title": "Agentforce Architecture: Atlas Reasoning Engine, Topics, Instructions & Actions",
+        "focus": "Cách Agentforce lập kế hoạch đa bước, gọi Apex/Flow/Prompt Actions và khác biệt so với chatbot kịch bản cũ.",
         "status": "next",
         "completed_date": ""
       },
@@ -964,8 +964,8 @@
           "level": "L1",
           "title": "Apex Async Architecture: Future, Queueable (Finalizers), Batch Apex & Schedulable",
           "focus": "Chọn đúng công cụ async cho từng bài toán CPU/Heap, chaining Queueable an toàn và dùng Transaction Finalizers ghi log lỗi.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-18"
         },
         {
           "index": 2,
@@ -973,7 +973,7 @@
           "level": "L1",
           "title": "Agentforce Architecture: Atlas Reasoning Engine, Topics, Instructions & Actions",
           "focus": "Cách Agentforce lập kế hoạch đa bước, gọi Apex/Flow/Prompt Actions và khác biệt so với chatbot kịch bản cũ.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1433,15 +1433,15 @@
       "episode_num": 3,
       "track_id": "eng-slack",
       "name": "Stakeholder Alignment, Scope Negotiation & Executive Updates",
-      "completed_count": 0,
+      "completed_count": 1,
       "total_count": 4,
-      "percent": 0,
+      "percent": 25,
       "next_lesson": {
-        "index": 1,
-        "id": "eng-fri-01",
+        "index": 2,
+        "id": "eng-fri-02",
         "level": "B1",
-        "title": "Viết tin nhắn Slack súc tích, rõ ngữ cảnh (Async Communication)",
-        "focus": "Tránh 'Hi' rồi im lặng; cấu trúc TL;DR + Context + Clear Ask.",
+        "title": "Thương lượng Deadline khi Product Manager thêm Scope (Scope Creep)",
+        "focus": "Cách nói 'Không' mang tính xây dựng bằng lựa chọn (A hoặc B).",
         "status": "next",
         "completed_date": ""
       },
@@ -1452,8 +1452,8 @@
           "level": "B1",
           "title": "Viết tin nhắn Slack súc tích, rõ ngữ cảnh (Async Communication)",
           "focus": "Tránh 'Hi' rồi im lặng; cấu trúc TL;DR + Context + Clear Ask.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-18"
         },
         {
           "index": 2,
@@ -1461,7 +1461,7 @@
           "level": "B1",
           "title": "Thương lượng Deadline khi Product Manager thêm Scope (Scope Creep)",
           "focus": "Cách nói 'Không' mang tính xây dựng bằng lựa chọn (A hoặc B).",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1487,6 +1487,38 @@
   ],
   "topic_queue": [],
   "history": [
+    {
+      "date": "2026-12-18",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Friday",
+      "title": "Tập 4/4: Kiến trúc Memory cho AI Agents – Giải pháp tối ưu Short-term, Episodic & Semantic Memory",
+      "topic": "Kiến trúc Memory cho AI Agents: Short-term, Episodic & Semantic Memory mà không làm phình context"
+    },
+    {
+      "date": "2026-12-18",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Friday",
+      "title": "Tập 3: Viết Tin Nhắn Slack Súc Tích & Rõ Ngữ Cảnh (Async Communication)",
+      "topic": "Async Communication on Slack: TL;DR, Context, and Clear Ask for Software Engineers"
+    },
+    {
+      "date": "2026-12-18",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Friday",
+      "title": "Tập 2/4: Kiến Trúc Apex Async & Nền Móng Tương Lai Cùng Salesforce AI Track",
+      "topic": "Apex Async Architecture: Future, Queueable (Finalizers), Batch Apex & Schedulable"
+    },
+    {
+      "date": "2026-12-18",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Friday",
+      "title": "Cron-Cast Morning: Micron Q1 Doanh Thu Tăng 4 Lần, Lutnick Bảo Vệ Jensen Huang Trước Thượng Viện & Netflix Thâu Tóm Bản Quyền World Cup 2030-2034",
+      "topic": "Bản tin tổng hợp công nghệ, kinh tế, phần mềm và thể thao ngày 18/12/2026 với mật độ thông tin cao"
+    },
     {
       "date": "2026-12-17",
       "session": "morning",

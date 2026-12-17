@@ -177,6 +177,38 @@
       "day_name": "Thursday",
       "title": "Cron-Cast Morning: Tin Nóng 24h & Nhịp Đập Công Nghệ (17/12/2026)",
       "topic": "Bản tin tổng hợp tin nóng công nghệ, kinh tế vĩ mô, doanh nghiệp và thể thao toàn cầu ngày 17/12/2026"
+    },
+    {
+      "date": "2026-12-18",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Friday",
+      "title": "Cron-Cast Morning: Micron Q1 Doanh Thu Tăng 4 Lần, Lutnick Bảo Vệ Jensen Huang Trước Thượng Viện & Netflix Thâu Tóm Bản Quyền World Cup 2030-2034",
+      "topic": "Bản tin tổng hợp công nghệ, kinh tế, phần mềm và thể thao ngày 18/12/2026 với mật độ thông tin cao"
+    },
+    {
+      "date": "2026-12-18",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Friday",
+      "title": "Tập 2/4: Kiến Trúc Apex Async & Nền Móng Tương Lai Cùng Salesforce AI Track",
+      "topic": "Apex Async Architecture: Future, Queueable (Finalizers), Batch Apex & Schedulable"
+    },
+    {
+      "date": "2026-12-18",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Friday",
+      "title": "Tập 3: Viết Tin Nhắn Slack Súc Tích & Rõ Ngữ Cảnh (Async Communication)",
+      "topic": "Async Communication on Slack: TL;DR, Context, and Clear Ask for Software Engineers"
+    },
+    {
+      "date": "2026-12-18",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Friday",
+      "title": "Tập 4/4: Kiến trúc Memory cho AI Agents – Giải pháp tối ưu Short-term, Episodic & Semantic Memory",
+      "topic": "Kiến trúc Memory cho AI Agents: Short-term, Episodic & Semantic Memory mà không làm phình context"
     }
   ]
 }
