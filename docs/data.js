@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-17 02:12 ICT",
+  "generated_at": "2026-12-17 07:00 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@ window.__DASHBOARD_DATA__ = {
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 4,
+    "ep2_done": 5,
     "ep2_total": 72,
-    "ep2_percent": 6,
-    "ep3_done": 7,
+    "ep2_percent": 7,
+    "ep3_done": 8,
     "ep3_total": 20,
-    "ep3_percent": 35,
+    "ep3_percent": 40,
     "queue_count": 0,
-    "episodes_generated": 21,
+    "episodes_generated": 22,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -219,14 +219,14 @@ window.__DASHBOARD_DATA__ = {
         "description": "Integration Patterns, Platform Events, Change Data Capture (CDC), Pub/Sub API (gRPC), MuleSoft, Named Credentials, External Services & Idempotency.",
         "is_weekly_review": false,
         "track_id": "sf-int",
-        "completed_count": 1,
+        "completed_count": 2,
         "total_count": 12,
         "next_lesson": {
-          "index": 2,
-          "id": "sf-int-02",
+          "index": 3,
+          "id": "sf-int-03",
           "level": "L1",
-          "title": "Salesforce APIs Deep Dive: REST, Composite, Graph API & Bulk API 2.0",
-          "focus": "Giảm số lượng API calls bằng Composite/Graph API, hiểu giới hạn API 24h và chiến lược tránh chạm trần.",
+          "title": "Outbound Callouts an toàn: Named Credentials, External Credentials & External Services",
+          "focus": "Tách biệt cấu hình bảo mật khỏi code Apex, dùng OpenAPI schema gọi API ngoài bằng Flow/Apex không cần boilerplate.",
           "status": "next",
           "completed_date": ""
         }
@@ -237,14 +237,14 @@ window.__DASHBOARD_DATA__ = {
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về trình bày giải pháp kiến trúc, phân tích trade-offs và trả lời câu hỏi hóc búa từ khách hàng/Architect (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-design",
-        "completed_count": 2,
+        "completed_count": 3,
         "total_count": 4,
         "next_lesson": {
-          "index": 3,
-          "id": "eng-thu-03",
+          "index": 4,
+          "id": "eng-thu-04",
           "level": "B2",
-          "title": "Trả lời câu hỏi hóc búa (Pushback) từ Staff Engineer / Architect",
-          "focus": "Cách thừa nhận điểm chưa nghĩ tới một cách tự tin ('Great catch, let me follow up...').",
+          "title": "Chốt phương án kỹ thuật & thống nhất Milestone triển khai",
+          "focus": "Tổng hợp ý kiến, chốt quyết định (alignment) và phân chia phase.",
           "status": "next",
           "completed_date": ""
         }
@@ -816,15 +816,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 2,
       "track_id": "sf-int",
       "name": "Salesforce Integration & Event-Driven Architecture",
-      "completed_count": 1,
+      "completed_count": 2,
       "total_count": 12,
-      "percent": 8,
+      "percent": 17,
       "next_lesson": {
-        "index": 2,
-        "id": "sf-int-02",
+        "index": 3,
+        "id": "sf-int-03",
         "level": "L1",
-        "title": "Salesforce APIs Deep Dive: REST, Composite, Graph API & Bulk API 2.0",
-        "focus": "Giảm số lượng API calls bằng Composite/Graph API, hiểu giới hạn API 24h và chiến lược tránh chạm trần.",
+        "title": "Outbound Callouts an toàn: Named Credentials, External Credentials & External Services",
+        "focus": "Tách biệt cấu hình bảo mật khỏi code Apex, dùng OpenAPI schema gọi API ngoài bằng Flow/Apex không cần boilerplate.",
         "status": "next",
         "completed_date": ""
       },
@@ -844,8 +844,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "L1",
           "title": "Salesforce APIs Deep Dive: REST, Composite, Graph API & Bulk API 2.0",
           "focus": "Giảm số lượng API calls bằng Composite/Graph API, hiểu giới hạn API 24h và chiến lược tránh chạm trần.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-17"
         },
         {
           "index": 3,
@@ -853,7 +853,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "L1",
           "title": "Outbound Callouts an toàn: Named Credentials, External Credentials & External Services",
           "focus": "Tách biệt cấu hình bảo mật khỏi code Apex, dùng OpenAPI schema gọi API ngoài bằng Flow/Apex không cần boilerplate.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1376,15 +1376,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 3,
       "track_id": "eng-design",
       "name": "Architecture Design Review, Trade-offs & Client Discovery",
-      "completed_count": 2,
+      "completed_count": 3,
       "total_count": 4,
-      "percent": 50,
+      "percent": 75,
       "next_lesson": {
-        "index": 3,
-        "id": "eng-thu-03",
+        "index": 4,
+        "id": "eng-thu-04",
         "level": "B2",
-        "title": "Trả lời câu hỏi hóc búa (Pushback) từ Staff Engineer / Architect",
-        "focus": "Cách thừa nhận điểm chưa nghĩ tới một cách tự tin ('Great catch, let me follow up...').",
+        "title": "Chốt phương án kỹ thuật & thống nhất Milestone triển khai",
+        "focus": "Tổng hợp ý kiến, chốt quyết định (alignment) và phân chia phase.",
         "status": "next",
         "completed_date": ""
       },
@@ -1413,8 +1413,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "B2",
           "title": "Trả lời câu hỏi hóc búa (Pushback) từ Staff Engineer / Architect",
           "focus": "Cách thừa nhận điểm chưa nghĩ tới một cách tự tin ('Great catch, let me follow up...').",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-17"
         },
         {
           "index": 4,
@@ -1422,7 +1422,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "B2",
           "title": "Chốt phương án kỹ thuật & thống nhất Milestone triển khai",
           "focus": "Tổng hợp ý kiến, chốt quyết định (alignment) và phân chia phase.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         }
       ]
@@ -1492,24 +1492,32 @@ window.__DASHBOARD_DATA__ = {
       "session": "morning",
       "episode_num": 4,
       "day_name": "Thursday",
-      "title": "Bẫy Nhận Thức Trong Kỹ Thuật: Giải Mã Thiên Kiến Từ Tư Duy Nhanh Và Chậm",
-      "topic": "Thinking, Fast and Slow (Daniel Kahneman) - Bẫy tư duy trong estimate và debug kỹ thuật"
+      "title": "Tư duy phản biện và nghệ thuật tránh bẫy nhận thức trong kỹ thuật phần mềm",
+      "topic": "Mental Models và Nhận thức luận ứng dụng trong Engineering qua lăng kính tư duy hệ thống"
     },
     {
       "date": "2026-12-17",
       "session": "morning",
       "episode_num": 3,
       "day_name": "Thursday",
-      "title": "Tập 3: Luyện Nghe & Phản Xạ - Thảo luận Trade-offs: Latency vs Consistency, Build vs Buy",
-      "topic": "Trade-offs: Latency vs Consistency, Build vs Buy in Architecture Design"
+      "title": "Tập 3 - Xử lý Pushback từ Architect & Staff Engineer (Tắm tiếng Anh & Phản xạ B2)",
+      "topic": "Handling difficult pushback from Staff Engineer or Architect during design review"
     },
     {
       "date": "2026-12-17",
       "session": "morning",
       "episode_num": 2,
       "day_name": "Thursday",
-      "title": "Tập 2: Làm Chủ 6 Mẫu Tích Hợp Salesforce Chuẩn CTA và Tư Duy Lựa Chọn Kiến Trúc Enterprise",
-      "topic": "Tổng quan 6 Salesforce Integration Patterns chuẩn CTA và Khai phá Lộ trình Kiến trúc Tích hợp Enterprise"
+      "title": "Salesforce APIs Deep Dive: Tối ưu REST, Composite, UI/GraphQL & Bulk API 2.0 để Bỏ xa Giới hạn 24-Hour Limits",
+      "topic": "Salesforce APIs Deep Dive: REST, Composite, Graph API & Bulk API 2.0"
+    },
+    {
+      "date": "2026-12-17",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Thursday",
+      "title": "Cron-Cast Morning - Tập 1: AI Đột Phá Bảo Mật, Làn Sóng Enterprise Agent & Địa Chính Trị Công Nghệ 2026",
+      "topic": "Bản tin tổng hợp nóng hổi 24h: AI Cybersecurity (Google Titanium), Enterprise Agent Platforms (Salesforce & GitHub), Cloudflare Radar, và Biến động Kinh tế - Thể thao toàn cầu"
     },
     {
       "date": "2026-12-16",

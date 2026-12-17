@@ -90,6 +90,20 @@
       "date": "2026-12-17",
       "title": "Thảo luận Trade-offs: Latency vs Consistency, Build vs Buy",
       "episode_num": 3
+    },
+    {
+      "lesson_id": "sf-int-02",
+      "track_id": "sf-int",
+      "date": "2026-12-17",
+      "title": "Salesforce APIs Deep Dive: REST, Composite, Graph API & Bulk API 2.0",
+      "episode_num": 2
+    },
+    {
+      "lesson_id": "eng-thu-03",
+      "track_id": "eng-design",
+      "date": "2026-12-17",
+      "title": "Trả lời câu hỏi hóc búa (Pushback) từ Staff Engineer / Architect",
+      "episode_num": 3
     }
   ]
 }
