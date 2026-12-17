@@ -157,6 +157,18 @@ class ScriptWriter:
                     )
                     last_err = exc
                     continue
+                if has_next and any(
+                    tok in err_str
+                    for tok in ("503", "UNAVAILABLE", "500", "INTERNAL", "504", "DEADLINE_EXCEEDED", "overloaded")
+                ):
+                    logger.warning(
+                        "Gemini model '%s' transient server error (%s), switching to fallback '%s'...",
+                        model,
+                        err_str[:120],
+                        candidates[idx + 1],
+                    )
+                    last_err = exc
+                    continue
                 raise
         raise last_err or RuntimeError("All candidate Gemini models failed.")
 
