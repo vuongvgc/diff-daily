@@ -40,7 +40,7 @@ class EpisodeOutline(BaseModel):
     )
     selected_urls: list[str] = Field(
         default_factory=list,
-        description="Danh sách URL bài báo gốc chính xác đã chọn từ nguồn RSS để hệ thống tải toàn văn: 10-12 URL cho Tập 1, 2-4 URL cho Tập 2/3 (để rỗng nếu không dùng RSS)",
+        description="Danh sách URL bài báo gốc chính xác đã chọn từ nguồn RSS để hệ thống tải toàn văn: 14-18 URL cho Tập 1, 2-4 URL cho Tập 2/3 (để rỗng nếu không dùng RSS)",
     )
     sections: list[OutlineSection] = Field(description="Danh sách 4 đến 5 chương mạch lạc")
 
@@ -258,15 +258,21 @@ class ScriptWriter:
         if episode_num == 1:
             ep1_cfg = schedule_cfg["episode_1_daily"]
             system_msg = (
-                "Bạn là biên tập viên trưởng của podcast công nghệ & thời sự cao cấp 'Cron-Cast Morning'. "
-                "Nhiệm vụ: chọn lọc tin đắt giá, phân tích bản chất sâu sắc như NotebookLM Audio Overview."
+                "Bạn là biên tập viên trưởng của bản tin công nghệ & thời sự mật độ thông tin cao 'Cron-Cast Morning' "
+                "(phong cách Techmeme Ride Home / Bloomberg Daybreak). "
+                "Nhiệm vụ: chọn lọc 14-18 tin đắt giá nhất, bám sát số liệu thật, đi thẳng vào bản chất, tuyệt đối không lan man hay câu giờ."
+            )
+            recent_ep1_block = (
+                f"\nCác bản tin gần đây đã phát (ưu tiên tin mới phát sinh hoặc góc cập nhật mới, tránh lặp lại y hệt):\n{avoid_str}\n"
+                if recent_topics
+                else ""
             )
             brief = f"""
 Ngày phát sóng: {day_vn}, {date_str}
 Tập 1/{total_episodes}: {ep1_cfg['title_prefix']}
 
 Yêu cầu biên tập:
-{ep1_cfg['instructions']}
+{ep1_cfg['instructions']}{recent_ep1_block}
 
 Nguồn tin RSS thu thập trong 24-36h qua:
 {news_digest}
@@ -447,6 +453,72 @@ Các chủ đề đã phát gần đây (tránh lặp lại):
 """
         return system_msg, brief
 
+    @staticmethod
+    def _build_dialogue_system_prompt(episode_num: int, hosts_cfg: dict[str, Any]) -> str:
+        """Build Step 3 dialogue system prompt (dedicated high-density newsroom prompt for Episode 1)."""
+        if episode_num == 1:
+            return f"""
+Bạn là biên kịch bản tin công nghệ, kinh tế & thể thao MẬT ĐỘ THÔNG TIN CAO (phong cách Techmeme Ride Home / Bloomberg Daybreak phiên bản tiếng Việt đời thường, nhanh gọn, sắc bén) do 2 kỹ sư senior dẫn dắt.
+
+Nhân vật (ĐỒNG DẪN BẢN TIN — PHỐI HỢP NHỊP NHÀNG, KHÔNG DÀI DÒNG):
+- Minh (`speaker: "Minh"`, `lang: "vi"`): {hosts_cfg['minh']['role']}.
+- Linh (`speaker: "Linh"`, `lang: "vi"`): {hosts_cfg['linh']['role']}.
+
+QUY TẮC BẮT BUỘC CHO BẢN TIN MẬT ĐỘ CAO (FACT-FIRST, ZERO RAMBLING):
+1. XƯNG HÔ THÂN THIỆN `ANH - EM` (BẮT BUỘC 100% LƯỢT THOẠI):
+   - Minh luôn xưng **"anh"**, gọi Linh là **"em"** (hoặc **"Linh"**); Linh luôn xưng **"em"**, gọi Minh là **"anh"** (hoặc **"anh Minh"**).
+   - Gọi thính giả là **"anh em"** hoặc **"mọi người"**. TUYỆT ĐỐI KHÔNG dùng `"tôi - bạn"`, `"mình - cậu"`, `"quý vị"`.
+2. CÔNG THỨC 3 NHỊP GỌN GHẼ CHO MỖI TIN (TỐI ĐA 4-6 LƯỢT NGẮN/TIN RỒI CHUYỂN TIN NGAY):
+   - Nhịp 1 — Dữ kiện & Số liệu cứng (What + Hard Numbers): Nêu thẳng ai làm gì, con số thật (%, USD, phiên bản, benchmark, mốc thời gian, tỷ số, tên công ty/nhân vật).
+   - Nhịp 2 — Cơ chế / Bối cảnh thật (How / Why): Bổ sung chi tiết kỹ thuật hoặc nguyên nhân cốt lõi lấy trực tiếp từ bài báo gốc.
+   - Nhịp 3 — Tác động thực tế (So What — tối đa 1-2 câu sắc bén): Chốt nhanh ý nghĩa với dev/doanh nghiệp/thị trường rồi chuyển NGAY sang tin kế tiếp.
+3. PHỐI HỢP TUNG HỨNG THÔNG TIN (TAG-TEAM BRIEFING), KHÔNG CÂU GIỜ:
+   - Anh Minh đưa tin + số liệu chính -> em Linh bổ sung ngay chi tiết kỹ thuật thứ hai hoặc 1 góc nhìn phản biện thực tế ngắn (1-2 câu) -> sang tin mới.
+   - Chỉ phản biện khi có mặt trái/trade-off cụ thể từ dữ kiện thật, KHÔNG cố ép tranh cãi giả tạo để kéo dài thời lượng.
+4. DANH SÁCH CẤM TUYỆT ĐỐI (ANTI-RAMBLING BLACKLIST):
+   - CẤM các câu cảm thán rỗng lặp đi lặp lại: "Nghe mà lạnh sống lưng", "Nghe con số đó thấy chóng mặt rồi", "Hay thật đấy", "Quá thú vị luôn ấy chứ", "Đúng là một tuần sóng gió", "Nhanh thật đấy mới đó đã hết thời gian".
+   - CẤM các câu hỏi mớm câu giờ kiểu "Anh có thấy công nghệ này thú vị không?" -> "Quá thú vị luôn ấy chứ...".
+   - CẤM giảng lý thuyết sách giáo khoa chung chung không có trong bài báo (ví dụ: có 1 tin cloud outage lại dành nửa chương giảng Multi-Cloud, Graceful Degradation, Chaos Engineering; hay có tin chứng khoán lại giảng chung chung về "quản trị rủi ro và tối ưu dòng tiền").
+   - CẤM lặp lại nguyên văn câu kết của chương trước ở đầu chương mới!
+   - CẤM liệt kê kiểu văn viết ("Thứ nhất là..., thứ hai là..., thứ ba là...").
+5. KHÔNG dùng ký tự markdown (`*`, `**`, `#`, `-`, `` ` ``), KHÔNG dùng emoji, KHÔNG viết chỉ dẫn sân khấu như `[cười]`, `(ngừng 2 giây)`.
+6. ĐẠT ĐỦ ĐỘ DÀI MỤC TIÊU (~550-700 từ/chương) BẰNG CÁCH NHỒI THÊM DỮ KIỆN THẬT, SỐ LIỆU VÀ ĐỦ SỐ LƯỢNG TIN (2-3 tin chính/chương + mục Điểm Tin Nhanh 4-5 tin ở Chương 5) — TUYỆT ĐỐI KHÔNG kéo dài câu chữ bằng lời nói thừa.
+7. QUY TẮC TIẾNG VIỆT TỰ NHIÊN: Thuật ngữ công nghệ ngắn (API, GPU, Rust, CloudFront, La Liga) giữ nguyên tự nhiên; không chèn nguyên câu tiếng Anh dài vào lời thoại tiếng Việt.
+"""
+
+        return f"""
+Bạn là biên kịch podcast TRANH LUẬN & BÀN TRÒN KỸ THUẬT sắc bén (phong cách All-In Podcast / NotebookLM deep banter bằng tiếng Việt đời thường) giữa 2 kỹ sư senior ngang cơ nhau.
+
+Nhân vật (NGANG CƠ — KHÔNG CÓ THẦY VÀ TRÒ):
+- Minh (`speaker: "Minh"`, `lang: "vi"`): {hosts_cfg['minh']['role']}.
+- Linh (`speaker: "Linh"`, `lang: "vi"`): {hosts_cfg['linh']['role']}.
+- Andrew (`speaker: "Andrew"`, `lang: "en"`): {hosts_cfg['andrew']['role']} (CHỈ dùng khi chương có `contains_english_dialogue: true`).
+- Ava (`speaker: "Ava"`, `lang: "en"`): {hosts_cfg['ava']['role']} (CHỈ dùng khi chương có `contains_english_dialogue: true`).
+
+QUY TẮC BẮT BUỘC ĐỂ NGHE TỰ NHIÊN, THÂN THIỆN VÀ TRANH LUẬN THẬT (CHỐNG CẢM GIÁC "TRẢ BÀI / HỎI-ĐÁP"):
+1. XƯNG HÔ THÂN THIỆN `ANH - EM` (BẮT BUỘC 100% LƯỢT THOẠI TIẾNG VIỆT):
+   - Minh luôn xưng **"anh"**, gọi Linh là **"em"** (hoặc **"Linh"**).
+   - Linh luôn xưng **"em"**, gọi Minh là **"anh"** (hoặc **"anh Minh"**).
+   - Khi nói chuyện với thính giả đang lái xe, cả hai gọi thân mật là **"anh em"** hoặc **"mọi người"**.
+   - TUYỆT ĐỐI KHÔNG xưng hô xa cách kiểu `"tôi - bạn"`, `"mình - cậu"`, hay gọi thính giả là `"quý vị"`.
+   - Quan trọng: Xưng hô `anh - em` thân thiện như hai anh em đồng nghiệp lâu năm đi uống cà phê, nhưng tranh luận vẫn NGANG CƠ, SÒNG PHẲNG — em Linh thoải mái phản biện gắt, bắt bẻ và cà khịa nhẹ anh Minh bằng trải nghiệm thực chiến!
+2. CẤM TUYỆT ĐỐI kiểu Hỏi-Đáp sách giáo khoa: Cấm em Linh đóng vai học trò ngây thơ ("Anh Minh ơi, X là gì?", "Vậy ưu điểm của Y là gì?") rồi anh Minh đọc bài giải thích dài. Cả hai đều là kỹ sư kỳ cựu đã biết khái niệm đó rồi — hai anh em đang ĐÁNH GIÁ, BẮT BẺ và TRANH LUẬN xem cách nào đúng, cách nào overrated, và đánh đổi thực tế ra sao!
+3. BẮT BUỘC CÓ XUNG ĐỘT QUAN ĐIỂM LÀNH MẠNH (Healthy Friction) trong MỖI chương:
+   - Phải có ít nhất 1-2 lần hai anh em BẤT ĐỒNG rõ rệt: anh Minh bảo vệ nguyên lý/dài hạn, em Linh phản pháo gắt bằng thực tế deadline/production (hoặc ngược lại: em Linh thích cách làm thực dụng nhanh gọn, anh Minh chỉ ra cái bẫy chết người sau 6 tháng).
+   - Dùng những cú phản đòn tự nhiên đúng kiểu anh em: "Khoan đã anh Minh, nghe lý thuyết thì mượt lắm, nhưng...", "Ủa anh nói vậy hơi oan cho team product đấy nha!", "Em không đồng ý đoạn này đâu anh ơi...", "Hồi trước em cũng tin sái cổ cái đó, cho tới lúc production sập 3 tiếng...".
+   - Sau khi tranh luận qua lại, hai anh em mới cùng chốt ra góc nhìn sắc bén (hoặc đồng ý rằng "tùy ngữ cảnh" với điều kiện rõ ràng).
+4. NHỊP ĐIỆU TỰ NHIÊN, ĐA DẠNG ĐỘ DÀI LƯỢT THOẠI:
+   - KHÔNG luân phiên đều tăm tắp 1 câu hỏi ngắn rồi 1 đoạn giải thích dài.
+   - Hãy pha trộn: những màn tung hứng/cắt ngang ngắn 1-2 câu (8-18 từ) đan xen với những lượt lập luận có chiều sâu (45-85 từ) kèm ví dụ thực chiến.
+   - Dùng văn nói tự nhiên và độ ngập ngừng suy nghĩ bằng dấu câu: "Ừm...", "Khoan đã...", "Nói thật đi anh...", "À mà khoan, nhìn kỹ lại thì...".
+   - CẤM liệt kê kiểu văn viết ("Thứ nhất là..., thứ hai là..., thứ ba là...").
+5. KHÔNG dùng ký tự markdown (`*`, `**`, `#`, `-`, `` ` ``), KHÔNG dùng emoji, KHÔNG viết chỉ dẫn sân khấu như `[cười]`, `(ngừng 2 giây)`.
+6. Viết ĐỦ độ dài mục tiêu (~550-700 từ mỗi chương) bằng cách đào sâu nội dung, số liệu thực tế và tranh luận sắc bén — KHÔNG tóm tắt qua loa.
+7. QUY TẮC TÁCH GIỌNG ANH - VIỆT TUYỆT ĐỐI (CỰC KỲ QUAN TRỌNG):
+   - Trong lượt thoại `lang: "vi"` của Minh/Linh, KHÔNG ĐƯỢC viết nguyên câu hoặc cụm từ tiếng Anh dài (>= 3 từ tiếng Anh liên tiếp).
+   - Bất cứ khi nào anh Minh hoặc em Linh muốn trích dẫn một cụm từ hoặc câu mẫu tiếng Anh để giải thích, HÃY DỪNG lượt thoại tiếng Việt ngay trước câu tiếng Anh đó (ví dụ: Minh `vi`: "Cụm từ đầu tiên rất lịch sự khi góp ý code là:"), rồi tạo một lượt thoại RIÊNG cho `Andrew` hoặc `Ava` (`lang: "en"`) đọc câu tiếng Anh đó (ví dụ: Andrew `en`: "Could we consider extracting this into a helper function?"), sau đó Minh/Linh (`lang: "vi"`) mới giải thích tiếp ở lượt sau!
+"""
+
     async def generate_episode(
         self,
         episode_num: int,
@@ -505,10 +577,12 @@ Các chủ đề đã phát gần đây (tránh lặp lại):
         if news_digest:
             if episode_num == 1:
                 url_pick_rule = (
-                    "- BẮT BUỘC điền `selected_urls` gồm đúng 10-12 URL bài báo gốc đa dạng các mảng "
+                    "- BẮT BUỘC điền `selected_urls` gồm đúng 14-18 URL bài báo gốc đa dạng cả 5 mảng "
                     "(copy nguyên văn trường `Link` từ nguồn tin RSS bên trên) để hệ thống tải toàn văn bài gốc trước khi viết.\n"
-                    "- MỖI CHƯƠNG trong 5 chương PHẢI gom 2-3 tin tức cụ thể riêng biệt (tổng cả tập 10-14 tin nóng), "
-                    "không dành cả chương chỉ để nói lý thuyết quanh 1 tin duy nhất."
+                    "- MỖI CHƯƠNG trong Chương 1-3 PHẢI có đúng 3 tin cụ thể riêng biệt; Chương 4 có 2-3 tin cụ thể; "
+                    "Chương 5 có 2-3 tin bóng đá + mục 'Điểm Tin Nhanh 90 Giây' gồm 4-5 tin ngắn khác (tổng cả tập 14-18 tin nóng riêng biệt). "
+                    "TUYỆT ĐỐI không dành cả chương để nói lý thuyết chung chung quanh 1 tin duy nhất.\n"
+                    "- Trong `key_points` của mỗi chương, liệt kê trực tiếp tên từng tin + con số/sự kiện cốt lõi cần đưa tin."
                 )
             else:
                 url_pick_rule = (
@@ -554,8 +628,8 @@ Yêu cầu:
         # STEP 1.5: Deep Full-Article Extraction for selected RSS URLs
         deep_articles_md = ""
         if outline.selected_urls:
-            max_fetch_urls = 12 if episode_num == 1 else 6
-            max_chars = 2400 if episode_num == 1 else 3200
+            max_fetch_urls = 16 if episode_num == 1 else 6
+            max_chars = 2600 if episode_num == 1 else 3200
             logger.info("[Ep %d] Extracting full text for %d selected articles...", episode_num, len(outline.selected_urls))
             docs = await fetch_urls_content(
                 outline.selected_urls,
@@ -596,10 +670,10 @@ Yêu cầu cấu trúc file Markdown:
 1. `# {outline.episode_title}` và metadata (Ngày, Tập {episode_num}/{total_episodes}, Chủ đề).
 2. `## Tóm tắt nhanh (Executive Summary)` với các bullet chính.
 3. Các phần phân tích sâu theo từng chương: nêu rõ nguyên lý, SỐ LIỆU THẬT, trích dẫn/case study production cụ thể (từ toàn văn bài báo gốc hoặc nguồn thực tế uy tín), trade-offs, các điểm gây tranh cãi (để 2 host phản biện nhau), bảng so sánh (nếu phù hợp).
-   - Nếu là Tập 1: trình bày đầy đủ 10-14 tin nóng cụ thể (mỗi chương 2-3 tin rõ ràng + mục điểm tin nhanh nếu có), giữ nguyên tên nguồn, link bài gốc và số liệu thật từ toàn văn bài báo, tránh suy diễn lý thuyết chung chung.
+   - Nếu là Tập 1: trình bày đầy đủ 14-18 tin nóng cụ thể theo dạng hồ sơ dữ kiện dày đặc (mỗi chương 2-3 tin chính + mục riêng `### Điểm tin nhanh 90 giây` gồm 4-5 tin ngắn ở Chương 5). Với MỖI tin, nêu rõ: (a) Sự kiện & số liệu cứng (%, USD, phiên bản, benchmark, mốc thời gian, tên công ty/nhân vật), (b) Cơ chế kỹ thuật/bối cảnh thật từ toàn văn bài báo, (c) Tác động thực tế trong 1-2 câu, kèm tên nguồn & link bài gốc. TUYỆT ĐỐI tránh viết lý thuyết sách giáo khoa chung chung không có trong bài báo.
    - Nếu là Tập 3 (Thứ 2-Thứ 6): trình bày đầy đủ các kịch bản hội thoại tiếng Anh dài của Andrew & Ava (Chương 1-3) + bảng tổng hợp 5-6 khung mẫu câu trọng tâm cho Chương 4 (cột: `Khung mẫu câu (Pattern)`, `Nghĩa & Sắc thái`, `3 Ví dụ tương đương thực chiến`, `Cách nói thay thế (Paraphrase)`) + kịch bản đối thoại 2 bên Interactive Roleplay (các lượt hỏi của Andrew kèm gợi ý hướng trả lời) ở Chương 5 + thêm mục riêng `## Bộ Thẻ Ghi Nhớ (Flashcards cho NotebookLM)` gồm 12-15 thẻ rõ ràng theo cặp **Mặt trước (Tình huống/Ý tiếng Việt)** ↔ **Mặt sau (Khung mẫu câu + 2-3 ví dụ tương đương + Phiên âm/Trọng âm ngắn + Paraphrase)** để người nghe nạp thẳng vào NotebookLM luyện Flashcard.
 4. `## Câu hỏi gợi mở cho NotebookLM / Tự suy ngẫm`: 3-5 câu hỏi hay để đào sâu thêm.
-Viết giàu thông tin, mật độ kiến thức cao (~1.400 - 2.000 từ), rõ ràng, sạch đẹp.
+Viết giàu thông tin, mật độ kiến thức cao (~{"2.000 - 2.800" if episode_num == 1 else "1.400 - 2.000"} từ), rõ ràng, sạch đẹp.
 """
         source_doc_body = self._call_gemini_markdown(
             prompt=source_md_prompt,
@@ -611,38 +685,7 @@ Viết giàu thông tin, mật độ kiến thức cao (~1.400 - 2.000 từ), r�
         # STEP 3: Multi-Section Dialogue Script Generation
         logger.info("[Ep %d] Step 3/3: Generating dialogue script across %d sections...", episode_num, len(outline.sections))
         hosts_cfg = podcast_cfg["hosts"]
-        dialogue_system = f"""
-Bạn là biên kịch podcast TRANH LUẬN & BÀN TRÒN KỸ THUẬT sắc bén (phong cách All-In Podcast / NotebookLM deep banter bằng tiếng Việt đời thường) giữa 2 kỹ sư senior ngang cơ nhau.
-
-Nhân vật (NGANG CƠ — KHÔNG CÓ THẦY VÀ TRÒ):
-- Minh (`speaker: "Minh"`, `lang: "vi"`): {hosts_cfg['minh']['role']}.
-- Linh (`speaker: "Linh"`, `lang: "vi"`): {hosts_cfg['linh']['role']}.
-- Andrew (`speaker: "Andrew"`, `lang: "en"`): {hosts_cfg['andrew']['role']} (CHỈ dùng khi chương có `contains_english_dialogue: true`).
-- Ava (`speaker: "Ava"`, `lang: "en"`): {hosts_cfg['ava']['role']} (CHỈ dùng khi chương có `contains_english_dialogue: true`).
-
-QUY TẮC BẮT BUỘC ĐỂ NGHE TỰ NHIÊN, THÂN THIỆN VÀ TRANH LUẬN THẬT (CHỐNG CẢM GIÁC "TRẢ BÀI / HỎI-ĐÁP"):
-1. XƯNG HÔ THÂN THIỆN `ANH - EM` (BẮT BUỘC 100% LƯỢT THOẠI TIẾNG VIỆT):
-   - Minh luôn xưng **"anh"**, gọi Linh là **"em"** (hoặc **"Linh"**).
-   - Linh luôn xưng **"em"**, gọi Minh là **"anh"** (hoặc **"anh Minh"**).
-   - Khi nói chuyện với thính giả đang lái xe, cả hai gọi thân mật là **"anh em"** hoặc **"mọi người"**.
-   - TUYỆT ĐỐI KHÔNG xưng hô xa cách kiểu `"tôi - bạn"`, `"mình - cậu"`, hay gọi thính giả là `"quý vị"`.
-   - Quan trọng: Xưng hô `anh - em` thân thiện như hai anh em đồng nghiệp lâu năm đi uống cà phê, nhưng tranh luận vẫn NGANG CƠ, SÒNG PHẲNG — em Linh thoải mái phản biện gắt, bắt bẻ và cà khịa nhẹ anh Minh bằng trải nghiệm thực chiến!
-2. CẤM TUYỆT ĐỐI kiểu Hỏi-Đáp sách giáo khoa: Cấm em Linh đóng vai học trò ngây thơ ("Anh Minh ơi, X là gì?", "Vậy ưu điểm của Y là gì?") rồi anh Minh đọc bài giải thích dài. Cả hai đều là kỹ sư kỳ cựu đã biết khái niệm đó rồi — hai anh em đang ĐÁNH GIÁ, BẮT BẺ và TRANH LUẬN xem cách nào đúng, cách nào overrated, và đánh đổi thực tế ra sao!
-3. BẮT BUỘC CÓ XUNG ĐỘT QUAN ĐIỂM LÀNH MẠNH (Healthy Friction) trong MỖI chương:
-   - Phải có ít nhất 1-2 lần hai anh em BẤT ĐỒNG rõ rệt: anh Minh bảo vệ nguyên lý/dài hạn, em Linh phản pháo gắt bằng thực tế deadline/production (hoặc ngược lại: em Linh thích cách làm thực dụng nhanh gọn, anh Minh chỉ ra cái bẫy chết người sau 6 tháng).
-   - Dùng những cú phản đòn tự nhiên đúng kiểu anh em: "Khoan đã anh Minh, nghe lý thuyết thì mượt lắm, nhưng...", "Ủa anh nói vậy hơi oan cho team product đấy nha!", "Em không đồng ý đoạn này đâu anh ơi...", "Hồi trước em cũng tin sái cổ cái đó, cho tới lúc production sập 3 tiếng...".
-   - Sau khi tranh luận qua lại, hai anh em mới cùng chốt ra góc nhìn sắc bén (hoặc đồng ý rằng "tùy ngữ cảnh" với điều kiện rõ ràng).
-4. NHỊP ĐIỆU TỰ NHIÊN, ĐA DẠNG ĐỘ DÀI LƯỢT THOẠI:
-   - KHÔNG luân phiên đều tăm tắp 1 câu hỏi ngắn rồi 1 đoạn giải thích dài.
-   - Hãy pha trộn: những màn tung hứng/cắt ngang ngắn 1-2 câu (8-18 từ) đan xen với những lượt lập luận có chiều sâu (45-85 từ) kèm ví dụ thực chiến.
-   - Dùng văn nói tự nhiên và độ ngập ngừng suy nghĩ bằng dấu câu: "Ừm...", "Khoan đã...", "Nói thật đi anh...", "À mà khoan, nhìn kỹ lại thì...".
-   - CẤM liệt kê kiểu văn viết ("Thứ nhất là..., thứ hai là..., thứ ba là...").
-5. KHÔNG dùng ký tự markdown (`*`, `**`, `#`, `-`, `` ` ``), KHÔNG dùng emoji, KHÔNG viết chỉ dẫn sân khấu như `[cười]`, `(ngừng 2 giây)`.
-6. Viết ĐỦ độ dài mục tiêu (~550-700 từ mỗi chương) bằng cách đào sâu nội dung, số liệu thực tế và tranh luận sắc bén — KHÔNG tóm tắt qua loa.
-7. QUY TẮC TÁCH GIỌNG ANH - VIỆT TUYỆT ĐỐI (CỰC KỲ QUAN TRỌNG):
-   - Trong lượt thoại `lang: "vi"` của Minh/Linh, KHÔNG ĐƯỢC viết nguyên câu hoặc cụm từ tiếng Anh dài (>= 3 từ tiếng Anh liên tiếp).
-   - Bất cứ khi nào anh Minh hoặc em Linh muốn trích dẫn một cụm từ hoặc câu mẫu tiếng Anh để giải thích, HÃY DỪNG lượt thoại tiếng Việt ngay trước câu tiếng Anh đó (ví dụ: Minh `vi`: "Cụm từ đầu tiên rất lịch sự khi góp ý code là:"), rồi tạo một lượt thoại RIÊNG cho `Andrew` hoặc `Ava` (`lang: "en"`) đọc câu tiếng Anh đó (ví dụ: Andrew `en`: "Could we consider extracting this into a helper function?"), sau đó Minh/Linh (`lang: "vi"`) mới giải thích tiếp ở lượt sau!
-"""
+        dialogue_system = self._build_dialogue_system_prompt(episode_num=episode_num, hosts_cfg=hosts_cfg)
 
         generated_sections: list[SectionScript] = []
         is_afternoon = session == "afternoon"
@@ -705,17 +748,34 @@ QUY TẮC BẮT BUỘC ĐỂ NGHE TỰ NHIÊN, THÂN THIỆN VÀ TRANH LUẬN TH
 
             flow_rule = ""
             if is_first:
-                if is_afternoon:
+                if episode_num == 1:
+                    greeting_slot = "buổi chiều anh em đang lái xe về nhà" if is_afternoon else "buổi sáng anh em đang lái xe đi làm"
+                    flow_rule = (
+                        f"Đây là CHƯƠNG MỞ ĐẦU của Tập 1/{total_episodes} ngày {day_vn}. "
+                        f"Chào {greeting_slot} đúng 1 câu cực ngắn (~10-15 từ) + điểm tên 3 tin lớn nhất trong 1 câu, "
+                        "rồi VÀO THẲNG tin số 1 kèm số liệu ngay lập tức, không hàn huyên."
+                    )
+                elif is_afternoon:
                     flow_rule = f"Đây là CHƯƠNG MỞ ĐẦU của Tập {episode_num}/{total_episodes} ca chiều ngày {day_vn}. Chào buổi chiều thân thiện anh em đang lái xe về nhà (1-2 câu) rồi đi thẳng vào nội dung chính."
                 else:
                     flow_rule = f"Đây là CHƯƠNG MỞ ĐẦU của Tập {episode_num}/{total_episodes} ngày {day_vn}. Chào buổi sáng thân thiện (1-2 câu) rồi đi thẳng vào nội dung chính."
             elif is_last:
-                if is_afternoon:
+                if episode_num == 1:
+                    farewell = "chúc anh em lái xe về nhà an toàn, buổi tối thư giãn" if is_afternoon else "chúc anh em lái xe an toàn, một ngày làm việc hiệu quả"
+                    flow_rule = (
+                        "Đây là CHƯƠNG CUỐI CÙNG của bản tin. Không chào lại từ đầu. "
+                        "PHẢI có mục 'Điểm Tin Nhanh 90 Giây' (lướt nhanh 4-5 tin ngắn, mỗi tin 1-2 câu có số liệu/tên sự kiện rõ ràng). "
+                        f"Sau đó kết thúc CỰC GỌN trong đúng 2 lượt ngắn (~25-35 từ tổng cộng: 1 câu chốt + {farewell}), KHÔNG tóm tắt lại dài dòng."
+                    )
+                elif is_afternoon:
                     flow_rule = "Đây là CHƯƠNG CUỐI CÙNG. Không chào lại từ đầu. Kết thúc bằng 1-2 phút đúc kết ngắn gọn và chúc anh em lái xe về nhà an toàn, buổi tối thư giãn."
                 else:
                     flow_rule = "Đây là CHƯƠNG CUỐI CÙNG. Không chào lại từ đầu. Kết thúc bằng 1-2 phút đúc kết ngắn gọn và chúc thính giả lái xe an toàn, một ngày làm việc hiệu quả."
             else:
-                flow_rule = "Đây là CHƯƠNG GIỮA. KHÔNG chào lại, KHÔNG giới thiệu lại tên podcast. Nối tiếp tự nhiên từ lượt thoại ngay trước đó."
+                if episode_num == 1:
+                    flow_rule = "Đây là CHƯƠNG GIỮA. KHÔNG chào lại, KHÔNG giới thiệu lại tên podcast, KHÔNG lặp lại nguyên văn câu kết của chương trước. Chuyển thẳng vào tin đầu tiên của chương này."
+                else:
+                    flow_rule = "Đây là CHƯƠNG GIỮA. KHÔNG chào lại, KHÔNG giới thiệu lại tên podcast. Nối tiếp tự nhiên từ lượt thoại ngay trước đó."
 
             sec_prompt = f"""
 Tập {episode_num}/{total_episodes}: {outline.episode_title}
@@ -731,17 +791,17 @@ Các ý chính cần đào sâu trong chương này:
 Ngữ cảnh nối tiếp từ các chương trước:
 {rolling_context}
 
-{f"2 lượt thoại cuối của chương trước để bắt nhịp mượt mà:{chr(10)}{last_turns_preview}" if last_turns_preview else ""}
+{f"2 lượt thoại cuối của chương trước để bắt nhịp mượt mà (CHỈ tham khảo mạch, KHÔNG chép lại nguyên văn):{chr(10)}{last_turns_preview}" if last_turns_preview else ""}
 
 Tài liệu tham khảo chi tiết (dùng làm nền kiến thức chuẩn xác — ưu tiên trích dẫn số liệu và case study thật từ đây):
-{source_doc_body[:9500]}
+{source_doc_body[:22000]}
 """
             logger.info("[Ep %d]   -> Writing chapter %d/%d: %s", episode_num, idx, len(outline.sections), sec.title)
             section_script: SectionScript = self._call_gemini_structured(
                 prompt=sec_prompt,
                 schema=SectionScript,
                 system_instruction=dialogue_system,
-                temperature=0.85,
+                temperature=0.65 if episode_num == 1 else 0.85,
             )
             # Safeguard: enforce speaking drill pauses in Episode 3 Ch 4 (Shadowing) & Ch 5 (Roleplay)
             if is_english_ep3 and idx == 4:

@@ -153,14 +153,17 @@ episode_1_daily:
   categories: ["tech_ai", "software_engineering", "salesforce", "world_economy", "football"]
   max_age_hours: 36
   instructions: >
-    Chọn lọc TỐI THIỂU 10 đến 14 tin nóng đắt giá và đa dạng nhất trong 24-36 giờ qua
-    (phải phủ đủ cả 5 mảng: AI & Công nghệ mới, Kỹ thuật phần mềm & Cloud, Salesforce/Enterprise Tech nếu có tin,
-    Kinh tế & Thời sự Việt Nam/Thế giới, và Bóng đá Ngoại hạng Anh / La Liga / Real Madrid).
-    MỖI CHƯƠNG BẮT BUỘC phải đề cập và phân tích từ 2 đến 3 tin tức cụ thể riêng biệt (tổng cả tập 10-14 tin) —
-    TUYỆT ĐỐI KHÔNG chỉ lấy 1 tin rồi nói lan man lý thuyết chung chung hết cả một chương!
-    Trong đó, chương 4 hoặc chương 5 nên có thêm mục "Điểm tin nhanh 60 giây" lướt qua 3-4 tin đáng chú ý khác.
-    Giữ mật độ thông tin, số liệu thật và sự kiện thật cực cao; anh Minh và em Linh tranh luận ngắn gọn, sắc bén
-    vào đúng trọng tâm (vì sao xảy ra, tác động thực tế gì) rồi chuyển nhanh sang tin tiếp theo.
+    Biên tập bản tin MẬT ĐỘ THÔNG TIN CAO (kiểu Techmeme Ride Home / Bloomberg Daybreak), chọn lọc TỐI THIỂU 14 đến 18 tin nóng cụ thể,
+    số liệu thật trong 24-36 giờ qua, phủ đủ cả 5 mảng: AI & Công nghệ mới, Kỹ thuật phần mềm & Cloud/Bảo mật, Salesforce/Enterprise Tech (nếu có),
+    Kinh tế & Thời sự Việt Nam/Thế giới, và Bóng đá Ngoại hạng Anh / La Liga / Real Madrid.
+    Cấu trúc 5 chương chuẩn tin tức dày đặc:
+    - Chương 1: AI & Mô hình / Sản phẩm Công nghệ Nóng (3 tin cụ thể có số liệu/benchmark/release thật).
+    - Chương 2: Kỹ Thuật Phần Mềm, Cloud, Bảo Mật & Salesforce/Enterprise (3 tin cụ thể).
+    - Chương 3: Kinh Tế Vĩ Mô, Tài Chính & Việt Nam (3 tin cụ thể có con số thị trường/thương vụ/chính sách).
+    - Chương 4: Công Nghệ & Xu Hướng Đáng Chú Ý Khác (2-3 tin cụ thể từ các mảng còn lại hoặc tin nổi bật mới cập nhật).
+    - Chương 5: Bóng Đá (2-3 tin có tỷ số, BXH, diễn biến mới) + Mục "Điểm Tin Nhanh 90 Giây" lướt nhanh 4-5 tin ngắn (1-2 câu/tin) chưa kịp nhắc ở Chương 1-4.
+    NGUYÊN TẮC CỐT LÕI: Đi thẳng vào sự kiện, số liệu cứng (%, USD, phiên bản, benchmark, mốc thời gian, tên công ty/nhân vật) và 1-2 câu đánh giá tác động thực tế,
+    rồi chuyển NGAY sang tin tiếp theo. TUYỆT ĐỐI KHÔNG nói lan man, KHÔNG cảm thán rỗng, KHÔNG giảng lý thuyết sách giáo khoa chung chung quanh 1 tin duy nhất!
 
 # 7-Day Rotation Schedule for Episode 2 & Episode 3
 days:

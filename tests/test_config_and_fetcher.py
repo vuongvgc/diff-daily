@@ -179,5 +179,26 @@ def test_history_keeps_morning_and_afternoon_sessions_distinct(tmp_path: Path) -
     assert _resolve_session("auto", datetime(2026, 12, 15, 16, 17)) == "afternoon"
 
 
+def test_episode_1_high_density_newsroom_prompt_and_config() -> None:
+    from src.scriptwriter import ScriptWriter
+
+    cfg = load_schedule_config()
+    ep1_instructions = cfg["episode_1_daily"]["instructions"]
+    assert "14 đến 18" in ep1_instructions
+    assert "Điểm Tin Nhanh 90 Giây" in ep1_instructions
+
+    hosts_cfg = cfg["podcast"]["hosts"]
+    ep1_prompt = ScriptWriter._build_dialogue_system_prompt(1, hosts_cfg)
+    ep2_prompt = ScriptWriter._build_dialogue_system_prompt(2, hosts_cfg)
+
+    assert "ANTI-RAMBLING BLACKLIST" in ep1_prompt
+    assert "TAG-TEAM BRIEFING" in ep1_prompt
+    assert "Healthy Friction" not in ep1_prompt
+
+    assert "Healthy Friction" in ep2_prompt
+    assert "ANTI-RAMBLING BLACKLIST" not in ep2_prompt
+
+
+
 
 

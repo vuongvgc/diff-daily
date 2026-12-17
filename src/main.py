@@ -120,7 +120,7 @@ async def run_generate(
                 categories=ep1_cfg["categories"],
                 max_age_hours=int(ep1_cfg.get("max_age_hours", 36)),
             )
-            news_digest = format_news_digest(items, max_items_per_cat=18)
+            news_digest = format_news_digest(items, max_items_per_cat=20)
 
         elif ep_num == 2:
             if queued_item:
