@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-17 09:59 ICT",
+  "generated_at": "2026-12-17 17:01 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -14,7 +14,7 @@ window.__DASHBOARD_DATA__ = {
     "ep3_total": 20,
     "ep3_percent": 40,
     "queue_count": 0,
-    "episodes_generated": 22,
+    "episodes_generated": 23,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -1518,6 +1518,14 @@ window.__DASHBOARD_DATA__ = {
       "day_name": "Thursday",
       "title": "Cron-Cast Morning - Tập 1: AI Đột Phá Bảo Mật, Làn Sóng Enterprise Agent & Địa Chính Trị Công Nghệ 2026",
       "topic": "Bản tin tổng hợp nóng hổi 24h: AI Cybersecurity (Google Titanium), Enterprise Agent Platforms (Salesforce & GitHub), Cloudflare Radar, và Biến động Kinh tế - Thể thao toàn cầu"
+    },
+    {
+      "date": "2026-12-17",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Thursday",
+      "title": "Cron-Cast Morning: Tin Nóng 24h & Nhịp Đập Công Nghệ (17/12/2026)",
+      "topic": "Bản tin tổng hợp tin nóng công nghệ, kinh tế vĩ mô, doanh nghiệp và thể thao toàn cầu ngày 17/12/2026"
     },
     {
       "date": "2026-12-16",
