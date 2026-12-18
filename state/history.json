@@ -209,6 +209,38 @@
       "day_name": "Friday",
       "title": "Tập 4/4: Kiến trúc Memory cho AI Agents – Giải pháp tối ưu Short-term, Episodic & Semantic Memory",
       "topic": "Kiến trúc Memory cho AI Agents: Short-term, Episodic & Semantic Memory mà không làm phình context"
+    },
+    {
+      "date": "2026-12-18",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Friday",
+      "title": "Cron-Cast Morning: Micron Bùng Nổ Doanh Thu AI, Nvidia Thắt Chặt Kiểm Soát Cloud, & Tâm Điểm Thể Thao 20/12/2026",
+      "topic": "Bản tin tổng hợp công nghệ, kinh tế, phần mềm và thể thao ngày 18-20/12/2026 với mật độ thông tin cao"
+    },
+    {
+      "date": "2026-12-18",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Friday",
+      "title": "Salesforce Agentforce Architecture: Atlas Reasoning Engine, Topics, Instructions & Actions",
+      "topic": "Agentforce Architecture: Atlas Reasoning Engine, Topics, Instructions & Actions"
+    },
+    {
+      "date": "2026-12-18",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Friday",
+      "title": "Tập 3: Thương Lượng Deadline Khi Scope Creep — Nghệ Thuật Nói 'Không' Xây Dựng Bằng Lựa Chọn (Option A vs Option B)",
+      "topic": "Negotiating deadlines and managing scope creep using constructive alternatives (Option A vs Option B) for Software and Salesforce Engineers"
+    },
+    {
+      "date": "2026-12-18",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Friday",
+      "title": "Voice AI & Real-time Multimodal: Chinh Phục Độ Trễ Dưới 500ms",
+      "topic": "Voice AI & Real-time Multimodal: Cách hệ thống giọng nói đạt độ trễ dưới 500ms"
     }
   ]
 }

@@ -118,6 +118,20 @@
       "date": "2026-12-18",
       "title": "Viết tin nhắn Slack súc tích, rõ ngữ cảnh (Async Communication)",
       "episode_num": 3
+    },
+    {
+      "lesson_id": "sf-ai-02",
+      "track_id": "sf-ai",
+      "date": "2026-12-18",
+      "title": "Agentforce Architecture: Atlas Reasoning Engine, Topics, Instructions & Actions",
+      "episode_num": 2
+    },
+    {
+      "lesson_id": "eng-fri-02",
+      "track_id": "eng-slack",
+      "date": "2026-12-18",
+      "title": "Thương lượng Deadline khi Product Manager thêm Scope (Scope Creep)",
+      "episode_num": 3
     }
   ]
 }

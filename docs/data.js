@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-18 06:36 ICT",
+  "generated_at": "2026-12-18 22:11 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@ window.__DASHBOARD_DATA__ = {
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 6,
+    "ep2_done": 7,
     "ep2_total": 72,
-    "ep2_percent": 8,
-    "ep3_done": 9,
+    "ep2_percent": 10,
+    "ep3_done": 10,
     "ep3_total": 20,
-    "ep3_percent": 45,
+    "ep3_percent": 50,
     "queue_count": 0,
-    "episodes_generated": 27,
+    "episodes_generated": 31,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -280,14 +280,14 @@ window.__DASHBOARD_DATA__ = {
         "description": "Apex Async Architecture, Agentforce (Atlas Reasoning Engine, Topics, Actions, Trust Layer), Data Cloud RAG và Enterprise CI/CD với Unlocked Packages.",
         "is_weekly_review": false,
         "track_id": "sf-ai",
-        "completed_count": 1,
+        "completed_count": 2,
         "total_count": 12,
         "next_lesson": {
-          "index": 2,
-          "id": "sf-ai-02",
+          "index": 3,
+          "id": "sf-ai-03",
           "level": "L1",
-          "title": "Agentforce Architecture: Atlas Reasoning Engine, Topics, Instructions & Actions",
-          "focus": "Cách Agentforce lập kế hoạch đa bước, gọi Apex/Flow/Prompt Actions và khác biệt so với chatbot kịch bản cũ.",
+          "title": "Einstein Trust Layer: Data Masking, Zero Data Retention & Toxicity Guardrails",
+          "focus": "Kiến trúc bảo mật giúp doanh nghiệp dùng LLM với dữ liệu CRM nhạy cảm mà không lo rò rỉ PII.",
           "status": "next",
           "completed_date": ""
         }
@@ -298,14 +298,14 @@ window.__DASHBOARD_DATA__ = {
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về thương lượng scope/deadline với PM/khách hàng và giải thích vấn đề kỹ thuật dễ hiểu (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-slack",
-        "completed_count": 1,
+        "completed_count": 2,
         "total_count": 4,
         "next_lesson": {
-          "index": 2,
-          "id": "eng-fri-02",
-          "level": "B1",
-          "title": "Thương lượng Deadline khi Product Manager thêm Scope (Scope Creep)",
-          "focus": "Cách nói 'Không' mang tính xây dựng bằng lựa chọn (A hoặc B).",
+          "index": 3,
+          "id": "eng-fri-03",
+          "level": "B2",
+          "title": "Giải thích vấn đề kỹ thuật phức tạp cho Stakeholder không chuyên Tech",
+          "focus": "Dùng phép ẩn dụ (analogy) và quy đổi sang tác động kinh doanh/người dùng.",
           "status": "next",
           "completed_date": ""
         }
@@ -945,15 +945,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 2,
       "track_id": "sf-ai",
       "name": "Salesforce Async, Agentforce AI & Enterprise DevOps",
-      "completed_count": 1,
+      "completed_count": 2,
       "total_count": 12,
-      "percent": 8,
+      "percent": 17,
       "next_lesson": {
-        "index": 2,
-        "id": "sf-ai-02",
+        "index": 3,
+        "id": "sf-ai-03",
         "level": "L1",
-        "title": "Agentforce Architecture: Atlas Reasoning Engine, Topics, Instructions & Actions",
-        "focus": "Cách Agentforce lập kế hoạch đa bước, gọi Apex/Flow/Prompt Actions và khác biệt so với chatbot kịch bản cũ.",
+        "title": "Einstein Trust Layer: Data Masking, Zero Data Retention & Toxicity Guardrails",
+        "focus": "Kiến trúc bảo mật giúp doanh nghiệp dùng LLM với dữ liệu CRM nhạy cảm mà không lo rò rỉ PII.",
         "status": "next",
         "completed_date": ""
       },
@@ -973,8 +973,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "L1",
           "title": "Agentforce Architecture: Atlas Reasoning Engine, Topics, Instructions & Actions",
           "focus": "Cách Agentforce lập kế hoạch đa bước, gọi Apex/Flow/Prompt Actions và khác biệt so với chatbot kịch bản cũ.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-18"
         },
         {
           "index": 3,
@@ -982,7 +982,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "L1",
           "title": "Einstein Trust Layer: Data Masking, Zero Data Retention & Toxicity Guardrails",
           "focus": "Kiến trúc bảo mật giúp doanh nghiệp dùng LLM với dữ liệu CRM nhạy cảm mà không lo rò rỉ PII.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1433,15 +1433,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 3,
       "track_id": "eng-slack",
       "name": "Stakeholder Alignment, Scope Negotiation & Executive Updates",
-      "completed_count": 1,
+      "completed_count": 2,
       "total_count": 4,
-      "percent": 25,
+      "percent": 50,
       "next_lesson": {
-        "index": 2,
-        "id": "eng-fri-02",
-        "level": "B1",
-        "title": "Thương lượng Deadline khi Product Manager thêm Scope (Scope Creep)",
-        "focus": "Cách nói 'Không' mang tính xây dựng bằng lựa chọn (A hoặc B).",
+        "index": 3,
+        "id": "eng-fri-03",
+        "level": "B2",
+        "title": "Giải thích vấn đề kỹ thuật phức tạp cho Stakeholder không chuyên Tech",
+        "focus": "Dùng phép ẩn dụ (analogy) và quy đổi sang tác động kinh doanh/người dùng.",
         "status": "next",
         "completed_date": ""
       },
@@ -1461,8 +1461,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "B1",
           "title": "Thương lượng Deadline khi Product Manager thêm Scope (Scope Creep)",
           "focus": "Cách nói 'Không' mang tính xây dựng bằng lựa chọn (A hoặc B).",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-18"
         },
         {
           "index": 3,
@@ -1470,7 +1470,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "B2",
           "title": "Giải thích vấn đề kỹ thuật phức tạp cho Stakeholder không chuyên Tech",
           "focus": "Dùng phép ẩn dụ (analogy) và quy đổi sang tác động kinh doanh/người dùng.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1497,11 +1497,27 @@ window.__DASHBOARD_DATA__ = {
     },
     {
       "date": "2026-12-18",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Friday",
+      "title": "Voice AI & Real-time Multimodal: Chinh Phục Độ Trễ Dưới 500ms",
+      "topic": "Voice AI & Real-time Multimodal: Cách hệ thống giọng nói đạt độ trễ dưới 500ms"
+    },
+    {
+      "date": "2026-12-18",
       "session": "morning",
       "episode_num": 3,
       "day_name": "Friday",
       "title": "Tập 3: Viết Tin Nhắn Slack Súc Tích & Rõ Ngữ Cảnh (Async Communication)",
       "topic": "Async Communication on Slack: TL;DR, Context, and Clear Ask for Software Engineers"
+    },
+    {
+      "date": "2026-12-18",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Friday",
+      "title": "Tập 3: Thương Lượng Deadline Khi Scope Creep — Nghệ Thuật Nói 'Không' Xây Dựng Bằng Lựa Chọn (Option A vs Option B)",
+      "topic": "Negotiating deadlines and managing scope creep using constructive alternatives (Option A vs Option B) for Software and Salesforce Engineers"
     },
     {
       "date": "2026-12-18",
@@ -1513,11 +1529,27 @@ window.__DASHBOARD_DATA__ = {
     },
     {
       "date": "2026-12-18",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Friday",
+      "title": "Salesforce Agentforce Architecture: Atlas Reasoning Engine, Topics, Instructions & Actions",
+      "topic": "Agentforce Architecture: Atlas Reasoning Engine, Topics, Instructions & Actions"
+    },
+    {
+      "date": "2026-12-18",
       "session": "morning",
       "episode_num": 1,
       "day_name": "Friday",
       "title": "Cron-Cast Morning: Micron Q1 Doanh Thu Tăng 4 Lần, Lutnick Bảo Vệ Jensen Huang Trước Thượng Viện & Netflix Thâu Tóm Bản Quyền World Cup 2030-2034",
       "topic": "Bản tin tổng hợp công nghệ, kinh tế, phần mềm và thể thao ngày 18/12/2026 với mật độ thông tin cao"
+    },
+    {
+      "date": "2026-12-18",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Friday",
+      "title": "Cron-Cast Morning: Micron Bùng Nổ Doanh Thu AI, Nvidia Thắt Chặt Kiểm Soát Cloud, & Tâm Điểm Thể Thao 20/12/2026",
+      "topic": "Bản tin tổng hợp công nghệ, kinh tế, phần mềm và thể thao ngày 18-20/12/2026 với mật độ thông tin cao"
     },
     {
       "date": "2026-12-17",
