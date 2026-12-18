@@ -241,6 +241,38 @@
       "day_name": "Friday",
       "title": "Voice AI & Real-time Multimodal: Chinh Phục Độ Trễ Dưới 500ms",
       "topic": "Voice AI & Real-time Multimodal: Cách hệ thống giọng nói đạt độ trễ dưới 500ms"
+    },
+    {
+      "date": "2026-12-19",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Saturday",
+      "title": "Cron-Cast Morning: OpenAI Đưa Skydive Lên Windows, Anthropic Cán Mốc Vốn Hóa 2.000 Tỷ USD Và Tâm Thế Trụ Hạng Của Man Utd",
+      "topic": "Bản tin công nghệ, kinh tế vĩ mô và bóng đá ngày 20/12/2026 với mật độ thông tin cao và số liệu thực tế."
+    },
+    {
+      "date": "2026-12-19",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Saturday",
+      "title": "Tập 2/4: CTA Scenario — Kiến Trúc Salesforce Multi-Region Bán Lẻ & E-Commerce Tích Hợp ERP + Agentforce",
+      "topic": "CTA Scenario: Thiết kế hệ thống Salesforce Multi-Region cho tập đoàn Bán lẻ & Thương mại điện tử tích hợp ERP + Agentforce"
+    },
+    {
+      "date": "2026-12-19",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Saturday",
+      "title": "Cuối Tuần Thư Giãn: ChatGPT Skydive Trên Windows, Tâm Thế Trụ Hạng Của Man Utd Và Giấc Mơ Bernabeu",
+      "topic": "Tổng hợp công nghệ cuối tuần (ChatGPT Skydive, chống độc quyền acquihires) kết hợp chiến thuật bóng đá (Man Utd dưới thời Pochettino, Real Madrid và câu chuyện Oscar Naasei, Endrick)"
+    },
+    {
+      "date": "2026-12-19",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Saturday",
+      "title": "Bầu Trời 4.0: Giải Mã Bí Mật Vận Hành Hàng Không An Toàn Tuyệt Đối",
+      "topic": "Hạ tầng hàng không & kiểm soát không lưu: Làm sao hàng trăm nghìn chuyến bay mỗi ngày giữ tỷ lệ an toàn cực cao?"
     }
   ]
 }
