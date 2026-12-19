@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-19 06:47 ICT",
+  "generated_at": "2026-12-19 21:26 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -14,7 +14,7 @@ window.__DASHBOARD_DATA__ = {
     "ep3_total": 20,
     "ep3_percent": 50,
     "queue_count": 0,
-    "episodes_generated": 35,
+    "episodes_generated": 39,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -1497,11 +1497,27 @@ window.__DASHBOARD_DATA__ = {
     },
     {
       "date": "2026-12-19",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Saturday",
+      "title": "Âm thanh Hi-Fi và Chống ồn chủ động trong khoang lái ô tô",
+      "topic": "Âm thanh Hi-Fi, chống ồn chủ động (ANC) và cách tai người cảm nhận âm học trong khoang lái ô tô"
+    },
+    {
+      "date": "2026-12-19",
       "session": "morning",
       "episode_num": 3,
       "day_name": "Saturday",
       "title": "Cuối Tuần Thư Giãn: ChatGPT Skydive Trên Windows, Tâm Thế Trụ Hạng Của Man Utd Và Giấc Mơ Bernabeu",
       "topic": "Tổng hợp công nghệ cuối tuần (ChatGPT Skydive, chống độc quyền acquihires) kết hợp chiến thuật bóng đá (Man Utd dưới thời Pochettino, Real Madrid và câu chuyện Oscar Naasei, Endrick)"
+    },
+    {
+      "date": "2026-12-19",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Saturday",
+      "title": "Cuối Tuần Thư Giãn: Sóng Gió Công Nghệ AI, Tương Lai Endrick Tại Real Madrid Và Cảm Hứng Từ Thierry Henry",
+      "topic": "Bão dư luận AI Anthropic, José Mourinho chốt tương lai Endrick tại Real Madrid và góc nhìn đời sống từ Thierry Henry"
     },
     {
       "date": "2026-12-19",
@@ -1513,11 +1529,27 @@ window.__DASHBOARD_DATA__ = {
     },
     {
       "date": "2026-12-19",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Saturday",
+      "title": "CTA Scenario Deep-Dive: Kiến Trúc Financial Services Cloud Cho 100 Triệu Bản Ghi, Real-time CDC & Shield Compliance",
+      "topic": "Giải bài toán CTA Scenario Ngân hàng/Bảo hiểm: Tối ưu LDV 100 triệu bản ghi, Real-time CDC, Shield Encryption và Tích hợp Agentforce Multi-Agent"
+    },
+    {
+      "date": "2026-12-19",
       "session": "morning",
       "episode_num": 1,
       "day_name": "Saturday",
       "title": "Cron-Cast Morning: OpenAI Đưa Skydive Lên Windows, Anthropic Cán Mốc Vốn Hóa 2.000 Tỷ USD Và Tâm Thế Trụ Hạng Của Man Utd",
       "topic": "Bản tin công nghệ, kinh tế vĩ mô và bóng đá ngày 20/12/2026 với mật độ thông tin cao và số liệu thực tế."
+    },
+    {
+      "date": "2026-12-19",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Saturday",
+      "title": "Cron-Cast Morning: Anthropic vượt mốc 2.000 tỷ USD, Cạnh tranh AI & Doanh nghiệp ngày 20/12/2026",
+      "topic": "Bản tin công nghệ, kinh tế vĩ mô và bóng đá ngày 20/12/2026 với mật độ thông tin cao và số liệu thực tế"
     },
     {
       "date": "2026-12-18",

@@ -273,6 +273,38 @@
       "day_name": "Saturday",
       "title": "Bầu Trời 4.0: Giải Mã Bí Mật Vận Hành Hàng Không An Toàn Tuyệt Đối",
       "topic": "Hạ tầng hàng không & kiểm soát không lưu: Làm sao hàng trăm nghìn chuyến bay mỗi ngày giữ tỷ lệ an toàn cực cao?"
+    },
+    {
+      "date": "2026-12-19",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Saturday",
+      "title": "Cron-Cast Morning: Anthropic vượt mốc 2.000 tỷ USD, Cạnh tranh AI & Doanh nghiệp ngày 20/12/2026",
+      "topic": "Bản tin công nghệ, kinh tế vĩ mô và bóng đá ngày 20/12/2026 với mật độ thông tin cao và số liệu thực tế"
+    },
+    {
+      "date": "2026-12-19",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Saturday",
+      "title": "CTA Scenario Deep-Dive: Kiến Trúc Financial Services Cloud Cho 100 Triệu Bản Ghi, Real-time CDC & Shield Compliance",
+      "topic": "Giải bài toán CTA Scenario Ngân hàng/Bảo hiểm: Tối ưu LDV 100 triệu bản ghi, Real-time CDC, Shield Encryption và Tích hợp Agentforce Multi-Agent"
+    },
+    {
+      "date": "2026-12-19",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Saturday",
+      "title": "Cuối Tuần Thư Giãn: Sóng Gió Công Nghệ AI, Tương Lai Endrick Tại Real Madrid Và Cảm Hứng Từ Thierry Henry",
+      "topic": "Bão dư luận AI Anthropic, José Mourinho chốt tương lai Endrick tại Real Madrid và góc nhìn đời sống từ Thierry Henry"
+    },
+    {
+      "date": "2026-12-19",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Saturday",
+      "title": "Âm thanh Hi-Fi và Chống ồn chủ động trong khoang lái ô tô",
+      "topic": "Âm thanh Hi-Fi, chống ồn chủ động (ANC) và cách tai người cảm nhận âm học trong khoang lái ô tô"
     }
   ]
 }
