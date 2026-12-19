@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-19 21:26 ICT",
+  "generated_at": "2026-12-20 06:11 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@ window.__DASHBOARD_DATA__ = {
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 7,
+    "ep2_done": 8,
     "ep2_total": 72,
-    "ep2_percent": 10,
+    "ep2_percent": 11,
     "ep3_done": 10,
     "ep3_total": 20,
     "ep3_percent": 50,
     "queue_count": 0,
-    "episodes_generated": 39,
+    "episodes_generated": 43,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -386,14 +386,14 @@ window.__DASHBOARD_DATA__ = {
         "description": "Cơ khí, ô tô, điện tử hoặc khoa học ứng dụng dưới góc nhìn nguyên lý gốc (First-Principles Thinking).",
         "is_weekly_review": false,
         "track_id": "fp",
-        "completed_count": 0,
+        "completed_count": 1,
         "total_count": 12,
         "next_lesson": {
-          "index": 1,
-          "id": "fp-01",
+          "index": 2,
+          "id": "fp-02",
           "level": "L1",
-          "title": "Hộp số tự động, ly hợp kép (DCT) và hệ truyền động Hybrid/EV dưới góc nhìn kỹ sư",
-          "focus": "Mô-men xoắn, đường cong công suất và tại sao xe điện gần như không cần hộp số nhiều cấp.",
+          "title": "Phanh ABS, cân bằng điện tử ESP và vòng lặp điều khiển thời gian thực (PID Control)",
+          "focus": "Cảm biến tốc độ bánh xe, ma sát trượt vs lăn và cách máy tính trên ô tô phản ứng trong mili-giây.",
           "status": "next",
           "completed_date": ""
         }
@@ -1074,15 +1074,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 2,
       "track_id": "fp",
       "name": "Tư Duy Kỹ Sư & Hệ Thống Mở Rộng (First-Principles)",
-      "completed_count": 0,
+      "completed_count": 1,
       "total_count": 12,
-      "percent": 0,
+      "percent": 8,
       "next_lesson": {
-        "index": 1,
-        "id": "fp-01",
+        "index": 2,
+        "id": "fp-02",
         "level": "L1",
-        "title": "Hộp số tự động, ly hợp kép (DCT) và hệ truyền động Hybrid/EV dưới góc nhìn kỹ sư",
-        "focus": "Mô-men xoắn, đường cong công suất và tại sao xe điện gần như không cần hộp số nhiều cấp.",
+        "title": "Phanh ABS, cân bằng điện tử ESP và vòng lặp điều khiển thời gian thực (PID Control)",
+        "focus": "Cảm biến tốc độ bánh xe, ma sát trượt vs lăn và cách máy tính trên ô tô phản ứng trong mili-giây.",
         "status": "next",
         "completed_date": ""
       },
@@ -1093,8 +1093,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "L1",
           "title": "Hộp số tự động, ly hợp kép (DCT) và hệ truyền động Hybrid/EV dưới góc nhìn kỹ sư",
           "focus": "Mô-men xoắn, đường cong công suất và tại sao xe điện gần như không cần hộp số nhiều cấp.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-20"
         },
         {
           "index": 2,
@@ -1102,7 +1102,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "L1",
           "title": "Phanh ABS, cân bằng điện tử ESP và vòng lặp điều khiển thời gian thực (PID Control)",
           "focus": "Cảm biến tốc độ bánh xe, ma sát trượt vs lăn và cách máy tính trên ô tô phản ứng trong mili-giây.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1487,6 +1487,38 @@ window.__DASHBOARD_DATA__ = {
   ],
   "topic_queue": [],
   "history": [
+    {
+      "date": "2026-12-20",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Sunday",
+      "title": "Tập 4: Chống Burnout cho dân IT - Nghệ thuật nghỉ ngơi sâu và nạp năng lượng bền bỉ",
+      "topic": "Chống Burnout cho dân IT: Nghệ thuật nghỉ ngơi sâu, giữ năng lượng bền bỉ và cân bằng gia đình - sự nghiệp"
+    },
+    {
+      "date": "2026-12-20",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Sunday",
+      "title": "Chủ Nhật Thư Giãn: Khi AI Thử Thách Sinh Học, Ngoại Hạng Anh Nóng Bỏng Và Tư Duy Tối Giản",
+      "topic": "Cuối tuần thư giãn kết hợp công nghệ AI, chiến thuật Ngoại hạng Anh và bài học đời sống"
+    },
+    {
+      "date": "2026-12-20",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Sunday",
+      "title": "Tập 2: Tư Duy Kỹ Sư (fp-01) — Từ Hộp Số Cơ Khí Đến Xe Điện: Mô-men Xoắn, Đường Cong Công Suất Và Tối Ưu Hệ Thống",
+      "topic": "Bản chất vật lý của hệ truyền động: Mô-men xoắn, công suất, DCT, Hybrid và lý do xe điện gần như không cần hộp số nhiều cấp"
+    },
+    {
+      "date": "2026-12-20",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Sunday",
+      "title": "Cron-Cast Morning: Anthropic vượt mốc 2.000 tỷ USD, Gakpo & Haaland lập công lớn, OpenAI định hình lại Software Factory",
+      "topic": "Bản tin tổng hợp nóng 24h về AI, Công nghệ phần mềm, Kinh tế toàn cầu và Bóng đá Ngoại hạng Anh/Real Madrid ngày 20/12/2026"
+    },
     {
       "date": "2026-12-19",
       "session": "morning",

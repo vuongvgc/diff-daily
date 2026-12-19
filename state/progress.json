@@ -132,6 +132,13 @@
       "date": "2026-12-18",
       "title": "Thương lượng Deadline khi Product Manager thêm Scope (Scope Creep)",
       "episode_num": 3
+    },
+    {
+      "lesson_id": "fp-01",
+      "track_id": "fp",
+      "date": "2026-12-20",
+      "title": "Hộp số tự động, ly hợp kép (DCT) và hệ truyền động Hybrid/EV dưới góc nhìn kỹ sư",
+      "episode_num": 2
     }
   ]
 }
