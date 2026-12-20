@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20 21:21 ICT",
+  "generated_at": "2026-12-21 06:31 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 9,
+    "ep2_done": 10,
     "ep2_total": 72,
-    "ep2_percent": 12,
-    "ep3_done": 10,
+    "ep2_percent": 14,
+    "ep3_done": 11,
     "ep3_total": 20,
-    "ep3_percent": 50,
+    "ep3_percent": 55,
     "queue_count": 0,
-    "episodes_generated": 47,
+    "episodes_generated": 51,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -36,14 +36,14 @@
         "description": "Kiến trúc lõi Multi-Tenant, Hyperforce, Order of Execution, Apex Enterprise Patterns, Flow vs Apex và chiến lược Single-Org vs Multi-Org.",
         "is_weekly_review": false,
         "track_id": "sf-sys",
-        "completed_count": 0,
+        "completed_count": 1,
         "total_count": 12,
         "next_lesson": {
-          "index": 1,
-          "id": "sf-sys-01",
+          "index": 2,
+          "id": "sf-sys-02",
           "level": "L1",
-          "title": "Kiến trúc Multi-Tenant của Salesforce, Hyperforce & Metadata-Driven Engine",
-          "focus": "Cách Salesforce vận hành multi-tenancy trên Hyperforce, cơ chế Metadata UDD và tại sao Governor Limits tồn tại.",
+          "title": "Order of Execution & Trigger Frameworks chuẩn Enterprise",
+          "focus": "Toàn bộ vòng đời 20 bước từ Before-Save Flow, Apex Trigger, Validation đến After Commit và cách chống recursion sạch.",
           "status": "next",
           "completed_date": ""
         }
@@ -54,14 +54,14 @@
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về báo cáo tiến độ, nêu blocker kỹ thuật, hỏi đáp nhanh trong Standup (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-standup",
-        "completed_count": 1,
+        "completed_count": 2,
         "total_count": 4,
         "next_lesson": {
-          "index": 2,
-          "id": "eng-mon-02",
-          "level": "B1",
-          "title": "Báo cáo task bị trễ hạn một cách chuyên nghiệp mà không đổ lỗi",
-          "focus": "Cách giải thích nguyên nhân kỹ thuật khách quan và đưa ra ETA mới rõ ràng.",
+          "index": 3,
+          "id": "eng-mon-03",
+          "level": "B2",
+          "title": "Xin hỗ trợ điều tra bug liên team (Cross-team Unblocking)",
+          "focus": "Cách nhờ đồng nghiệp review/hỗ trợ lịch sự nhưng có tính khẩn cấp phù hợp.",
           "status": "next",
           "completed_date": ""
         }
@@ -429,15 +429,15 @@
       "episode_num": 2,
       "track_id": "sf-sys",
       "name": "Salesforce Platform & System Architecture",
-      "completed_count": 0,
+      "completed_count": 1,
       "total_count": 12,
-      "percent": 0,
+      "percent": 8,
       "next_lesson": {
-        "index": 1,
-        "id": "sf-sys-01",
+        "index": 2,
+        "id": "sf-sys-02",
         "level": "L1",
-        "title": "Kiến trúc Multi-Tenant của Salesforce, Hyperforce & Metadata-Driven Engine",
-        "focus": "Cách Salesforce vận hành multi-tenancy trên Hyperforce, cơ chế Metadata UDD và tại sao Governor Limits tồn tại.",
+        "title": "Order of Execution & Trigger Frameworks chuẩn Enterprise",
+        "focus": "Toàn bộ vòng đời 20 bước từ Before-Save Flow, Apex Trigger, Validation đến After Commit và cách chống recursion sạch.",
         "status": "next",
         "completed_date": ""
       },
@@ -448,8 +448,8 @@
           "level": "L1",
           "title": "Kiến trúc Multi-Tenant của Salesforce, Hyperforce & Metadata-Driven Engine",
           "focus": "Cách Salesforce vận hành multi-tenancy trên Hyperforce, cơ chế Metadata UDD và tại sao Governor Limits tồn tại.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-21"
         },
         {
           "index": 2,
@@ -457,7 +457,7 @@
           "level": "L1",
           "title": "Order of Execution & Trigger Frameworks chuẩn Enterprise",
           "focus": "Toàn bộ vòng đời 20 bước từ Before-Save Flow, Apex Trigger, Validation đến After Commit và cách chống recursion sạch.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1205,15 +1205,15 @@
       "episode_num": 3,
       "track_id": "eng-standup",
       "name": "Daily Standup, Sprint Updates & Unblocking Technical Issues",
-      "completed_count": 1,
+      "completed_count": 2,
       "total_count": 4,
-      "percent": 25,
+      "percent": 50,
       "next_lesson": {
-        "index": 2,
-        "id": "eng-mon-02",
-        "level": "B1",
-        "title": "Báo cáo task bị trễ hạn một cách chuyên nghiệp mà không đổ lỗi",
-        "focus": "Cách giải thích nguyên nhân kỹ thuật khách quan và đưa ra ETA mới rõ ràng.",
+        "index": 3,
+        "id": "eng-mon-03",
+        "level": "B2",
+        "title": "Xin hỗ trợ điều tra bug liên team (Cross-team Unblocking)",
+        "focus": "Cách nhờ đồng nghiệp review/hỗ trợ lịch sự nhưng có tính khẩn cấp phù hợp.",
         "status": "next",
         "completed_date": ""
       },
@@ -1233,8 +1233,8 @@
           "level": "B1",
           "title": "Báo cáo task bị trễ hạn một cách chuyên nghiệp mà không đổ lỗi",
           "focus": "Cách giải thích nguyên nhân kỹ thuật khách quan và đưa ra ETA mới rõ ràng.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-21"
         },
         {
           "index": 3,
@@ -1242,7 +1242,7 @@
           "level": "B2",
           "title": "Xin hỗ trợ điều tra bug liên team (Cross-team Unblocking)",
           "focus": "Cách nhờ đồng nghiệp review/hỗ trợ lịch sự nhưng có tính khẩn cấp phù hợp.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1487,6 +1487,38 @@
   ],
   "topic_queue": [],
   "history": [
+    {
+      "date": "2026-12-21",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Monday",
+      "title": "Xây trợ lý cá nhân tự động hóa việc lặp lại hàng ngày với LLM, Cron và Webhook",
+      "topic": "Xây trợ lý cá nhân tự động hóa việc lặp lại hàng ngày với LLM, Cron và Webhook"
+    },
+    {
+      "date": "2026-12-21",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Monday",
+      "title": "Báo cáo task bị trễ hạn chuyên nghiệp không đổ lỗi & Chốt ETA mới",
+      "topic": "Báo cáo task bị trễ hạn một cách chuyên nghiệp mà không đổ lỗi, giải thích nguyên nhân kỹ thuật khách quan và đưa ra ETA mới rõ ràng trong Salesforce/Software development"
+    },
+    {
+      "date": "2026-12-21",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Monday",
+      "title": "Tập 2: Giải Mã Kiến Trúc Multi-Tenant, Hyperforce & Metadata-Driven Engine Trong Salesforce Enterprise Architecture",
+      "topic": "Kiến trúc Multi-Tenant của Salesforce, Hyperforce & Metadata-Driven Engine (sf-sys-01)"
+    },
+    {
+      "date": "2026-12-21",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Monday",
+      "title": "Cron-Cast Morning: Man Utd Bét Bảng Đón Giáng Sinh, Senate Thông Qua Kiểm Soát Chip AI & Real Madrid Tăng Tốc",
+      "topic": "Bản tin tổng hợp tin nóng công nghệ, kinh tế vĩ mô và bóng đá đỉnh cao ngày 21/12/2026"
+    },
     {
       "date": "2026-12-20",
       "session": "morning",

@@ -369,6 +369,38 @@
       "day_name": "Sunday",
       "title": "Chủ Nhật Nạp Năng Lượng: Bài Học Sâu Sắc Từ Những Sự Cố Công Nghệ Kinh Điển Và Chiến Thuật Bóng Đá",
       "topic": "Những sự cố công nghệ kinh điển đi vào lịch sử và bài học phòng ngừa rủi ro"
+    },
+    {
+      "date": "2026-12-21",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Monday",
+      "title": "Cron-Cast Morning: Man Utd Bét Bảng Đón Giáng Sinh, Senate Thông Qua Kiểm Soát Chip AI & Real Madrid Tăng Tốc",
+      "topic": "Bản tin tổng hợp tin nóng công nghệ, kinh tế vĩ mô và bóng đá đỉnh cao ngày 21/12/2026"
+    },
+    {
+      "date": "2026-12-21",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Monday",
+      "title": "Tập 2: Giải Mã Kiến Trúc Multi-Tenant, Hyperforce & Metadata-Driven Engine Trong Salesforce Enterprise Architecture",
+      "topic": "Kiến trúc Multi-Tenant của Salesforce, Hyperforce & Metadata-Driven Engine (sf-sys-01)"
+    },
+    {
+      "date": "2026-12-21",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Monday",
+      "title": "Báo cáo task bị trễ hạn chuyên nghiệp không đổ lỗi & Chốt ETA mới",
+      "topic": "Báo cáo task bị trễ hạn một cách chuyên nghiệp mà không đổ lỗi, giải thích nguyên nhân kỹ thuật khách quan và đưa ra ETA mới rõ ràng trong Salesforce/Software development"
+    },
+    {
+      "date": "2026-12-21",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Monday",
+      "title": "Xây trợ lý cá nhân tự động hóa việc lặp lại hàng ngày với LLM, Cron và Webhook",
+      "topic": "Xây trợ lý cá nhân tự động hóa việc lặp lại hàng ngày với LLM, Cron và Webhook"
     }
   ]
 }

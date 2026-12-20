@@ -146,6 +146,20 @@
       "date": "2026-12-20",
       "title": "Phanh ABS, cân bằng điện tử ESP và vòng lặp điều khiển thời gian thực (PID Control)",
       "episode_num": 2
+    },
+    {
+      "lesson_id": "sf-sys-01",
+      "track_id": "sf-sys",
+      "date": "2026-12-21",
+      "title": "Kiến trúc Multi-Tenant của Salesforce, Hyperforce & Metadata-Driven Engine",
+      "episode_num": 2
+    },
+    {
+      "lesson_id": "eng-mon-02",
+      "track_id": "eng-standup",
+      "date": "2026-12-21",
+      "title": "Báo cáo task bị trễ hạn một cách chuyên nghiệp mà không đổ lỗi",
+      "episode_num": 3
     }
   ]
 }
