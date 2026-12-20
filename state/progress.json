@@ -139,6 +139,13 @@
       "date": "2026-12-20",
       "title": "Hộp số tự động, ly hợp kép (DCT) và hệ truyền động Hybrid/EV dưới góc nhìn kỹ sư",
       "episode_num": 2
+    },
+    {
+      "lesson_id": "fp-02",
+      "track_id": "fp",
+      "date": "2026-12-20",
+      "title": "Phanh ABS, cân bằng điện tử ESP và vòng lặp điều khiển thời gian thực (PID Control)",
+      "episode_num": 2
     }
   ]
 }

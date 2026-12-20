@@ -337,6 +337,38 @@
       "day_name": "Sunday",
       "title": "Tập 4: Chống Burnout cho dân IT - Nghệ thuật nghỉ ngơi sâu và nạp năng lượng bền bỉ",
       "topic": "Chống Burnout cho dân IT: Nghệ thuật nghỉ ngơi sâu, giữ năng lượng bền bỉ và cân bằng gia đình - sự nghiệp"
+    },
+    {
+      "date": "2026-12-20",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Sunday",
+      "title": "Cron-Cast Morning: AI Cột Mốc Toán Học, Thảm Họa Chernobyl Của AI Và Nghịch Lý Man Utd",
+      "topic": "Bản tin tổng hợp nóng 24h: AI giải toán thiên niên kỷ, rủi ro mô hình, cấu trúc dữ liệu doanh nghiệp và nghịch lý Man Utd"
+    },
+    {
+      "date": "2026-12-20",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Sunday",
+      "title": "Tư Duy Kỹ Sư: Hệ Thống Phanh ABS, ESP Và Vòng Lặp Điều Khiển Thời Gian Thực PID",
+      "topic": "Phanh ABS, cân bằng điện tử ESP và vòng lặp điều khiển thời gian thực (PID Control) dưới góc nhìn First-Principles"
+    },
+    {
+      "date": "2026-12-20",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Sunday",
+      "title": "Tập 3: Cơn Sốt Công Nghệ Mới, Nghịch Lý Man Utd Và Hành Trình Thức Tỉnh Ngày Chủ Nhật",
+      "topic": "Công nghệ AI giải toán thiên niên kỷ, khủng hoảng của Man Utd và Real Madrid tại La Liga"
+    },
+    {
+      "date": "2026-12-20",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Sunday",
+      "title": "Chủ Nhật Nạp Năng Lượng: Bài Học Sâu Sắc Từ Những Sự Cố Công Nghệ Kinh Điển Và Chiến Thuật Bóng Đá",
+      "topic": "Những sự cố công nghệ kinh điển đi vào lịch sử và bài học phòng ngừa rủi ro"
     }
   ]
 }

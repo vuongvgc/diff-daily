@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20 06:11 ICT",
+  "generated_at": "2026-12-20 21:21 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 8,
+    "ep2_done": 9,
     "ep2_total": 72,
-    "ep2_percent": 11,
+    "ep2_percent": 12,
     "ep3_done": 10,
     "ep3_total": 20,
     "ep3_percent": 50,
     "queue_count": 0,
-    "episodes_generated": 43,
+    "episodes_generated": 47,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -386,14 +386,14 @@
         "description": "Cơ khí, ô tô, điện tử hoặc khoa học ứng dụng dưới góc nhìn nguyên lý gốc (First-Principles Thinking).",
         "is_weekly_review": false,
         "track_id": "fp",
-        "completed_count": 1,
+        "completed_count": 2,
         "total_count": 12,
         "next_lesson": {
-          "index": 2,
-          "id": "fp-02",
+          "index": 3,
+          "id": "fp-03",
           "level": "L1",
-          "title": "Phanh ABS, cân bằng điện tử ESP và vòng lặp điều khiển thời gian thực (PID Control)",
-          "focus": "Cảm biến tốc độ bánh xe, ma sát trượt vs lăn và cách máy tính trên ô tô phản ứng trong mili-giây.",
+          "title": "Từ cát Silicon đến CPU hiện đại: Transistor, Pipeline & Branch Prediction",
+          "focus": "Tại sao phần mềm viết 'thân thiện với cache' lại chạy nhanh gấp 10 lần.",
           "status": "next",
           "completed_date": ""
         }
@@ -1074,15 +1074,15 @@
       "episode_num": 2,
       "track_id": "fp",
       "name": "Tư Duy Kỹ Sư & Hệ Thống Mở Rộng (First-Principles)",
-      "completed_count": 1,
+      "completed_count": 2,
       "total_count": 12,
-      "percent": 8,
+      "percent": 17,
       "next_lesson": {
-        "index": 2,
-        "id": "fp-02",
+        "index": 3,
+        "id": "fp-03",
         "level": "L1",
-        "title": "Phanh ABS, cân bằng điện tử ESP và vòng lặp điều khiển thời gian thực (PID Control)",
-        "focus": "Cảm biến tốc độ bánh xe, ma sát trượt vs lăn và cách máy tính trên ô tô phản ứng trong mili-giây.",
+        "title": "Từ cát Silicon đến CPU hiện đại: Transistor, Pipeline & Branch Prediction",
+        "focus": "Tại sao phần mềm viết 'thân thiện với cache' lại chạy nhanh gấp 10 lần.",
         "status": "next",
         "completed_date": ""
       },
@@ -1102,8 +1102,8 @@
           "level": "L1",
           "title": "Phanh ABS, cân bằng điện tử ESP và vòng lặp điều khiển thời gian thực (PID Control)",
           "focus": "Cảm biến tốc độ bánh xe, ma sát trượt vs lăn và cách máy tính trên ô tô phản ứng trong mili-giây.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-20"
         },
         {
           "index": 3,
@@ -1111,7 +1111,7 @@
           "level": "L1",
           "title": "Từ cát Silicon đến CPU hiện đại: Transistor, Pipeline & Branch Prediction",
           "focus": "Tại sao phần mềm viết 'thân thiện với cache' lại chạy nhanh gấp 10 lần.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1497,11 +1497,27 @@
     },
     {
       "date": "2026-12-20",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Sunday",
+      "title": "Chủ Nhật Nạp Năng Lượng: Bài Học Sâu Sắc Từ Những Sự Cố Công Nghệ Kinh Điển Và Chiến Thuật Bóng Đá",
+      "topic": "Những sự cố công nghệ kinh điển đi vào lịch sử và bài học phòng ngừa rủi ro"
+    },
+    {
+      "date": "2026-12-20",
       "session": "morning",
       "episode_num": 3,
       "day_name": "Sunday",
       "title": "Chủ Nhật Thư Giãn: Khi AI Thử Thách Sinh Học, Ngoại Hạng Anh Nóng Bỏng Và Tư Duy Tối Giản",
       "topic": "Cuối tuần thư giãn kết hợp công nghệ AI, chiến thuật Ngoại hạng Anh và bài học đời sống"
+    },
+    {
+      "date": "2026-12-20",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Sunday",
+      "title": "Tập 3: Cơn Sốt Công Nghệ Mới, Nghịch Lý Man Utd Và Hành Trình Thức Tỉnh Ngày Chủ Nhật",
+      "topic": "Công nghệ AI giải toán thiên niên kỷ, khủng hoảng của Man Utd và Real Madrid tại La Liga"
     },
     {
       "date": "2026-12-20",
@@ -1513,11 +1529,27 @@
     },
     {
       "date": "2026-12-20",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Sunday",
+      "title": "Tư Duy Kỹ Sư: Hệ Thống Phanh ABS, ESP Và Vòng Lặp Điều Khiển Thời Gian Thực PID",
+      "topic": "Phanh ABS, cân bằng điện tử ESP và vòng lặp điều khiển thời gian thực (PID Control) dưới góc nhìn First-Principles"
+    },
+    {
+      "date": "2026-12-20",
       "session": "morning",
       "episode_num": 1,
       "day_name": "Sunday",
       "title": "Cron-Cast Morning: Anthropic vượt mốc 2.000 tỷ USD, Gakpo & Haaland lập công lớn, OpenAI định hình lại Software Factory",
       "topic": "Bản tin tổng hợp nóng 24h về AI, Công nghệ phần mềm, Kinh tế toàn cầu và Bóng đá Ngoại hạng Anh/Real Madrid ngày 20/12/2026"
+    },
+    {
+      "date": "2026-12-20",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Sunday",
+      "title": "Cron-Cast Morning: AI Cột Mốc Toán Học, Thảm Họa Chernobyl Của AI Và Nghịch Lý Man Utd",
+      "topic": "Bản tin tổng hợp nóng 24h: AI giải toán thiên niên kỷ, rủi ro mô hình, cấu trúc dữ liệu doanh nghiệp và nghịch lý Man Utd"
     },
     {
       "date": "2026-12-19",
