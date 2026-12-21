@@ -21,11 +21,12 @@ on:
           - morning
           - afternoon
       tts_engine:
-        description: "TTS Engine (vieneu = natural VN + native EN hybrid 0 VND unlimited, gemini = 20 RPD, edge = fast)"
+        description: "TTS Engine (zerotts = 48kHz fast CPU ONNX VN+EN code-switch, vieneu = natural VN + EN hybrid, gemini = 20 RPD, edge = fast)"
         required: false
-        default: "vieneu"
+        default: "zerotts"
         type: choice
         options:
+          - zerotts
           - vieneu
           - gemini
           - edge
@@ -113,7 +114,7 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: ${{ (inputs.tts_engine || vars.TTS_ENGINE || 'vieneu') == 'gemini' && 1 || 4 }}
+      max-parallel: ${{ (inputs.tts_engine || vars.TTS_ENGINE || 'zerotts') == 'gemini' && 1 || 4 }}
       matrix:
         episode: [1, 2, 3, 4]
 
@@ -135,14 +136,14 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
 
-      - name: Cache HuggingFace VieNeu-TTS models
-        if: ${{ !inputs.skip_audio && (inputs.tts_engine || vars.TTS_ENGINE || 'vieneu') == 'vieneu' }}
+      - name: Cache HuggingFace TTS models
+        if: ${{ !inputs.skip_audio && ((inputs.tts_engine || vars.TTS_ENGINE || 'zerotts') == 'vieneu' || (inputs.tts_engine || vars.TTS_ENGINE || 'zerotts') == 'zerotts') }}
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: hf-vieneu-v3turbo-${{ runner.os }}-v1
+          key: hf-${{ inputs.tts_engine || vars.TTS_ENGINE || 'zerotts' }}-${{ runner.os }}-v1
           restore-keys: |
-            hf-vieneu-v3turbo-${{ runner.os }}-
+            hf-${{ inputs.tts_engine || vars.TTS_ENGINE || 'zerotts' }}-${{ runner.os }}-
 
       - name: Install Python dependencies
         run: pip install -r requirements.txt
@@ -152,7 +153,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts' }}
-          TTS_ENGINE: ${{ inputs.tts_engine || vars.TTS_ENGINE || 'vieneu' }}
+          TTS_ENGINE: ${{ inputs.tts_engine || vars.TTS_ENGINE || 'zerotts' }}
           TIMEZONE: "Asia/Ho_Chi_Minh"
         run: |
           EXTRA_ARGS=""

@@ -1,8 +1,10 @@
-"""Pluggable TTS engine (VieNeu-TTS Hybrid, Gemini Multi-Speaker TTS, edge-tts) + FFmpeg post-processing."""
+"""Pluggable TTS engine (VieNeu-TTS Hybrid, ZeroTTS Hybrid, Gemini Multi-Speaker TTS, edge-tts) + FFmpeg post-processing."""
 
 from __future__ import annotations
 
 import asyncio
+import gc
+import inspect
 import logging
 import os
 import re
@@ -513,6 +515,187 @@ class VieNeuTTSRenderer:
         return section_wavs
 
 
+def _call_filtered(fn: Any, *args: Any, **kwargs: Any) -> Any:
+    """Invoke callable with only the non-None keyword arguments accepted by its signature."""
+    try:
+        params = inspect.signature(fn).parameters
+        if any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()):
+            filtered = {k: v for k, v in kwargs.items() if v is not None}
+        else:
+            filtered = {k: v for k, v in kwargs.items() if v is not None and k in params}
+    except (ValueError, TypeError):
+        filtered = {k: v for k, v in kwargs.items() if v is not None}
+    return fn(*args, **filtered)
+
+
+class ZeroTTSRenderer:
+    """Hybrid TTS renderer: ZeroTTS (48kHz fast CPU ONNX, Vietnamese + inline English code-switching)
+    for Vietnamese turns + edge-tts native US English (Andrew/Ava) for English turns & quoted English phrases."""
+
+    DEFAULT_REPO_ID = "zeroweight-ai/ZeroTTS"
+
+    def __init__(
+        self,
+        hosts_cfg: dict[str, Any],
+        max_concurrency: int = 4,
+        en_rate: str = "-15%",
+        en_shadowing_rate: str = "-20%",
+    ) -> None:
+        self.zerotts_voice_map = {
+            "Minh": hosts_cfg["minh"].get("zerotts_voice", "quangminh"),
+            "Linh": hosts_cfg["linh"].get("zerotts_voice", "maichi"),
+        }
+        self.edge_en_renderer = EdgeTTSRenderer(
+            hosts_cfg=hosts_cfg,
+            max_concurrency=max_concurrency,
+            en_rate=en_rate,
+            en_shadowing_rate=en_shadowing_rate,
+        )
+
+    def _render_vietnamese_batch(
+        self,
+        vi_jobs: list[tuple[str, str, Path]],
+    ) -> None:
+        """Render all Vietnamese/code-switched segments sequentially using a single warm ZeroTTS instance."""
+        if not vi_jobs:
+            return
+        import numpy as np
+        import soundfile as sf
+        from zerotts import ZeroTTS
+
+        repo_id = os.getenv("ZEROTTS_REPO_ID", self.DEFAULT_REPO_ID).strip() or self.DEFAULT_REPO_ID
+        cfg_scale_raw = os.getenv("ZEROTTS_CFG_SCALE", "1.0").strip()
+        try:
+            cfg_scale = max(0.5, min(5.0, float(cfg_scale_raw)))
+        except ValueError:
+            cfg_scale = 1.0
+
+        logger.info("Loading ZeroTTS (repo=%s) for %d Vietnamese segments...", repo_id, len(vi_jobs))
+        tts = ZeroTTS.from_pretrained(repo_id)
+        default_sr = int(getattr(tts, "sample_rate", 48000) or 48000)
+        try:
+            for idx, (text, voice, raw_wav_path) in enumerate(vi_jobs, 1):
+                raw_out = _call_filtered(
+                    tts.synthesize,
+                    text,
+                    voice=voice,
+                    cfg_scale=cfg_scale,
+                )
+                audio = raw_out
+                sr = default_sr
+                if (
+                    isinstance(raw_out, (tuple, list))
+                    and len(raw_out) == 2
+                    and isinstance(raw_out[1], (int, float))
+                ):
+                    audio = raw_out[0]
+                    sr = int(raw_out[1])
+
+                arr = np.asarray(audio, dtype=np.float32)
+                if arr.ndim > 1:
+                    arr = arr.reshape(-1)
+                sf.write(str(raw_wav_path), arr, sr)
+                if idx % 10 == 0 or idx == len(vi_jobs):
+                    logger.info("ZeroTTS rendered %d/%d Vietnamese segments...", idx, len(vi_jobs))
+        finally:
+            del tts
+            gc.collect()
+
+    async def render_turns(
+        self,
+        episode: EpisodeContent,
+        work_dir: Path,
+        sample_rate: int = 24000,
+        vi_tempo: float = 0.94,
+    ) -> list[list[RenderedSegment]]:
+        """Render Vietnamese (and inline EN code-switched) segments via ZeroTTS and pure EN via edge-tts."""
+        vi_jobs: list[tuple[str, str, Path]] = []
+        en_tasks = []
+        plan: list[list[tuple[Path, Path, bool, str, int | None]]] = []
+
+        for s_idx, section in enumerate(episode.sections):
+            sec_pairs: list[tuple[Path, Path, bool, str, int | None]] = []
+            turns = section.turns
+            for t_idx, turn in enumerate(turns):
+                next_text = turns[t_idx + 1].text if t_idx + 1 < len(turns) else None
+                turn_pause = _classify_turn_pause(turn.text, next_text)
+                turn_custom_pause = getattr(turn, "pause_after_ms", None)
+                sub_segments = split_embedded_english(turn.text, turn.lang)
+                cleaned_subs: list[tuple[str, str]] = []
+                for seg_text, seg_lang in sub_segments:
+                    ct = normalize_for_tts(seg_text, lang=seg_lang)
+                    if ct:
+                        cleaned_subs.append((ct, seg_lang))
+
+                for sub_idx, (clean_text, seg_lang) in enumerate(cleaned_subs):
+                    is_english = seg_lang == "en" or turn.speaker in ("Andrew", "Ava")
+                    is_last_sub = sub_idx == len(cleaned_subs) - 1
+                    pause_kind = turn_pause if is_last_sub else "subsegment"
+                    seg_custom_pause = turn_custom_pause if is_last_sub else None
+                    std_wav = work_dir / f"zt_s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}.wav"
+
+                    if is_english:
+                        eff_speaker = (
+                            turn.speaker
+                            if turn.speaker in ("Andrew", "Ava")
+                            else ("Andrew" if turn.speaker == "Minh" else "Ava")
+                        )
+                        voice = self.edge_en_renderer.voice_map.get(
+                            eff_speaker, self.edge_en_renderer.voice_map["Andrew"]
+                        )
+                        rate = (
+                            self.edge_en_renderer.en_shadowing_rate
+                            if _is_shadowing_turn(turn_custom_pause)
+                            else self.edge_en_renderer.en_rate
+                        )
+                        raw_en = work_dir / f"zt_s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}_en.mp3"
+                        sec_pairs.append((raw_en, std_wav, True, pause_kind, seg_custom_pause))
+                        en_tasks.append(self.edge_en_renderer._synthesize_one(clean_text, voice, rate, raw_en))
+                    else:
+                        voice = self.zerotts_voice_map.get(turn.speaker, self.zerotts_voice_map["Minh"])
+                        raw_vi = work_dir / f"zt_s{s_idx:02d}_t{t_idx:03d}_{sub_idx:02d}_vi.raw.wav"
+                        sec_pairs.append((raw_vi, std_wav, False, pause_kind, seg_custom_pause))
+                        vi_jobs.append((clean_text, voice, raw_vi))
+            plan.append(sec_pairs)
+
+        logger.info(
+            "[Ep %d] Rendering hybrid audio: %d Vietnamese segments (ZeroTTS) + %d English segments (edge-tts)...",
+            episode.episode_num,
+            len(vi_jobs),
+            len(en_tasks),
+        )
+
+        coros = []
+        if en_tasks:
+            coros.append(asyncio.gather(*en_tasks))
+        if vi_jobs:
+            coros.append(asyncio.to_thread(self._render_vietnamese_batch, vi_jobs))
+        if coros:
+            await asyncio.gather(*coros)
+
+        section_wavs: list[list[RenderedSegment]] = []
+        for sec_pairs in plan:
+            segs: list[RenderedSegment] = []
+            for raw_file, std_wav, is_english, pause_kind, seg_custom_pause in sec_pairs:
+                if raw_file.exists() and raw_file.stat().st_size > 0:
+                    _convert_to_standard_wav(
+                        raw_file,
+                        std_wav,
+                        sample_rate=sample_rate,
+                        tempo=1.0 if is_english else vi_tempo,
+                    )
+                    segs.append(
+                        RenderedSegment(
+                            wav_path=std_wav,
+                            pause_after=pause_kind,
+                            custom_pause_ms=seg_custom_pause,
+                        )
+                    )
+            if segs:
+                section_wavs.append(segs)
+        return section_wavs
+
+
 FALLBACK_GEMINI_TTS_MODELS = [
     "gemini-3.8-flash-tts",
     "gemini-3.8-flash-lite-tts",
@@ -765,7 +948,7 @@ async def build_episode_audio(
     speaking_cue_beep = bool(audio_cfg.get("speaking_cue_beep", True))
     loudnorm_filter = str(audio_cfg.get("loudnorm_filter", "loudnorm=I=-16:TP=-1.5:LRA=7"))
 
-    chosen_engine = (engine or os.getenv("TTS_ENGINE", "vieneu")).strip().lower()
+    chosen_engine = (engine or os.getenv("TTS_ENGINE", "zerotts")).strip().lower()
     output_mp3_path.parent.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(prefix=f"croncast_ep{episode.episode_num}_") as tmp:
@@ -787,6 +970,32 @@ async def build_episode_audio(
             except Exception as exc:
                 logger.warning(
                     "[Ep %d] VieNeu-TTS failed (%s). Falling back automatically to edge-tts!",
+                    episode.episode_num,
+                    exc,
+                )
+                engine_used = "edge (fallback)"
+                edge_renderer = EdgeTTSRenderer(
+                    hosts_cfg=hosts_cfg,
+                    en_rate=en_rate,
+                    en_shadowing_rate=en_shadowing_rate,
+                )
+                section_wavs = await edge_renderer.render_turns(
+                    episode, work_dir, sample_rate=sample_rate
+                )
+        elif chosen_engine == "zerotts":
+            try:
+                engine_used = "zerotts (hybrid)"
+                zerotts_renderer = ZeroTTSRenderer(
+                    hosts_cfg=hosts_cfg,
+                    en_rate=en_rate,
+                    en_shadowing_rate=en_shadowing_rate,
+                )
+                section_wavs = await zerotts_renderer.render_turns(
+                    episode, work_dir, sample_rate=sample_rate, vi_tempo=vi_tempo
+                )
+            except Exception as exc:
+                logger.warning(
+                    "[Ep %d] ZeroTTS failed (%s). Falling back automatically to edge-tts!",
                     episode.episode_num,
                     exc,
                 )

@@ -19,12 +19,14 @@ podcast:
       edge_voice: "vi-VN-NamMinhNeural"
       gemini_voice: "Charon"
       vieneu_voice: "Hải Đăng"
+      zerotts_voice: "quangminh"  # quangminh | giahuy | huuduc | tiendat
     linh:
       name: "Linh"
       role: "Host B - Staff Product/Platform Engineer (Phe Thực chiến & Phản biện gắt): xưng 'em' gọi Minh là 'anh Minh' hoặc 'anh', gọi thính giả là 'anh em'; thực dụng, thẳng tính, thân thiện, hay bắt bẻ lý thuyết sách giáo khoa bằng case cháy production thật; có lập trường riêng ngang cơ, sẵn sàng phản bác và trêu ngược lại anh Minh"
       edge_voice: "vi-VN-HoaiMyNeural"
       gemini_voice: "Aoede"
       vieneu_voice: "Trúc Ly"
+      zerotts_voice: "maichi"  # maichi | baotrang | kimoanh | hamy
     andrew:
       name: "Andrew"
       role: "Native English Male Speaker (slow, clear B1-B2 software engineering dialogue)"
