@@ -441,6 +441,22 @@
       "day_name": "Wednesday",
       "title": "Apex Managed Sharing & Recalculation ở Quy Mô LDV: Giải Pháp Kiến Trúc Tối Thượng Cho Enterprise",
       "topic": "Apex Managed Sharing & Sharing Recalculation ở quy mô LDV"
+    },
+    {
+      "date": "2026-12-23",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Wednesday",
+      "title": "Tập 3/4 — Trình bày Blameless Postmortem & Action Items phòng ngừa",
+      "topic": "Blameless Postmortem and Action Items prevention"
+    },
+    {
+      "date": "2026-12-23",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Wednesday",
+      "title": "Từ Senior Developer đến Solution Architect: Gỡ bỏ gánh nặng mã nguồn để vươn tầm chiến lược",
+      "topic": "Chuyển dịch tư duy từ Senior Developer sang Solution/Technical Architect: Những thói quen cũ cần bỏ"
     }
   ]
 }

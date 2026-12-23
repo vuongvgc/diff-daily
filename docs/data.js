@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-23 17:29 ICT",
+  "generated_at": "2026-12-23 23:02 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -10,11 +10,11 @@ window.__DASHBOARD_DATA__ = {
     "ep2_done": 12,
     "ep2_total": 72,
     "ep2_percent": 17,
-    "ep3_done": 12,
+    "ep3_done": 13,
     "ep3_total": 20,
-    "ep3_percent": 60,
+    "ep3_percent": 65,
     "queue_count": 0,
-    "episodes_generated": 56,
+    "episodes_generated": 58,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -176,17 +176,9 @@ window.__DASHBOARD_DATA__ = {
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về mô tả sự cố production, đặt giả thuyết root cause, quyết định rollback/hotfix (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-incident",
-        "completed_count": 3,
+        "completed_count": 4,
         "total_count": 4,
-        "next_lesson": {
-          "index": 4,
-          "id": "eng-wed-04",
-          "level": "B2",
-          "title": "Trình bày Blameless Postmortem & Action Items phòng ngừa",
-          "focus": "Ngôn ngữ không đổ lỗi cá nhân, tập trung vào lỗ hổng hệ thống.",
-          "status": "next",
-          "completed_date": ""
-        }
+        "next_lesson": null
       },
       "episode_4": {
         "theme": "Architect Leadership & Giao Tiếp Stakeholder",
@@ -1319,18 +1311,10 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 3,
       "track_id": "eng-incident",
       "name": "Production Incidents, Debugging & War Room Communication",
-      "completed_count": 3,
+      "completed_count": 4,
       "total_count": 4,
-      "percent": 75,
-      "next_lesson": {
-        "index": 4,
-        "id": "eng-wed-04",
-        "level": "B2",
-        "title": "Trình bày Blameless Postmortem & Action Items phòng ngừa",
-        "focus": "Ngôn ngữ không đổ lỗi cá nhân, tập trung vào lỗ hổng hệ thống.",
-        "status": "next",
-        "completed_date": ""
-      },
+      "percent": 100,
+      "next_lesson": null,
       "lessons": [
         {
           "index": 1,
@@ -1365,8 +1349,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "B2",
           "title": "Trình bày Blameless Postmortem & Action Items phòng ngừa",
           "focus": "Ngôn ngữ không đổ lỗi cá nhân, tập trung vào lỗ hổng hệ thống.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-23"
         }
       ]
     },
@@ -1497,11 +1481,27 @@ window.__DASHBOARD_DATA__ = {
     },
     {
       "date": "2026-12-23",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Wednesday",
+      "title": "Từ Senior Developer đến Solution Architect: Gỡ bỏ gánh nặng mã nguồn để vươn tầm chiến lược",
+      "topic": "Chuyển dịch tư duy từ Senior Developer sang Solution/Technical Architect: Những thói quen cũ cần bỏ"
+    },
+    {
+      "date": "2026-12-23",
       "session": "morning",
       "episode_num": 3,
       "day_name": "Wednesday",
       "title": "Đề xuất Hotfix hay Rollback trước áp lực thời gian trong Production War Room",
       "topic": "Hotfix vs Rollback under time pressure in Production Incident"
+    },
+    {
+      "date": "2026-12-23",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Wednesday",
+      "title": "Tập 3/4 — Trình bày Blameless Postmortem & Action Items phòng ngừa",
+      "topic": "Blameless Postmortem and Action Items prevention"
     },
     {
       "date": "2026-12-23",
