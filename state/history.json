@@ -401,6 +401,38 @@
       "day_name": "Monday",
       "title": "Xây trợ lý cá nhân tự động hóa việc lặp lại hàng ngày với LLM, Cron và Webhook",
       "topic": "Xây trợ lý cá nhân tự động hóa việc lặp lại hàng ngày với LLM, Cron và Webhook"
+    },
+    {
+      "date": "2026-12-23",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Wednesday",
+      "title": "Cron-Cast Morning: SpaceX Bắt Kép Starship, Anthropic Trấn An Lượng Tử, và Man Utd Săn Ivan Toney",
+      "topic": "Bản tin công nghệ, kinh tế, enterprise tech và bóng đá mật độ cao ngày 23/12/2026"
+    },
+    {
+      "date": "2026-12-23",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Wednesday",
+      "title": "Tập 2/4: Implicit Sharing, Account/Opportunity Teams & Enterprise Territory Management",
+      "topic": "Implicit Sharing, Account/Opportunity Teams & Enterprise Territory Management"
+    },
+    {
+      "date": "2026-12-23",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Wednesday",
+      "title": "Đề xuất Hotfix hay Rollback trước áp lực thời gian trong Production War Room",
+      "topic": "Hotfix vs Rollback under time pressure in Production Incident"
+    },
+    {
+      "date": "2026-12-23",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Wednesday",
+      "title": "Chuyển dịch tư duy từ Senior Developer sang Solution Architect: Những thói quen cũ cần bỏ",
+      "topic": "Senior to Architect Mindset Shift"
     }
   ]
 }

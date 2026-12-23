@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21 16:45 ICT",
+  "generated_at": "2026-12-23 16:09 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 10,
+    "ep2_done": 11,
     "ep2_total": 72,
-    "ep2_percent": 14,
-    "ep3_done": 11,
+    "ep2_percent": 15,
+    "ep3_done": 12,
     "ep3_total": 20,
-    "ep3_percent": 55,
+    "ep3_percent": 60,
     "queue_count": 0,
-    "episodes_generated": 51,
+    "episodes_generated": 55,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -158,14 +158,14 @@
         "description": "OWD, Role Hierarchy, Sharing Rules, Apex Managed Sharing, Implicit Sharing, Shield Encryption, Event Monitoring & Identity (SSO/OAuth 2.0).",
         "is_weekly_review": false,
         "track_id": "sf-sec",
-        "completed_count": 2,
+        "completed_count": 3,
         "total_count": 12,
         "next_lesson": {
-          "index": 3,
-          "id": "sf-sec-03",
-          "level": "L1",
-          "title": "Implicit Sharing, Account/Opportunity Teams & Enterprise Territory Management",
-          "focus": "Những quy tắc chia sẻ ngầm hay gây bất ngờ khi audit quyền và khi nào cần chuyển từ Role sang Territory Management.",
+          "index": 4,
+          "id": "sf-sec-04",
+          "level": "L2",
+          "title": "Apex Managed Sharing & Sharing Recalculation ở quy mô LDV",
+          "focus": "Bảng __Share hoạt động ra sao, cách xử lý Defer Sharing Calculations và Parallel Sharing Rule Recalculation.",
           "status": "next",
           "completed_date": ""
         }
@@ -176,14 +176,14 @@
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về mô tả sự cố production, đặt giả thuyết root cause, quyết định rollback/hotfix (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-incident",
-        "completed_count": 2,
+        "completed_count": 3,
         "total_count": 4,
         "next_lesson": {
-          "index": 3,
-          "id": "eng-wed-03",
+          "index": 4,
+          "id": "eng-wed-04",
           "level": "B2",
-          "title": "Đề xuất Hotfix vs Rollback trước áp lực thời gian",
-          "focus": "Cân nhắc rủi ro nhanh và giao tiếp dứt khoát với Incident Commander.",
+          "title": "Trình bày Blameless Postmortem & Action Items phòng ngừa",
+          "focus": "Ngôn ngữ không đổ lỗi cá nhân, tập trung vào lỗ hổng hệ thống.",
           "status": "next",
           "completed_date": ""
         }
@@ -687,15 +687,15 @@
       "episode_num": 2,
       "track_id": "sf-sec",
       "name": "Salesforce Sharing, Visibility & Security Architecture",
-      "completed_count": 2,
+      "completed_count": 3,
       "total_count": 12,
-      "percent": 17,
+      "percent": 25,
       "next_lesson": {
-        "index": 3,
-        "id": "sf-sec-03",
-        "level": "L1",
-        "title": "Implicit Sharing, Account/Opportunity Teams & Enterprise Territory Management",
-        "focus": "Những quy tắc chia sẻ ngầm hay gây bất ngờ khi audit quyền và khi nào cần chuyển từ Role sang Territory Management.",
+        "index": 4,
+        "id": "sf-sec-04",
+        "level": "L2",
+        "title": "Apex Managed Sharing & Sharing Recalculation ở quy mô LDV",
+        "focus": "Bảng __Share hoạt động ra sao, cách xử lý Defer Sharing Calculations và Parallel Sharing Rule Recalculation.",
         "status": "next",
         "completed_date": ""
       },
@@ -724,8 +724,8 @@
           "level": "L1",
           "title": "Implicit Sharing, Account/Opportunity Teams & Enterprise Territory Management",
           "focus": "Những quy tắc chia sẻ ngầm hay gây bất ngờ khi audit quyền và khi nào cần chuyển từ Role sang Territory Management.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-23"
         },
         {
           "index": 4,
@@ -733,7 +733,7 @@
           "level": "L2",
           "title": "Apex Managed Sharing & Sharing Recalculation ở quy mô LDV",
           "focus": "Bảng __Share hoạt động ra sao, cách xử lý Defer Sharing Calculations và Parallel Sharing Rule Recalculation.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1319,15 +1319,15 @@
       "episode_num": 3,
       "track_id": "eng-incident",
       "name": "Production Incidents, Debugging & War Room Communication",
-      "completed_count": 2,
+      "completed_count": 3,
       "total_count": 4,
-      "percent": 50,
+      "percent": 75,
       "next_lesson": {
-        "index": 3,
-        "id": "eng-wed-03",
+        "index": 4,
+        "id": "eng-wed-04",
         "level": "B2",
-        "title": "Đề xuất Hotfix vs Rollback trước áp lực thời gian",
-        "focus": "Cân nhắc rủi ro nhanh và giao tiếp dứt khoát với Incident Commander.",
+        "title": "Trình bày Blameless Postmortem & Action Items phòng ngừa",
+        "focus": "Ngôn ngữ không đổ lỗi cá nhân, tập trung vào lỗ hổng hệ thống.",
         "status": "next",
         "completed_date": ""
       },
@@ -1356,8 +1356,8 @@
           "level": "B2",
           "title": "Đề xuất Hotfix vs Rollback trước áp lực thời gian",
           "focus": "Cân nhắc rủi ro nhanh và giao tiếp dứt khoát với Incident Commander.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-23"
         },
         {
           "index": 4,
@@ -1365,7 +1365,7 @@
           "level": "B2",
           "title": "Trình bày Blameless Postmortem & Action Items phòng ngừa",
           "focus": "Ngôn ngữ không đổ lỗi cá nhân, tập trung vào lỗ hổng hệ thống.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         }
       ]
@@ -1487,6 +1487,38 @@
   ],
   "topic_queue": [],
   "history": [
+    {
+      "date": "2026-12-23",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Wednesday",
+      "title": "Chuyển dịch tư duy từ Senior Developer sang Solution Architect: Những thói quen cũ cần bỏ",
+      "topic": "Senior to Architect Mindset Shift"
+    },
+    {
+      "date": "2026-12-23",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Wednesday",
+      "title": "Đề xuất Hotfix hay Rollback trước áp lực thời gian trong Production War Room",
+      "topic": "Hotfix vs Rollback under time pressure in Production Incident"
+    },
+    {
+      "date": "2026-12-23",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Wednesday",
+      "title": "Tập 2/4: Implicit Sharing, Account/Opportunity Teams & Enterprise Territory Management",
+      "topic": "Implicit Sharing, Account/Opportunity Teams & Enterprise Territory Management"
+    },
+    {
+      "date": "2026-12-23",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Wednesday",
+      "title": "Cron-Cast Morning: SpaceX Bắt Kép Starship, Anthropic Trấn An Lượng Tử, và Man Utd Săn Ivan Toney",
+      "topic": "Bản tin công nghệ, kinh tế, enterprise tech và bóng đá mật độ cao ngày 23/12/2026"
+    },
     {
       "date": "2026-12-21",
       "session": "morning",

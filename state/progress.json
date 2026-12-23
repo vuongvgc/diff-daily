@@ -160,6 +160,20 @@
       "date": "2026-12-21",
       "title": "Báo cáo task bị trễ hạn một cách chuyên nghiệp mà không đổ lỗi",
       "episode_num": 3
+    },
+    {
+      "lesson_id": "sf-sec-03",
+      "track_id": "sf-sec",
+      "date": "2026-12-23",
+      "title": "Implicit Sharing, Account/Opportunity Teams & Enterprise Territory Management",
+      "episode_num": 2
+    },
+    {
+      "lesson_id": "eng-wed-03",
+      "track_id": "eng-incident",
+      "date": "2026-12-23",
+      "title": "Đề xuất Hotfix vs Rollback trước áp lực thời gian",
+      "episode_num": 3
     }
   ]
 }
