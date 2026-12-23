@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23 23:02 ICT",
+  "generated_at": "2026-12-23 23:25 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,9 +7,9 @@
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 12,
+    "ep2_done": 13,
     "ep2_total": 72,
-    "ep2_percent": 17,
+    "ep2_percent": 18,
     "ep3_done": 13,
     "ep3_total": 20,
     "ep3_percent": 65,
@@ -158,14 +158,14 @@
         "description": "OWD, Role Hierarchy, Sharing Rules, Apex Managed Sharing, Implicit Sharing, Shield Encryption, Event Monitoring & Identity (SSO/OAuth 2.0).",
         "is_weekly_review": false,
         "track_id": "sf-sec",
-        "completed_count": 4,
+        "completed_count": 5,
         "total_count": 12,
         "next_lesson": {
-          "index": 5,
-          "id": "sf-sec-05",
+          "index": 6,
+          "id": "sf-sec-06",
           "level": "L2",
-          "title": "External Sharing Model cho Experience Cloud (Customer & Partner Portals)",
-          "focus": "External OWD, Sharing Sets, Share Groups, Super Users và cách tránh lộ dữ liệu khách hàng trên portal.",
+          "title": "Salesforce Identity & SSO: SAML 2.0, OpenID Connect (OIDC) & My Domain",
+          "focus": "SP-Initiated vs IdP-Initiated SSO, JIT Provisioning và tích hợp với Okta / Entra ID (Azure AD).",
           "status": "next",
           "completed_date": ""
         }
@@ -679,15 +679,15 @@
       "episode_num": 2,
       "track_id": "sf-sec",
       "name": "Salesforce Sharing, Visibility & Security Architecture",
-      "completed_count": 4,
+      "completed_count": 5,
       "total_count": 12,
-      "percent": 33,
+      "percent": 42,
       "next_lesson": {
-        "index": 5,
-        "id": "sf-sec-05",
+        "index": 6,
+        "id": "sf-sec-06",
         "level": "L2",
-        "title": "External Sharing Model cho Experience Cloud (Customer & Partner Portals)",
-        "focus": "External OWD, Sharing Sets, Share Groups, Super Users và cách tránh lộ dữ liệu khách hàng trên portal.",
+        "title": "Salesforce Identity & SSO: SAML 2.0, OpenID Connect (OIDC) & My Domain",
+        "focus": "SP-Initiated vs IdP-Initiated SSO, JIT Provisioning và tích hợp với Okta / Entra ID (Azure AD).",
         "status": "next",
         "completed_date": ""
       },
@@ -734,8 +734,8 @@
           "level": "L2",
           "title": "External Sharing Model cho Experience Cloud (Customer & Partner Portals)",
           "focus": "External OWD, Sharing Sets, Share Groups, Super Users và cách tránh lộ dữ liệu khách hàng trên portal.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-23"
         },
         {
           "index": 6,
@@ -743,7 +743,7 @@
           "level": "L2",
           "title": "Salesforce Identity & SSO: SAML 2.0, OpenID Connect (OIDC) & My Domain",
           "focus": "SP-Initiated vs IdP-Initiated SSO, JIT Provisioning và tích hợp với Okta / Entra ID (Azure AD).",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1484,8 +1484,8 @@
       "session": "afternoon",
       "episode_num": 4,
       "day_name": "Wednesday",
-      "title": "Từ Senior Developer đến Solution Architect: Gỡ bỏ gánh nặng mã nguồn để vươn tầm chiến lược",
-      "topic": "Chuyển dịch tư duy từ Senior Developer sang Solution/Technical Architect: Những thói quen cũ cần bỏ"
+      "title": "Nói chuyện với C-Level: Quy đổi Technical Debt thành ngôn ngữ ROI",
+      "topic": "Nói chuyện với C-Level (CTO/CFO): Quy đổi Technical Debt và Refactor thành bài toán ROI & rủi ro kinh doanh"
     },
     {
       "date": "2026-12-23",
@@ -1516,8 +1516,8 @@
       "session": "afternoon",
       "episode_num": 2,
       "day_name": "Wednesday",
-      "title": "Apex Managed Sharing & Recalculation ở Quy Mô LDV: Giải Pháp Kiến Trúc Tối Thượng Cho Enterprise",
-      "topic": "Apex Managed Sharing & Sharing Recalculation ở quy mô LDV"
+      "title": "Tập 5: External Sharing Model cho Experience Cloud - Khi Bảo Mật Doanh Nghiệp Gặp Gỡ Khách Hàng Và Đối Tác",
+      "topic": "External Sharing Model cho Experience Cloud (Customer & Partner Portals)"
     },
     {
       "date": "2026-12-23",

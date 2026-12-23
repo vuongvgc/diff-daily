@@ -188,6 +188,13 @@
       "date": "2026-12-23",
       "title": "Trình bày Blameless Postmortem & Action Items phòng ngừa",
       "episode_num": 3
+    },
+    {
+      "lesson_id": "sf-sec-05",
+      "track_id": "sf-sec",
+      "date": "2026-12-23",
+      "title": "External Sharing Model cho Experience Cloud (Customer & Partner Portals)",
+      "episode_num": 2
     }
   ]
 }
