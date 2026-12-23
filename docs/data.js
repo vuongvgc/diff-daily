@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-23 16:09 ICT",
+  "generated_at": "2026-12-23 17:29 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@ window.__DASHBOARD_DATA__ = {
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 11,
+    "ep2_done": 12,
     "ep2_total": 72,
-    "ep2_percent": 15,
+    "ep2_percent": 17,
     "ep3_done": 12,
     "ep3_total": 20,
     "ep3_percent": 60,
     "queue_count": 0,
-    "episodes_generated": 55,
+    "episodes_generated": 56,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -158,14 +158,14 @@ window.__DASHBOARD_DATA__ = {
         "description": "OWD, Role Hierarchy, Sharing Rules, Apex Managed Sharing, Implicit Sharing, Shield Encryption, Event Monitoring & Identity (SSO/OAuth 2.0).",
         "is_weekly_review": false,
         "track_id": "sf-sec",
-        "completed_count": 3,
+        "completed_count": 4,
         "total_count": 12,
         "next_lesson": {
-          "index": 4,
-          "id": "sf-sec-04",
+          "index": 5,
+          "id": "sf-sec-05",
           "level": "L2",
-          "title": "Apex Managed Sharing & Sharing Recalculation ở quy mô LDV",
-          "focus": "Bảng __Share hoạt động ra sao, cách xử lý Defer Sharing Calculations và Parallel Sharing Rule Recalculation.",
+          "title": "External Sharing Model cho Experience Cloud (Customer & Partner Portals)",
+          "focus": "External OWD, Sharing Sets, Share Groups, Super Users và cách tránh lộ dữ liệu khách hàng trên portal.",
           "status": "next",
           "completed_date": ""
         }
@@ -687,15 +687,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 2,
       "track_id": "sf-sec",
       "name": "Salesforce Sharing, Visibility & Security Architecture",
-      "completed_count": 3,
+      "completed_count": 4,
       "total_count": 12,
-      "percent": 25,
+      "percent": 33,
       "next_lesson": {
-        "index": 4,
-        "id": "sf-sec-04",
+        "index": 5,
+        "id": "sf-sec-05",
         "level": "L2",
-        "title": "Apex Managed Sharing & Sharing Recalculation ở quy mô LDV",
-        "focus": "Bảng __Share hoạt động ra sao, cách xử lý Defer Sharing Calculations và Parallel Sharing Rule Recalculation.",
+        "title": "External Sharing Model cho Experience Cloud (Customer & Partner Portals)",
+        "focus": "External OWD, Sharing Sets, Share Groups, Super Users và cách tránh lộ dữ liệu khách hàng trên portal.",
         "status": "next",
         "completed_date": ""
       },
@@ -733,8 +733,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "L2",
           "title": "Apex Managed Sharing & Sharing Recalculation ở quy mô LDV",
           "focus": "Bảng __Share hoạt động ra sao, cách xử lý Defer Sharing Calculations và Parallel Sharing Rule Recalculation.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-23"
         },
         {
           "index": 5,
@@ -742,7 +742,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "L2",
           "title": "External Sharing Model cho Experience Cloud (Customer & Partner Portals)",
           "focus": "External OWD, Sharing Sets, Share Groups, Super Users và cách tránh lộ dữ liệu khách hàng trên portal.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1510,6 +1510,14 @@ window.__DASHBOARD_DATA__ = {
       "day_name": "Wednesday",
       "title": "Tập 2/4: Implicit Sharing, Account/Opportunity Teams & Enterprise Territory Management",
       "topic": "Implicit Sharing, Account/Opportunity Teams & Enterprise Territory Management"
+    },
+    {
+      "date": "2026-12-23",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Wednesday",
+      "title": "Apex Managed Sharing & Recalculation ở Quy Mô LDV: Giải Pháp Kiến Trúc Tối Thượng Cho Enterprise",
+      "topic": "Apex Managed Sharing & Sharing Recalculation ở quy mô LDV"
     },
     {
       "date": "2026-12-23",

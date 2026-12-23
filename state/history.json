@@ -433,6 +433,14 @@
       "day_name": "Wednesday",
       "title": "Chuyển dịch tư duy từ Senior Developer sang Solution Architect: Những thói quen cũ cần bỏ",
       "topic": "Senior to Architect Mindset Shift"
+    },
+    {
+      "date": "2026-12-23",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Wednesday",
+      "title": "Apex Managed Sharing & Recalculation ở Quy Mô LDV: Giải Pháp Kiến Trúc Tối Thượng Cho Enterprise",
+      "topic": "Apex Managed Sharing & Sharing Recalculation ở quy mô LDV"
     }
   ]
 }
