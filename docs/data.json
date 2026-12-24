@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24 23:06 ICT",
+  "generated_at": "2026-12-24 23:42 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 14,
+    "ep2_done": 15,
     "ep2_total": 72,
-    "ep2_percent": 19,
+    "ep2_percent": 21,
     "ep3_done": 14,
     "ep3_total": 20,
     "ep3_percent": 70,
     "queue_count": 0,
-    "episodes_generated": 64,
+    "episodes_generated": 65,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -211,14 +211,14 @@
         "description": "Integration Patterns, Platform Events, Change Data Capture (CDC), Pub/Sub API (gRPC), MuleSoft, Named Credentials, External Services & Idempotency.",
         "is_weekly_review": false,
         "track_id": "sf-int",
-        "completed_count": 3,
+        "completed_count": 4,
         "total_count": 12,
         "next_lesson": {
-          "index": 4,
-          "id": "sf-int-04",
+          "index": 5,
+          "id": "sf-int-05",
           "level": "L2",
-          "title": "Event-Driven Architecture với Platform Events & Pub/Sub API (gRPC)",
-          "focus": "Publish Immediately vs After Commit, Replay ID (72h retention), High-Volume Platform Events và thiết kế subscriber idempotent.",
+          "title": "Change Data Capture (CDC): Đồng bộ dữ liệu thời gian thực sang ERP & Data Lake",
+          "focus": "Cơ chế phát hiện thay đổi ở tầng DB, gap events, overflow events và so sánh CDC vs Platform Events vs Outbound Messages.",
           "status": "next",
           "completed_date": ""
         }
@@ -800,15 +800,15 @@
       "episode_num": 2,
       "track_id": "sf-int",
       "name": "Salesforce Integration & Event-Driven Architecture",
-      "completed_count": 3,
+      "completed_count": 4,
       "total_count": 12,
-      "percent": 25,
+      "percent": 33,
       "next_lesson": {
-        "index": 4,
-        "id": "sf-int-04",
+        "index": 5,
+        "id": "sf-int-05",
         "level": "L2",
-        "title": "Event-Driven Architecture với Platform Events & Pub/Sub API (gRPC)",
-        "focus": "Publish Immediately vs After Commit, Replay ID (72h retention), High-Volume Platform Events và thiết kế subscriber idempotent.",
+        "title": "Change Data Capture (CDC): Đồng bộ dữ liệu thời gian thực sang ERP & Data Lake",
+        "focus": "Cơ chế phát hiện thay đổi ở tầng DB, gap events, overflow events và so sánh CDC vs Platform Events vs Outbound Messages.",
         "status": "next",
         "completed_date": ""
       },
@@ -846,8 +846,8 @@
           "level": "L2",
           "title": "Event-Driven Architecture với Platform Events & Pub/Sub API (gRPC)",
           "focus": "Publish Immediately vs After Commit, Replay ID (72h retention), High-Volume Platform Events và thiết kế subscriber idempotent.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-24"
         },
         {
           "index": 5,
@@ -855,7 +855,7 @@
           "level": "L2",
           "title": "Change Data Capture (CDC): Đồng bộ dữ liệu thời gian thực sang ERP & Data Lake",
           "focus": "Cơ chế phát hiện thay đổi ở tầng DB, gap events, overflow events và so sánh CDC vs Platform Events vs Outbound Messages.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1468,8 +1468,8 @@
       "session": "afternoon",
       "episode_num": 4,
       "day_name": "Thursday",
-      "title": "Giải mã Lý thuyết Nút thắt trong The Phoenix Project: Tìm đúng cổ chai duy nhất để tối ưu hóa toàn cục",
-      "topic": "The Phoenix Project & Theory of Constraints: Tìm đúng cổ chai duy nhất đang kìm hãm cả tổ chức"
+      "title": "Atomic Habits: Vì sao hệ thống chiến thắng mục tiêu",
+      "topic": "Atomic Habits & Hệ thống hóa thói quen trong chiến lược và kỹ nghệ phần mềm"
     },
     {
       "date": "2026-12-24",
@@ -1484,8 +1484,8 @@
       "session": "afternoon",
       "episode_num": 3,
       "day_name": "Thursday",
-      "title": "Tập 3: Architecture Design Review, Trade-offs và Client Discovery - Tắm Tiếng Anh Thực Chiến",
-      "topic": "Architecture Design Review, Trade-offs and Client Discovery in Software and Salesforce Projects"
+      "title": "Tập 3: Architecture Design Review, Trade-offs & Client Discovery",
+      "topic": "Architecture Design Review, Trade-offs & Client Discovery"
     },
     {
       "date": "2026-12-24",
@@ -1494,6 +1494,14 @@
       "day_name": "Thursday",
       "title": "Salesforce Integration Deep Dive: Outbound Callouts An Toàn Với Legacy vs Modern Named Credentials & External Services",
       "topic": "Outbound Callouts an toàn: Named Credentials, External Credentials & External Services"
+    },
+    {
+      "date": "2026-12-24",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Thursday",
+      "title": "Tập 4: Event-Driven Architecture trên Salesforce với High-Volume Platform Events và Pub/Sub API (gRPC)",
+      "topic": "Event-Driven Architecture với Platform Events, Publish Behavior (Publish Immediately vs After Commit), Replay ID 72h, Pub/Sub API (gRPC) và Thiết kế Subscriber Idempotent"
     },
     {
       "date": "2026-12-24",

@@ -209,6 +209,13 @@
       "date": "2026-12-24",
       "title": "Chốt phương án kỹ thuật & thống nhất Milestone triển khai",
       "episode_num": 3
+    },
+    {
+      "lesson_id": "sf-int-04",
+      "track_id": "sf-int",
+      "date": "2026-12-24",
+      "title": "Event-Driven Architecture với Platform Events & Pub/Sub API (gRPC)",
+      "episode_num": 2
     }
   ]
 }
