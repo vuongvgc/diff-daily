@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-24 07:39 ICT",
+  "generated_at": "2026-12-24 23:06 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -14,7 +14,7 @@ window.__DASHBOARD_DATA__ = {
     "ep3_total": 20,
     "ep3_percent": 70,
     "queue_count": 0,
-    "episodes_generated": 62,
+    "episodes_generated": 64,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -1465,11 +1465,27 @@ window.__DASHBOARD_DATA__ = {
     },
     {
       "date": "2026-12-24",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Thursday",
+      "title": "Giải mã Lý thuyết Nút thắt trong The Phoenix Project: Tìm đúng cổ chai duy nhất để tối ưu hóa toàn cục",
+      "topic": "The Phoenix Project & Theory of Constraints: Tìm đúng cổ chai duy nhất đang kìm hãm cả tổ chức"
+    },
+    {
+      "date": "2026-12-24",
       "session": "morning",
       "episode_num": 3,
       "day_name": "Thursday",
       "title": "Chốt Phương Án Kỹ Thuật & Milestone Triển Khai Trong Dự Án Phần Mềm",
       "topic": "Finalizing technical approach and deployment milestone alignment"
+    },
+    {
+      "date": "2026-12-24",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Thursday",
+      "title": "Tập 3: Architecture Design Review, Trade-offs và Client Discovery - Tắm Tiếng Anh Thực Chiến",
+      "topic": "Architecture Design Review, Trade-offs and Client Discovery in Software and Salesforce Projects"
     },
     {
       "date": "2026-12-24",
