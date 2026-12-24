@@ -457,6 +457,38 @@
       "day_name": "Wednesday",
       "title": "Nói chuyện với C-Level: Quy đổi Technical Debt thành ngôn ngữ ROI",
       "topic": "Nói chuyện với C-Level (CTO/CFO): Quy đổi Technical Debt và Refactor thành bài toán ROI & rủi ro kinh doanh"
+    },
+    {
+      "date": "2026-12-24",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Thursday",
+      "title": "Cron-Cast Morning: Sam Altman đòi lập cơ quan AI liên bang, Cloudflare cảnh báo tấn công mạng tăng 3.000% và Al-Nassr đoạt Siêu cúp Saudi",
+      "topic": "Bản tin tổng hợp tin nóng công nghệ, kinh tế vĩ mô và thể thao ngày 24/12/2026"
+    },
+    {
+      "date": "2026-12-24",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Thursday",
+      "title": "Salesforce Integration Deep Dive: Outbound Callouts An Toàn Với Legacy vs Modern Named Credentials & External Services",
+      "topic": "Outbound Callouts an toàn: Named Credentials, External Credentials & External Services"
+    },
+    {
+      "date": "2026-12-24",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Thursday",
+      "title": "Chốt Phương Án Kỹ Thuật & Milestone Triển Khai Trong Dự Án Phần Mềm",
+      "topic": "Finalizing technical approach and deployment milestone alignment"
+    },
+    {
+      "date": "2026-12-24",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Thursday",
+      "title": "Giải mã The Phoenix Project & Theory of Constraints: Định vị cổ chai để tối ưu toàn hệ thống",
+      "topic": "The Phoenix Project & Theory of Constraints trong Engineering"
     }
   ]
 }

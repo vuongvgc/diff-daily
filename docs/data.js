@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-23 23:25 ICT",
+  "generated_at": "2026-12-24 07:39 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@ window.__DASHBOARD_DATA__ = {
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 13,
+    "ep2_done": 14,
     "ep2_total": 72,
-    "ep2_percent": 18,
-    "ep3_done": 13,
+    "ep2_percent": 19,
+    "ep3_done": 14,
     "ep3_total": 20,
-    "ep3_percent": 65,
+    "ep3_percent": 70,
     "queue_count": 0,
-    "episodes_generated": 58,
+    "episodes_generated": 62,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -211,14 +211,14 @@ window.__DASHBOARD_DATA__ = {
         "description": "Integration Patterns, Platform Events, Change Data Capture (CDC), Pub/Sub API (gRPC), MuleSoft, Named Credentials, External Services & Idempotency.",
         "is_weekly_review": false,
         "track_id": "sf-int",
-        "completed_count": 2,
+        "completed_count": 3,
         "total_count": 12,
         "next_lesson": {
-          "index": 3,
-          "id": "sf-int-03",
-          "level": "L1",
-          "title": "Outbound Callouts an toàn: Named Credentials, External Credentials & External Services",
-          "focus": "Tách biệt cấu hình bảo mật khỏi code Apex, dùng OpenAPI schema gọi API ngoài bằng Flow/Apex không cần boilerplate.",
+          "index": 4,
+          "id": "sf-int-04",
+          "level": "L2",
+          "title": "Event-Driven Architecture với Platform Events & Pub/Sub API (gRPC)",
+          "focus": "Publish Immediately vs After Commit, Replay ID (72h retention), High-Volume Platform Events và thiết kế subscriber idempotent.",
           "status": "next",
           "completed_date": ""
         }
@@ -229,17 +229,9 @@ window.__DASHBOARD_DATA__ = {
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về trình bày giải pháp kiến trúc, phân tích trade-offs và trả lời câu hỏi hóc búa từ khách hàng/Architect (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-design",
-        "completed_count": 3,
+        "completed_count": 4,
         "total_count": 4,
-        "next_lesson": {
-          "index": 4,
-          "id": "eng-thu-04",
-          "level": "B2",
-          "title": "Chốt phương án kỹ thuật & thống nhất Milestone triển khai",
-          "focus": "Tổng hợp ý kiến, chốt quyết định (alignment) và phân chia phase.",
-          "status": "next",
-          "completed_date": ""
-        }
+        "next_lesson": null
       },
       "episode_4": {
         "theme": "Điểm Sách Kinh Điển & Mental Models",
@@ -808,15 +800,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 2,
       "track_id": "sf-int",
       "name": "Salesforce Integration & Event-Driven Architecture",
-      "completed_count": 2,
+      "completed_count": 3,
       "total_count": 12,
-      "percent": 17,
+      "percent": 25,
       "next_lesson": {
-        "index": 3,
-        "id": "sf-int-03",
-        "level": "L1",
-        "title": "Outbound Callouts an toàn: Named Credentials, External Credentials & External Services",
-        "focus": "Tách biệt cấu hình bảo mật khỏi code Apex, dùng OpenAPI schema gọi API ngoài bằng Flow/Apex không cần boilerplate.",
+        "index": 4,
+        "id": "sf-int-04",
+        "level": "L2",
+        "title": "Event-Driven Architecture với Platform Events & Pub/Sub API (gRPC)",
+        "focus": "Publish Immediately vs After Commit, Replay ID (72h retention), High-Volume Platform Events và thiết kế subscriber idempotent.",
         "status": "next",
         "completed_date": ""
       },
@@ -845,8 +837,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "L1",
           "title": "Outbound Callouts an toàn: Named Credentials, External Credentials & External Services",
           "focus": "Tách biệt cấu hình bảo mật khỏi code Apex, dùng OpenAPI schema gọi API ngoài bằng Flow/Apex không cần boilerplate.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-24"
         },
         {
           "index": 4,
@@ -854,7 +846,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "L2",
           "title": "Event-Driven Architecture với Platform Events & Pub/Sub API (gRPC)",
           "focus": "Publish Immediately vs After Commit, Replay ID (72h retention), High-Volume Platform Events và thiết kế subscriber idempotent.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1360,18 +1352,10 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 3,
       "track_id": "eng-design",
       "name": "Architecture Design Review, Trade-offs & Client Discovery",
-      "completed_count": 3,
+      "completed_count": 4,
       "total_count": 4,
-      "percent": 75,
-      "next_lesson": {
-        "index": 4,
-        "id": "eng-thu-04",
-        "level": "B2",
-        "title": "Chốt phương án kỹ thuật & thống nhất Milestone triển khai",
-        "focus": "Tổng hợp ý kiến, chốt quyết định (alignment) và phân chia phase.",
-        "status": "next",
-        "completed_date": ""
-      },
+      "percent": 100,
+      "next_lesson": null,
       "lessons": [
         {
           "index": 1,
@@ -1406,8 +1390,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "B2",
           "title": "Chốt phương án kỹ thuật & thống nhất Milestone triển khai",
           "focus": "Tổng hợp ý kiến, chốt quyết định (alignment) và phân chia phase.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-24"
         }
       ]
     },
@@ -1471,6 +1455,38 @@ window.__DASHBOARD_DATA__ = {
   ],
   "topic_queue": [],
   "history": [
+    {
+      "date": "2026-12-24",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Thursday",
+      "title": "Giải mã The Phoenix Project & Theory of Constraints: Định vị cổ chai để tối ưu toàn hệ thống",
+      "topic": "The Phoenix Project & Theory of Constraints trong Engineering"
+    },
+    {
+      "date": "2026-12-24",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Thursday",
+      "title": "Chốt Phương Án Kỹ Thuật & Milestone Triển Khai Trong Dự Án Phần Mềm",
+      "topic": "Finalizing technical approach and deployment milestone alignment"
+    },
+    {
+      "date": "2026-12-24",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Thursday",
+      "title": "Salesforce Integration Deep Dive: Outbound Callouts An Toàn Với Legacy vs Modern Named Credentials & External Services",
+      "topic": "Outbound Callouts an toàn: Named Credentials, External Credentials & External Services"
+    },
+    {
+      "date": "2026-12-24",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Thursday",
+      "title": "Cron-Cast Morning: Sam Altman đòi lập cơ quan AI liên bang, Cloudflare cảnh báo tấn công mạng tăng 3.000% và Al-Nassr đoạt Siêu cúp Saudi",
+      "topic": "Bản tin tổng hợp tin nóng công nghệ, kinh tế vĩ mô và thể thao ngày 24/12/2026"
+    },
     {
       "date": "2026-12-23",
       "session": "morning",

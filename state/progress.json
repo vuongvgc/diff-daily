@@ -195,6 +195,20 @@
       "date": "2026-12-23",
       "title": "External Sharing Model cho Experience Cloud (Customer & Partner Portals)",
       "episode_num": 2
+    },
+    {
+      "lesson_id": "sf-int-03",
+      "track_id": "sf-int",
+      "date": "2026-12-24",
+      "title": "Outbound Callouts an toàn: Named Credentials, External Credentials & External Services",
+      "episode_num": 2
+    },
+    {
+      "lesson_id": "eng-thu-04",
+      "track_id": "eng-design",
+      "date": "2026-12-24",
+      "title": "Chốt phương án kỹ thuật & thống nhất Milestone triển khai",
+      "episode_num": 3
     }
   ]
 }
