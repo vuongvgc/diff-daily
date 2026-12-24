@@ -513,6 +513,38 @@
       "day_name": "Thursday",
       "title": "Atomic Habits: Vì sao hệ thống chiến thắng mục tiêu",
       "topic": "Atomic Habits & Hệ thống hóa thói quen trong chiến lược và kỹ nghệ phần mềm"
+    },
+    {
+      "date": "2026-12-25",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Friday",
+      "title": "Cron-Cast Morning: Tin Nóng 24h & Nhịp Đập Công Nghệ - Thứ Sáu, 24/12/2026",
+      "topic": "Bản tin tổng hợp nóng 24h về AI, Kỹ thuật phần mềm, Kinh tế vĩ mô và Bóng đá cuối năm 2026"
+    },
+    {
+      "date": "2026-12-25",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Friday",
+      "title": "Einstein Trust Layer: Data Masking, Zero Data Retention và Vận hành AI An toàn trong Enterprise",
+      "topic": "Einstein Trust Layer: Data Masking, Zero Data Retention & Toxicity Guardrails"
+    },
+    {
+      "date": "2026-12-25",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Friday",
+      "title": "Tập 3: Giải thích vấn đề kỹ thuật phức tạp cho Stakeholder không chuyên Tech & Phản xạ thực chiến",
+      "topic": "Explaining complex technical problems and trade-offs to non-technical stakeholders using analogies and business impact"
+    },
+    {
+      "date": "2026-12-25",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Friday",
+      "title": "Tập 4: Tận dụng AI để solo-build sản phẩm nhỏ - Chọn bài toán, tinh gọn kiến trúc và tránh bẫy over-engineering",
+      "topic": "Tận dụng AI để solo-build sản phẩm nhỏ (Micro-SaaS): Chọn bài toán, kiến trúc tinh gọn và tránh bẫy over-engineering"
     }
   ]
 }

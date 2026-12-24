@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-24 23:42 ICT",
+  "generated_at": "2026-12-25 05:59 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@ window.__DASHBOARD_DATA__ = {
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 15,
+    "ep2_done": 16,
     "ep2_total": 72,
-    "ep2_percent": 21,
-    "ep3_done": 14,
+    "ep2_percent": 22,
+    "ep3_done": 15,
     "ep3_total": 20,
-    "ep3_percent": 70,
+    "ep3_percent": 75,
     "queue_count": 0,
-    "episodes_generated": 65,
+    "episodes_generated": 69,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -264,14 +264,14 @@ window.__DASHBOARD_DATA__ = {
         "description": "Apex Async Architecture, Agentforce (Atlas Reasoning Engine, Topics, Actions, Trust Layer), Data Cloud RAG và Enterprise CI/CD với Unlocked Packages.",
         "is_weekly_review": false,
         "track_id": "sf-ai",
-        "completed_count": 2,
+        "completed_count": 3,
         "total_count": 12,
         "next_lesson": {
-          "index": 3,
-          "id": "sf-ai-03",
-          "level": "L1",
-          "title": "Einstein Trust Layer: Data Masking, Zero Data Retention & Toxicity Guardrails",
-          "focus": "Kiến trúc bảo mật giúp doanh nghiệp dùng LLM với dữ liệu CRM nhạy cảm mà không lo rò rỉ PII.",
+          "index": 4,
+          "id": "sf-ai-04",
+          "level": "L2",
+          "title": "Prompt Builder & Grounding với CRM Data, Flow và Apex",
+          "focus": "Thiết kế Prompt Template chuẩn, kiểm soát context window, chi phí Einstein Requests và tránh hallucination.",
           "status": "next",
           "completed_date": ""
         }
@@ -282,14 +282,14 @@ window.__DASHBOARD_DATA__ = {
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về thương lượng scope/deadline với PM/khách hàng và giải thích vấn đề kỹ thuật dễ hiểu (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-slack",
-        "completed_count": 2,
+        "completed_count": 3,
         "total_count": 4,
         "next_lesson": {
-          "index": 3,
-          "id": "eng-fri-03",
+          "index": 4,
+          "id": "eng-fri-04",
           "level": "B2",
-          "title": "Giải thích vấn đề kỹ thuật phức tạp cho Stakeholder không chuyên Tech",
-          "focus": "Dùng phép ẩn dụ (analogy) và quy đổi sang tác động kinh doanh/người dùng.",
+          "title": "Gửi bản cập nhật cuối tuần (Weekly Wrap-up) tạo uy tín với Manager",
+          "focus": "Làm nổi bật kết quả (outcomes), rủi ro sắp tới và kế hoạch tuần sau.",
           "status": "next",
           "completed_date": ""
         }
@@ -929,15 +929,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 2,
       "track_id": "sf-ai",
       "name": "Salesforce Async, Agentforce AI & Enterprise DevOps",
-      "completed_count": 2,
+      "completed_count": 3,
       "total_count": 12,
-      "percent": 17,
+      "percent": 25,
       "next_lesson": {
-        "index": 3,
-        "id": "sf-ai-03",
-        "level": "L1",
-        "title": "Einstein Trust Layer: Data Masking, Zero Data Retention & Toxicity Guardrails",
-        "focus": "Kiến trúc bảo mật giúp doanh nghiệp dùng LLM với dữ liệu CRM nhạy cảm mà không lo rò rỉ PII.",
+        "index": 4,
+        "id": "sf-ai-04",
+        "level": "L2",
+        "title": "Prompt Builder & Grounding với CRM Data, Flow và Apex",
+        "focus": "Thiết kế Prompt Template chuẩn, kiểm soát context window, chi phí Einstein Requests và tránh hallucination.",
         "status": "next",
         "completed_date": ""
       },
@@ -966,8 +966,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "L1",
           "title": "Einstein Trust Layer: Data Masking, Zero Data Retention & Toxicity Guardrails",
           "focus": "Kiến trúc bảo mật giúp doanh nghiệp dùng LLM với dữ liệu CRM nhạy cảm mà không lo rò rỉ PII.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-25"
         },
         {
           "index": 4,
@@ -975,7 +975,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "L2",
           "title": "Prompt Builder & Grounding với CRM Data, Flow và Apex",
           "focus": "Thiết kế Prompt Template chuẩn, kiểm soát context window, chi phí Einstein Requests và tránh hallucination.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1401,15 +1401,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 3,
       "track_id": "eng-slack",
       "name": "Stakeholder Alignment, Scope Negotiation & Executive Updates",
-      "completed_count": 2,
+      "completed_count": 3,
       "total_count": 4,
-      "percent": 50,
+      "percent": 75,
       "next_lesson": {
-        "index": 3,
-        "id": "eng-fri-03",
+        "index": 4,
+        "id": "eng-fri-04",
         "level": "B2",
-        "title": "Giải thích vấn đề kỹ thuật phức tạp cho Stakeholder không chuyên Tech",
-        "focus": "Dùng phép ẩn dụ (analogy) và quy đổi sang tác động kinh doanh/người dùng.",
+        "title": "Gửi bản cập nhật cuối tuần (Weekly Wrap-up) tạo uy tín với Manager",
+        "focus": "Làm nổi bật kết quả (outcomes), rủi ro sắp tới và kế hoạch tuần sau.",
         "status": "next",
         "completed_date": ""
       },
@@ -1438,8 +1438,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "B2",
           "title": "Giải thích vấn đề kỹ thuật phức tạp cho Stakeholder không chuyên Tech",
           "focus": "Dùng phép ẩn dụ (analogy) và quy đổi sang tác động kinh doanh/người dùng.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-25"
         },
         {
           "index": 4,
@@ -1447,7 +1447,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "B2",
           "title": "Gửi bản cập nhật cuối tuần (Weekly Wrap-up) tạo uy tín với Manager",
           "focus": "Làm nổi bật kết quả (outcomes), rủi ro sắp tới và kế hoạch tuần sau.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         }
       ]
@@ -1455,6 +1455,38 @@ window.__DASHBOARD_DATA__ = {
   ],
   "topic_queue": [],
   "history": [
+    {
+      "date": "2026-12-25",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Friday",
+      "title": "Tập 4: Tận dụng AI để solo-build sản phẩm nhỏ - Chọn bài toán, tinh gọn kiến trúc và tránh bẫy over-engineering",
+      "topic": "Tận dụng AI để solo-build sản phẩm nhỏ (Micro-SaaS): Chọn bài toán, kiến trúc tinh gọn và tránh bẫy over-engineering"
+    },
+    {
+      "date": "2026-12-25",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Friday",
+      "title": "Tập 3: Giải thích vấn đề kỹ thuật phức tạp cho Stakeholder không chuyên Tech & Phản xạ thực chiến",
+      "topic": "Explaining complex technical problems and trade-offs to non-technical stakeholders using analogies and business impact"
+    },
+    {
+      "date": "2026-12-25",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Friday",
+      "title": "Einstein Trust Layer: Data Masking, Zero Data Retention và Vận hành AI An toàn trong Enterprise",
+      "topic": "Einstein Trust Layer: Data Masking, Zero Data Retention & Toxicity Guardrails"
+    },
+    {
+      "date": "2026-12-25",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Friday",
+      "title": "Cron-Cast Morning: Tin Nóng 24h & Nhịp Đập Công Nghệ - Thứ Sáu, 24/12/2026",
+      "topic": "Bản tin tổng hợp nóng 24h về AI, Kỹ thuật phần mềm, Kinh tế vĩ mô và Bóng đá cuối năm 2026"
+    },
     {
       "date": "2026-12-24",
       "session": "morning",

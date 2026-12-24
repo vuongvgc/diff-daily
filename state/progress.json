@@ -216,6 +216,20 @@
       "date": "2026-12-24",
       "title": "Event-Driven Architecture với Platform Events & Pub/Sub API (gRPC)",
       "episode_num": 2
+    },
+    {
+      "lesson_id": "sf-ai-03",
+      "track_id": "sf-ai",
+      "date": "2026-12-25",
+      "title": "Einstein Trust Layer: Data Masking, Zero Data Retention & Toxicity Guardrails",
+      "episode_num": 2
+    },
+    {
+      "lesson_id": "eng-fri-03",
+      "track_id": "eng-slack",
+      "date": "2026-12-25",
+      "title": "Giải thích vấn đề kỹ thuật phức tạp cho Stakeholder không chuyên Tech",
+      "episode_num": 3
     }
   ]
 }
