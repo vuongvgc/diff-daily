@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-25 05:59 ICT",
+  "generated_at": "2026-12-25 23:12 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@ window.__DASHBOARD_DATA__ = {
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 16,
+    "ep2_done": 17,
     "ep2_total": 72,
-    "ep2_percent": 22,
-    "ep3_done": 15,
+    "ep2_percent": 24,
+    "ep3_done": 16,
     "ep3_total": 20,
-    "ep3_percent": 75,
+    "ep3_percent": 80,
     "queue_count": 0,
-    "episodes_generated": 69,
+    "episodes_generated": 72,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -264,14 +264,14 @@ window.__DASHBOARD_DATA__ = {
         "description": "Apex Async Architecture, Agentforce (Atlas Reasoning Engine, Topics, Actions, Trust Layer), Data Cloud RAG và Enterprise CI/CD với Unlocked Packages.",
         "is_weekly_review": false,
         "track_id": "sf-ai",
-        "completed_count": 3,
+        "completed_count": 4,
         "total_count": 12,
         "next_lesson": {
-          "index": 4,
-          "id": "sf-ai-04",
+          "index": 5,
+          "id": "sf-ai-05",
           "level": "L2",
-          "title": "Prompt Builder & Grounding với CRM Data, Flow và Apex",
-          "focus": "Thiết kế Prompt Template chuẩn, kiểm soát context window, chi phí Einstein Requests và tránh hallucination.",
+          "title": "Data Cloud Vector Database & RAG cho Agentforce",
+          "focus": "Đưa tài liệu PDF, Knowledge Articles và lịch sử Case vào Hybrid Search làm nguồn tri thức tin cậy cho AI Agents.",
           "status": "next",
           "completed_date": ""
         }
@@ -282,17 +282,9 @@ window.__DASHBOARD_DATA__ = {
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về thương lượng scope/deadline với PM/khách hàng và giải thích vấn đề kỹ thuật dễ hiểu (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-slack",
-        "completed_count": 3,
+        "completed_count": 4,
         "total_count": 4,
-        "next_lesson": {
-          "index": 4,
-          "id": "eng-fri-04",
-          "level": "B2",
-          "title": "Gửi bản cập nhật cuối tuần (Weekly Wrap-up) tạo uy tín với Manager",
-          "focus": "Làm nổi bật kết quả (outcomes), rủi ro sắp tới và kế hoạch tuần sau.",
-          "status": "next",
-          "completed_date": ""
-        }
+        "next_lesson": null
       },
       "episode_4": {
         "theme": "AI Architecture & Sản Phẩm AI Thực Chiến",
@@ -929,15 +921,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 2,
       "track_id": "sf-ai",
       "name": "Salesforce Async, Agentforce AI & Enterprise DevOps",
-      "completed_count": 3,
+      "completed_count": 4,
       "total_count": 12,
-      "percent": 25,
+      "percent": 33,
       "next_lesson": {
-        "index": 4,
-        "id": "sf-ai-04",
+        "index": 5,
+        "id": "sf-ai-05",
         "level": "L2",
-        "title": "Prompt Builder & Grounding với CRM Data, Flow và Apex",
-        "focus": "Thiết kế Prompt Template chuẩn, kiểm soát context window, chi phí Einstein Requests và tránh hallucination.",
+        "title": "Data Cloud Vector Database & RAG cho Agentforce",
+        "focus": "Đưa tài liệu PDF, Knowledge Articles và lịch sử Case vào Hybrid Search làm nguồn tri thức tin cậy cho AI Agents.",
         "status": "next",
         "completed_date": ""
       },
@@ -975,8 +967,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "L2",
           "title": "Prompt Builder & Grounding với CRM Data, Flow và Apex",
           "focus": "Thiết kế Prompt Template chuẩn, kiểm soát context window, chi phí Einstein Requests và tránh hallucination.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-25"
         },
         {
           "index": 5,
@@ -984,7 +976,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "L2",
           "title": "Data Cloud Vector Database & RAG cho Agentforce",
           "focus": "Đưa tài liệu PDF, Knowledge Articles và lịch sử Case vào Hybrid Search làm nguồn tri thức tin cậy cho AI Agents.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1401,18 +1393,10 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 3,
       "track_id": "eng-slack",
       "name": "Stakeholder Alignment, Scope Negotiation & Executive Updates",
-      "completed_count": 3,
+      "completed_count": 4,
       "total_count": 4,
-      "percent": 75,
-      "next_lesson": {
-        "index": 4,
-        "id": "eng-fri-04",
-        "level": "B2",
-        "title": "Gửi bản cập nhật cuối tuần (Weekly Wrap-up) tạo uy tín với Manager",
-        "focus": "Làm nổi bật kết quả (outcomes), rủi ro sắp tới và kế hoạch tuần sau.",
-        "status": "next",
-        "completed_date": ""
-      },
+      "percent": 100,
+      "next_lesson": null,
       "lessons": [
         {
           "index": 1,
@@ -1447,8 +1431,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "B2",
           "title": "Gửi bản cập nhật cuối tuần (Weekly Wrap-up) tạo uy tín với Manager",
           "focus": "Làm nổi bật kết quả (outcomes), rủi ro sắp tới và kế hoạch tuần sau.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-25"
         }
       ]
     }
@@ -1473,6 +1457,14 @@ window.__DASHBOARD_DATA__ = {
     },
     {
       "date": "2026-12-25",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Friday",
+      "title": "Tập 3 - Gửi Weekly Wrap-up Xây Dựng Uy Tín và Alignment với Manager",
+      "topic": "Weekly Wrap-up & Executive Updates for Software Engineers"
+    },
+    {
+      "date": "2026-12-25",
       "session": "morning",
       "episode_num": 2,
       "day_name": "Friday",
@@ -1481,11 +1473,27 @@ window.__DASHBOARD_DATA__ = {
     },
     {
       "date": "2026-12-25",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Friday",
+      "title": "Tập 24: Prompt Builder & CRM Grounding — Nghệ Thuật Đưa Dữ Liệu Doanh Nghiệp Vào AI Chuẩn Kiến Trúc CTA",
+      "topic": "Prompt Builder & Grounding với CRM Data, Flow và Apex"
+    },
+    {
+      "date": "2026-12-25",
       "session": "morning",
       "episode_num": 1,
       "day_name": "Friday",
       "title": "Cron-Cast Morning: Tin Nóng 24h & Nhịp Đập Công Nghệ - Thứ Sáu, 24/12/2026",
       "topic": "Bản tin tổng hợp nóng 24h về AI, Kỹ thuật phần mềm, Kinh tế vĩ mô và Bóng đá cuối năm 2026"
+    },
+    {
+      "date": "2026-12-25",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Friday",
+      "title": "Cron-Cast Morning: Biến Động Cuối Năm, AI Agent Bất Ngờ Sai Sót & Nhịp Đập Thị Trường Ngày 20/12/2026",
+      "topic": "Tổng hợp điểm tin nóng 24h về AI Agent, Cloud & Bảo mật, Kinh tế vĩ mô và Bóng đá Ngoại hạng Anh cuối tháng 12/2026"
     },
     {
       "date": "2026-12-24",

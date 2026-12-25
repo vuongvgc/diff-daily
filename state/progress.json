@@ -230,6 +230,20 @@
       "date": "2026-12-25",
       "title": "Giải thích vấn đề kỹ thuật phức tạp cho Stakeholder không chuyên Tech",
       "episode_num": 3
+    },
+    {
+      "lesson_id": "sf-ai-04",
+      "track_id": "sf-ai",
+      "date": "2026-12-25",
+      "title": "Prompt Builder & Grounding với CRM Data, Flow và Apex",
+      "episode_num": 2
+    },
+    {
+      "lesson_id": "eng-fri-04",
+      "track_id": "eng-slack",
+      "date": "2026-12-25",
+      "title": "Gửi bản cập nhật cuối tuần (Weekly Wrap-up) tạo uy tín với Manager",
+      "episode_num": 3
     }
   ]
 }

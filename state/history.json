@@ -545,6 +545,30 @@
       "day_name": "Friday",
       "title": "Tập 4: Tận dụng AI để solo-build sản phẩm nhỏ - Chọn bài toán, tinh gọn kiến trúc và tránh bẫy over-engineering",
       "topic": "Tận dụng AI để solo-build sản phẩm nhỏ (Micro-SaaS): Chọn bài toán, kiến trúc tinh gọn và tránh bẫy over-engineering"
+    },
+    {
+      "date": "2026-12-25",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Friday",
+      "title": "Cron-Cast Morning: Biến Động Cuối Năm, AI Agent Bất Ngờ Sai Sót & Nhịp Đập Thị Trường Ngày 20/12/2026",
+      "topic": "Tổng hợp điểm tin nóng 24h về AI Agent, Cloud & Bảo mật, Kinh tế vĩ mô và Bóng đá Ngoại hạng Anh cuối tháng 12/2026"
+    },
+    {
+      "date": "2026-12-25",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Friday",
+      "title": "Tập 24: Prompt Builder & CRM Grounding — Nghệ Thuật Đưa Dữ Liệu Doanh Nghiệp Vào AI Chuẩn Kiến Trúc CTA",
+      "topic": "Prompt Builder & Grounding với CRM Data, Flow và Apex"
+    },
+    {
+      "date": "2026-12-25",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Friday",
+      "title": "Tập 3 - Gửi Weekly Wrap-up Xây Dựng Uy Tín và Alignment với Manager",
+      "topic": "Weekly Wrap-up & Executive Updates for Software Engineers"
     }
   ]
 }
