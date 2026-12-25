@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-25 23:12 ICT",
+  "generated_at": "2026-12-25 23:38 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@ window.__DASHBOARD_DATA__ = {
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 17,
+    "ep2_done": 18,
     "ep2_total": 72,
-    "ep2_percent": 24,
+    "ep2_percent": 25,
     "ep3_done": 16,
     "ep3_total": 20,
     "ep3_percent": 80,
     "queue_count": 0,
-    "episodes_generated": 72,
+    "episodes_generated": 73,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -264,14 +264,14 @@ window.__DASHBOARD_DATA__ = {
         "description": "Apex Async Architecture, Agentforce (Atlas Reasoning Engine, Topics, Actions, Trust Layer), Data Cloud RAG và Enterprise CI/CD với Unlocked Packages.",
         "is_weekly_review": false,
         "track_id": "sf-ai",
-        "completed_count": 4,
+        "completed_count": 5,
         "total_count": 12,
         "next_lesson": {
-          "index": 5,
-          "id": "sf-ai-05",
+          "index": 6,
+          "id": "sf-ai-06",
           "level": "L2",
-          "title": "Data Cloud Vector Database & RAG cho Agentforce",
-          "focus": "Đưa tài liệu PDF, Knowledge Articles và lịch sử Case vào Hybrid Search làm nguồn tri thức tin cậy cho AI Agents.",
+          "title": "Testing & Evaluating Agentforce: Agentforce Testing Center & Guardrail Verification",
+          "focus": "Xây dựng bộ test tự động kiểm tra Topic Selection, Action Accuracy và phòng chống Prompt Injection trên Salesforce.",
           "status": "next",
           "completed_date": ""
         }
@@ -921,15 +921,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 2,
       "track_id": "sf-ai",
       "name": "Salesforce Async, Agentforce AI & Enterprise DevOps",
-      "completed_count": 4,
+      "completed_count": 5,
       "total_count": 12,
-      "percent": 33,
+      "percent": 42,
       "next_lesson": {
-        "index": 5,
-        "id": "sf-ai-05",
+        "index": 6,
+        "id": "sf-ai-06",
         "level": "L2",
-        "title": "Data Cloud Vector Database & RAG cho Agentforce",
-        "focus": "Đưa tài liệu PDF, Knowledge Articles và lịch sử Case vào Hybrid Search làm nguồn tri thức tin cậy cho AI Agents.",
+        "title": "Testing & Evaluating Agentforce: Agentforce Testing Center & Guardrail Verification",
+        "focus": "Xây dựng bộ test tự động kiểm tra Topic Selection, Action Accuracy và phòng chống Prompt Injection trên Salesforce.",
         "status": "next",
         "completed_date": ""
       },
@@ -976,8 +976,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "L2",
           "title": "Data Cloud Vector Database & RAG cho Agentforce",
           "focus": "Đưa tài liệu PDF, Knowledge Articles và lịch sử Case vào Hybrid Search làm nguồn tri thức tin cậy cho AI Agents.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-25"
         },
         {
           "index": 6,
@@ -985,7 +985,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "L2",
           "title": "Testing & Evaluating Agentforce: Agentforce Testing Center & Guardrail Verification",
           "focus": "Xây dựng bộ test tự động kiểm tra Topic Selection, Action Accuracy và phòng chống Prompt Injection trên Salesforce.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1449,6 +1449,14 @@ window.__DASHBOARD_DATA__ = {
     },
     {
       "date": "2026-12-25",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Friday",
+      "title": "Production RAG Không Bịa Chuyện: Hybrid Search, Reranking & Citation Grounding",
+      "topic": "Production RAG không bịa chuyện: Hybrid Search, Reranking, Chunking và Citation Grounding"
+    },
+    {
+      "date": "2026-12-25",
       "session": "morning",
       "episode_num": 3,
       "day_name": "Friday",
@@ -1460,8 +1468,8 @@ window.__DASHBOARD_DATA__ = {
       "session": "afternoon",
       "episode_num": 3,
       "day_name": "Friday",
-      "title": "Tập 3 - Gửi Weekly Wrap-up Xây Dựng Uy Tín và Alignment với Manager",
-      "topic": "Weekly Wrap-up & Executive Updates for Software Engineers"
+      "title": "Tập 3: Stakeholder Alignment, Scope Negotiation & Executive Updates",
+      "topic": "Stakeholder Alignment, Scope Negotiation & Executive Updates for Software Engineers"
     },
     {
       "date": "2026-12-25",
@@ -1476,8 +1484,8 @@ window.__DASHBOARD_DATA__ = {
       "session": "afternoon",
       "episode_num": 2,
       "day_name": "Friday",
-      "title": "Tập 24: Prompt Builder & CRM Grounding — Nghệ Thuật Đưa Dữ Liệu Doanh Nghiệp Vào AI Chuẩn Kiến Trúc CTA",
-      "topic": "Prompt Builder & Grounding với CRM Data, Flow và Apex"
+      "title": "Data Cloud Vector Database & RAG cho Agentforce: Kiến trúc Tri thức Tin cậy cho Doanh nghiệp Enterprise",
+      "topic": "Data Cloud Vector Database & RAG for Agentforce"
     },
     {
       "date": "2026-12-25",
@@ -1492,8 +1500,8 @@ window.__DASHBOARD_DATA__ = {
       "session": "afternoon",
       "episode_num": 1,
       "day_name": "Friday",
-      "title": "Cron-Cast Morning: Biến Động Cuối Năm, AI Agent Bất Ngờ Sai Sót & Nhịp Đập Thị Trường Ngày 20/12/2026",
-      "topic": "Tổng hợp điểm tin nóng 24h về AI Agent, Cloud & Bảo mật, Kinh tế vĩ mô và Bóng đá Ngoại hạng Anh cuối tháng 12/2026"
+      "title": "Cron-Cast Morning: Bản tin ngày 25/12/2026 - Biến động AI, Đột phá Cloud, Làn sóng siết chip & Điểm tin nóng thể thao",
+      "topic": "Bản tin tổng hợp nóng 24h về AI, Kỹ thuật phần mềm, Kinh tế vĩ mô và Bóng đá cuối tháng 12/2026"
     },
     {
       "date": "2026-12-24",

@@ -244,6 +244,13 @@
       "date": "2026-12-25",
       "title": "Gửi bản cập nhật cuối tuần (Weekly Wrap-up) tạo uy tín với Manager",
       "episode_num": 3
+    },
+    {
+      "lesson_id": "sf-ai-05",
+      "track_id": "sf-ai",
+      "date": "2026-12-25",
+      "title": "Data Cloud Vector Database & RAG cho Agentforce",
+      "episode_num": 2
     }
   ]
 }
