@@ -615,15 +615,31 @@
       "session": "afternoon",
       "episode_num": 1,
       "day_name": "Saturday",
-      "title": "Cron-Cast Morning: Lộ Trình Starship Ra Biển Lớn, Coinbase Bị Hack 86 Triệu USD Và Điểm Tin Nóng 24h",
-      "topic": "Bản tin tổng hợp công nghệ, kinh tế vĩ mô và bóng đá ngày 2026-12-26 với mật độ thông tin cao và số liệu thực tế"
+      "title": "Cron-Cast Morning: Bản tin Mật độ Thông tin Cao - Ngày 26/12/2026",
+      "topic": "Bản tin tổng hợp nóng hổi 24h qua về AI, Cloud, Enterprise Tech, Kinh tế vĩ mô và Bóng đá châu Âu"
+    },
+    {
+      "date": "2026-12-26",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Saturday",
+      "title": "Salesforce CTA Scenario: Kiến trúc Ngân hàng & Bảo hiểm với Shield, LDV 100 Triệu Bản Ghi và Real-Time CDC",
+      "topic": "CTA Scenario: Kiến trúc Salesforce Financial Services với Shield Compliance, LDV 100M bản ghi và Real-time CDC"
+    },
+    {
+      "date": "2026-12-26",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Saturday",
+      "title": "Tập 3: Cuối Tuần Thư Giãn - Cơn Sốt Công Nghệ Cổ Điển Và Thực Trạng Bóng Đá Anh, Tây Ban Nha",
+      "topic": "Sự trở lại của băng đĩa CD/DVD, khủng hoảng của Man Utd và diện mạo Real Madrid dưới thời Jose Mourinho"
     },
     {
       "date": "2026-12-26",
       "session": "afternoon",
       "episode_num": 4,
       "day_name": "Saturday",
-      "title": "Xe Hybrid vs EV vs Xe Xăng: Mổ Xẻ Kỹ Thuật và Chi Phí Vận Hành Thực Tế",
+      "title": "Xe Hybrid, Điện hay Xăng Truyền Thống: Cuộc Đua Kiến Trúc Động Lực và Chi Phí Vận Hành Thực Tế",
       "topic": "So sánh sâu kiến trúc truyền động, pin và chi phí vận hành thực tế giữa HEV/PHEV, EV và xe xăng"
     }
   ]
