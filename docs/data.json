@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25 23:38 ICT",
+  "generated_at": "2026-12-26 07:21 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -14,7 +14,7 @@
     "ep3_total": 20,
     "ep3_percent": 80,
     "queue_count": 0,
-    "episodes_generated": 73,
+    "episodes_generated": 77,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -1439,6 +1439,38 @@
   ],
   "topic_queue": [],
   "history": [
+    {
+      "date": "2026-12-26",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Saturday",
+      "title": "Năng Lượng Tương Lai: Lò Phản Ứng SMR Cho Data Center AI Và Bài Toán Nhiệt Lượng",
+      "topic": "Năng lượng tương lai: Điện hạt nhân SMR cho Data Center AI và bài toán làm mát hàng trăm megawatt"
+    },
+    {
+      "date": "2026-12-26",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Saturday",
+      "title": "Tập 3: Nhịp Đập Công Nghệ Cuối Năm Và Bức Tranh Chiến Thuật Đỉnh Cao",
+      "topic": "Tổng hợp xu hướng AI pace-quitting, chiến thuật chuyền bóng Real Madrid dưới thời Toni Kroos, và các câu chuyện đời sống thể thao cuối tuần"
+    },
+    {
+      "date": "2026-12-26",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Saturday",
+      "title": "CTA Scenario: Kiến trúc Ngân hàng - Bảo hiểm với Shield Compliance, LDV 100M+ và Real-Time CDC",
+      "topic": "CTA Scenario Ngân hàng & Bảo hiểm: Thiết kế Kiến trúc Salesforce Enterprise tích hợp Shield Encryption, Tối ưu LDV 100M+ bản ghi, Real-time CDC via Pub/Sub API và Agentforce RAG qua Data Cloud"
+    },
+    {
+      "date": "2026-12-26",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Saturday",
+      "title": "Cron-Cast Morning: Làn sóng AI pace-quitting, Volkswagen chao đảo tại Trung Quốc và Cục diện V-League giữa mùa",
+      "topic": "Bản tin tổng hợp công nghệ, kinh tế vĩ mô và bóng đá ngày 2026-12-26 với mật độ thông tin cao và số liệu thực tế"
+    },
     {
       "date": "2026-12-25",
       "session": "morning",
