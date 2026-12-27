@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-27 07:33 ICT",
+  "generated_at": "2026-12-27 22:45 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -14,7 +14,7 @@ window.__DASHBOARD_DATA__ = {
     "ep3_total": 20,
     "ep3_percent": 80,
     "queue_count": 0,
-    "episodes_generated": 85,
+    "episodes_generated": 87,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -1449,6 +1449,14 @@ window.__DASHBOARD_DATA__ = {
     },
     {
       "date": "2026-12-27",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Sunday",
+      "title": "Chủ Nhật Nạp Năng Lượng: Bài Học Từ Những Sự Cố Công Nghệ Kinh Điển Và Sân Cỏ Đỉnh Cao",
+      "topic": "Những sự cố công nghệ kinh điển đi vào lịch sử và bài học phòng ngừa rủi ro kết hợp chiến thuật bóng đá cuối tuần"
+    },
+    {
+      "date": "2026-12-27",
       "session": "morning",
       "episode_num": 3,
       "day_name": "Sunday",
@@ -1470,6 +1478,14 @@ window.__DASHBOARD_DATA__ = {
       "day_name": "Sunday",
       "title": "Cron-Cast Morning: AI Inference Đột Phá, Thách Thức Bảo Mật Doanh Nghiệp & Tâm Điểm Ngoại Hạng Anh",
       "topic": "Bản tin tổng hợp nóng công nghệ, kinh tế, bảo mật và thể thao 24h qua"
+    },
+    {
+      "date": "2026-12-27",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Sunday",
+      "title": "Cron-Cast Morning: Nhật ký công nghệ & thời sự mật độ cao ngày 27/12/2026",
+      "topic": "Bản tin tổng hợp nóng 24h về AI, Kỹ thuật phần mềm, Enterprise Tech, Kinh tế vĩ mô và Bóng đá đỉnh cao ngày 27/12/2026"
     },
     {
       "date": "2026-12-26",

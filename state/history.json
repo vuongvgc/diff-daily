@@ -673,6 +673,22 @@
       "day_name": "Sunday",
       "title": "Chủ Nhật Nạp Năng Lượng: Bài Học Từ Thảm Họa Lịch Sư Công Nghệ Và Chiến Thuật Đỉnh Cao",
       "topic": "Phân tích thảm họa lịch sử công nghệ, bài học quản trị rủi ro và chiến thuật bóng đá đỉnh cao chuẩn bị cho tuần mới"
+    },
+    {
+      "date": "2026-12-27",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Sunday",
+      "title": "Cron-Cast Morning: Nhật ký công nghệ & thời sự mật độ cao ngày 27/12/2026",
+      "topic": "Bản tin tổng hợp nóng 24h về AI, Kỹ thuật phần mềm, Enterprise Tech, Kinh tế vĩ mô và Bóng đá đỉnh cao ngày 27/12/2026"
+    },
+    {
+      "date": "2026-12-27",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Sunday",
+      "title": "Chủ Nhật Nạp Năng Lượng: Bài Học Từ Những Sự Cố Công Nghệ Kinh Điển Và Sân Cỏ Đỉnh Cao",
+      "topic": "Những sự cố công nghệ kinh điển đi vào lịch sử và bài học phòng ngừa rủi ro kết hợp chiến thuật bóng đá cuối tuần"
     }
   ]
 }
