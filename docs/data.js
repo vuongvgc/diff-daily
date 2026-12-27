@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-26 22:46 ICT",
+  "generated_at": "2026-12-27 07:08 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -14,7 +14,7 @@ window.__DASHBOARD_DATA__ = {
     "ep3_total": 20,
     "ep3_percent": 80,
     "queue_count": 0,
-    "episodes_generated": 81,
+    "episodes_generated": 82,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -1439,6 +1439,14 @@ window.__DASHBOARD_DATA__ = {
   ],
   "topic_queue": [],
   "history": [
+    {
+      "date": "2026-12-27",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Sunday",
+      "title": "Chủ Nhật Nạp Năng Lượng: Khi Chiến Thuật Bóng Đá Gặp Lịch Sử Công Nghệ",
+      "topic": "Phân tích chiến thuật bóng đá Ngoại hạng Anh, chuyện hậu trường công nghệ và bài học phòng ngừa rủi ro cho tuần mới"
+    },
     {
       "date": "2026-12-26",
       "session": "morning",
