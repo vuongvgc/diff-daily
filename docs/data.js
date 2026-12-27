@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-27 22:45 ICT",
+  "generated_at": "2026-12-27 23:16 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -1452,8 +1452,8 @@ window.__DASHBOARD_DATA__ = {
       "session": "afternoon",
       "episode_num": 4,
       "day_name": "Sunday",
-      "title": "Chủ Nhật Nạp Năng Lượng: Bài Học Từ Những Sự Cố Công Nghệ Kinh Điển Và Sân Cỏ Đỉnh Cao",
-      "topic": "Những sự cố công nghệ kinh điển đi vào lịch sử và bài học phòng ngừa rủi ro kết hợp chiến thuật bóng đá cuối tuần"
+      "title": "Chủ Nhật Nạp Năng Lượng: Bài Học Từ Sự Cố Công Nghệ Và Chiến Thuật Đỉnh Cao",
+      "topic": "Phân tích các sự cố công nghệ lịch sử kết hợp chiến thuật bóng đá và tâm lý chuẩn bị năng lượng tuần mới"
     },
     {
       "date": "2026-12-27",
