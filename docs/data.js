@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-27 07:08 ICT",
+  "generated_at": "2026-12-27 07:33 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@ window.__DASHBOARD_DATA__ = {
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 18,
+    "ep2_done": 19,
     "ep2_total": 72,
-    "ep2_percent": 25,
+    "ep2_percent": 26,
     "ep3_done": 16,
     "ep3_total": 20,
     "ep3_percent": 80,
     "queue_count": 0,
-    "episodes_generated": 82,
+    "episodes_generated": 85,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -362,14 +362,14 @@ window.__DASHBOARD_DATA__ = {
         "description": "Cơ khí, ô tô, điện tử hoặc khoa học ứng dụng dưới góc nhìn nguyên lý gốc (First-Principles Thinking).",
         "is_weekly_review": false,
         "track_id": "fp",
-        "completed_count": 2,
+        "completed_count": 3,
         "total_count": 12,
         "next_lesson": {
-          "index": 3,
-          "id": "fp-03",
-          "level": "L1",
-          "title": "Từ cát Silicon đến CPU hiện đại: Transistor, Pipeline & Branch Prediction",
-          "focus": "Tại sao phần mềm viết 'thân thiện với cache' lại chạy nhanh gấp 10 lần.",
+          "index": 4,
+          "id": "fp-04",
+          "level": "L2",
+          "title": "Động cơ phản lực máy bay (Turbofan) & Kỹ thuật đạt độ tin cậy 99.9999%",
+          "focus": "Dự phòng (redundancy), fail-safe design và bài học cho kỹ sư phần mềm.",
           "status": "next",
           "completed_date": ""
         }
@@ -1050,15 +1050,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 2,
       "track_id": "fp",
       "name": "Tư Duy Kỹ Sư & Hệ Thống Mở Rộng (First-Principles)",
-      "completed_count": 2,
+      "completed_count": 3,
       "total_count": 12,
-      "percent": 17,
+      "percent": 25,
       "next_lesson": {
-        "index": 3,
-        "id": "fp-03",
-        "level": "L1",
-        "title": "Từ cát Silicon đến CPU hiện đại: Transistor, Pipeline & Branch Prediction",
-        "focus": "Tại sao phần mềm viết 'thân thiện với cache' lại chạy nhanh gấp 10 lần.",
+        "index": 4,
+        "id": "fp-04",
+        "level": "L2",
+        "title": "Động cơ phản lực máy bay (Turbofan) & Kỹ thuật đạt độ tin cậy 99.9999%",
+        "focus": "Dự phòng (redundancy), fail-safe design và bài học cho kỹ sư phần mềm.",
         "status": "next",
         "completed_date": ""
       },
@@ -1087,8 +1087,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "L1",
           "title": "Từ cát Silicon đến CPU hiện đại: Transistor, Pipeline & Branch Prediction",
           "focus": "Tại sao phần mềm viết 'thân thiện với cache' lại chạy nhanh gấp 10 lần.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-27"
         },
         {
           "index": 4,
@@ -1096,7 +1096,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "L2",
           "title": "Động cơ phản lực máy bay (Turbofan) & Kỹ thuật đạt độ tin cậy 99.9999%",
           "focus": "Dự phòng (redundancy), fail-safe design và bài học cho kỹ sư phần mềm.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1444,8 +1444,32 @@ window.__DASHBOARD_DATA__ = {
       "session": "morning",
       "episode_num": 4,
       "day_name": "Sunday",
-      "title": "Chủ Nhật Nạp Năng Lượng: Khi Chiến Thuật Bóng Đá Gặp Lịch Sử Công Nghệ",
-      "topic": "Phân tích chiến thuật bóng đá Ngoại hạng Anh, chuyện hậu trường công nghệ và bài học phòng ngừa rủi ro cho tuần mới"
+      "title": "Chủ Nhật Nạp Năng Lượng: Bài Học Từ Thảm Họa Lịch Sư Công Nghệ Và Chiến Thuật Đỉnh Cao",
+      "topic": "Phân tích thảm họa lịch sử công nghệ, bài học quản trị rủi ro và chiến thuật bóng đá đỉnh cao chuẩn bị cho tuần mới"
+    },
+    {
+      "date": "2026-12-27",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Sunday",
+      "title": "Chủ Nhật Xanh: Khi AI Lật Ngược Bảo Mật, Kỷ Lục Haaland Và Nghệ Thuật Sống Chậm",
+      "topic": "Cuối tuần thư giãn: Đột phá bảo mật AI, chiến thuật Ngoại hạng Anh & Real Madrid, và nghệ thuật xếp củi Holzhausen"
+    },
+    {
+      "date": "2026-12-27",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Sunday",
+      "title": "Từ cát Silicon đến CPU hiện đại: Transistor, Pipeline và Tối ưu Cache",
+      "topic": "Từ cát Silicon đến CPU hiện đại: Transistor, Pipeline & Branch Prediction"
+    },
+    {
+      "date": "2026-12-27",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Sunday",
+      "title": "Cron-Cast Morning: AI Inference Đột Phá, Thách Thức Bảo Mật Doanh Nghiệp & Tâm Điểm Ngoại Hạng Anh",
+      "topic": "Bản tin tổng hợp nóng công nghệ, kinh tế, bảo mật và thể thao 24h qua"
     },
     {
       "date": "2026-12-26",

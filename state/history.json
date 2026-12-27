@@ -645,10 +645,34 @@
     {
       "date": "2026-12-27",
       "session": "morning",
+      "episode_num": 1,
+      "day_name": "Sunday",
+      "title": "Cron-Cast Morning: AI Inference Đột Phá, Thách Thức Bảo Mật Doanh Nghiệp & Tâm Điểm Ngoại Hạng Anh",
+      "topic": "Bản tin tổng hợp nóng công nghệ, kinh tế, bảo mật và thể thao 24h qua"
+    },
+    {
+      "date": "2026-12-27",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Sunday",
+      "title": "Từ cát Silicon đến CPU hiện đại: Transistor, Pipeline và Tối ưu Cache",
+      "topic": "Từ cát Silicon đến CPU hiện đại: Transistor, Pipeline & Branch Prediction"
+    },
+    {
+      "date": "2026-12-27",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Sunday",
+      "title": "Chủ Nhật Xanh: Khi AI Lật Ngược Bảo Mật, Kỷ Lục Haaland Và Nghệ Thuật Sống Chậm",
+      "topic": "Cuối tuần thư giãn: Đột phá bảo mật AI, chiến thuật Ngoại hạng Anh & Real Madrid, và nghệ thuật xếp củi Holzhausen"
+    },
+    {
+      "date": "2026-12-27",
+      "session": "morning",
       "episode_num": 4,
       "day_name": "Sunday",
-      "title": "Chủ Nhật Nạp Năng Lượng: Khi Chiến Thuật Bóng Đá Gặp Lịch Sử Công Nghệ",
-      "topic": "Phân tích chiến thuật bóng đá Ngoại hạng Anh, chuyện hậu trường công nghệ và bài học phòng ngừa rủi ro cho tuần mới"
+      "title": "Chủ Nhật Nạp Năng Lượng: Bài Học Từ Thảm Họa Lịch Sư Công Nghệ Và Chiến Thuật Đỉnh Cao",
+      "topic": "Phân tích thảm họa lịch sử công nghệ, bài học quản trị rủi ro và chiến thuật bóng đá đỉnh cao chuẩn bị cho tuần mới"
     }
   ]
 }

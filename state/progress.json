@@ -251,6 +251,13 @@
       "date": "2026-12-25",
       "title": "Data Cloud Vector Database & RAG cho Agentforce",
       "episode_num": 2
+    },
+    {
+      "lesson_id": "fp-03",
+      "track_id": "fp",
+      "date": "2026-12-27",
+      "title": "Từ cát Silicon đến CPU hiện đại: Transistor, Pipeline & Branch Prediction",
+      "episode_num": 2
     }
   ]
 }
