@@ -258,6 +258,20 @@
       "date": "2026-12-27",
       "title": "Từ cát Silicon đến CPU hiện đại: Transistor, Pipeline & Branch Prediction",
       "episode_num": 2
+    },
+    {
+      "lesson_id": "sf-sys-02",
+      "track_id": "sf-sys",
+      "date": "2026-12-28",
+      "title": "Order of Execution & Trigger Frameworks chuẩn Enterprise",
+      "episode_num": 2
+    },
+    {
+      "lesson_id": "eng-mon-03",
+      "track_id": "eng-standup",
+      "date": "2026-12-28",
+      "title": "Xin hỗ trợ điều tra bug liên team (Cross-team Unblocking)",
+      "episode_num": 3
     }
   ]
 }

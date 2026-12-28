@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28 07:12 ICT",
+  "generated_at": "2026-12-28 07:34 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 19,
+    "ep2_done": 20,
     "ep2_total": 72,
-    "ep2_percent": 26,
-    "ep3_done": 16,
+    "ep2_percent": 28,
+    "ep3_done": 17,
     "ep3_total": 20,
-    "ep3_percent": 80,
+    "ep3_percent": 85,
     "queue_count": 0,
-    "episodes_generated": 89,
+    "episodes_generated": 91,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -36,14 +36,14 @@
         "description": "Kiến trúc lõi Multi-Tenant, Hyperforce, Order of Execution, Apex Enterprise Patterns, Flow vs Apex và chiến lược Single-Org vs Multi-Org.",
         "is_weekly_review": false,
         "track_id": "sf-sys",
-        "completed_count": 1,
+        "completed_count": 2,
         "total_count": 12,
         "next_lesson": {
-          "index": 2,
-          "id": "sf-sys-02",
+          "index": 3,
+          "id": "sf-sys-03",
           "level": "L1",
-          "title": "Order of Execution & Trigger Frameworks chuẩn Enterprise",
-          "focus": "Toàn bộ vòng đời 20 bước từ Before-Save Flow, Apex Trigger, Validation đến After Commit và cách chống recursion sạch.",
+          "title": "Salesforce Flow vs Apex: Ranh giới quyết định ở quy mô Enterprise",
+          "focus": "So sánh hiệu năng bulk (100k records), CPU limit, testability, version control và khi nào bắt buộc chuyển logic sang Apex.",
           "status": "next",
           "completed_date": ""
         }
@@ -54,14 +54,14 @@
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về báo cáo tiến độ, nêu blocker kỹ thuật, hỏi đáp nhanh trong Standup (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-standup",
-        "completed_count": 2,
+        "completed_count": 3,
         "total_count": 4,
         "next_lesson": {
-          "index": 3,
-          "id": "eng-mon-03",
+          "index": 4,
+          "id": "eng-mon-04",
           "level": "B2",
-          "title": "Xin hỗ trợ điều tra bug liên team (Cross-team Unblocking)",
-          "focus": "Cách nhờ đồng nghiệp review/hỗ trợ lịch sự nhưng có tính khẩn cấp phù hợp.",
+          "title": "Chủ động điều phối & cắt ngang lịch sự khi Standup bị lan man (Parking Lot)",
+          "focus": "Cụm từ chuyên nghiệp để đưa thảo luận sâu ra sau buổi standup.",
           "status": "next",
           "completed_date": ""
         }
@@ -405,15 +405,15 @@
       "episode_num": 2,
       "track_id": "sf-sys",
       "name": "Salesforce Platform & System Architecture",
-      "completed_count": 1,
+      "completed_count": 2,
       "total_count": 12,
-      "percent": 8,
+      "percent": 17,
       "next_lesson": {
-        "index": 2,
-        "id": "sf-sys-02",
+        "index": 3,
+        "id": "sf-sys-03",
         "level": "L1",
-        "title": "Order of Execution & Trigger Frameworks chuẩn Enterprise",
-        "focus": "Toàn bộ vòng đời 20 bước từ Before-Save Flow, Apex Trigger, Validation đến After Commit và cách chống recursion sạch.",
+        "title": "Salesforce Flow vs Apex: Ranh giới quyết định ở quy mô Enterprise",
+        "focus": "So sánh hiệu năng bulk (100k records), CPU limit, testability, version control và khi nào bắt buộc chuyển logic sang Apex.",
         "status": "next",
         "completed_date": ""
       },
@@ -433,8 +433,8 @@
           "level": "L1",
           "title": "Order of Execution & Trigger Frameworks chuẩn Enterprise",
           "focus": "Toàn bộ vòng đời 20 bước từ Before-Save Flow, Apex Trigger, Validation đến After Commit và cách chống recursion sạch.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-28"
         },
         {
           "index": 3,
@@ -442,7 +442,7 @@
           "level": "L1",
           "title": "Salesforce Flow vs Apex: Ranh giới quyết định ở quy mô Enterprise",
           "focus": "So sánh hiệu năng bulk (100k records), CPU limit, testability, version control và khi nào bắt buộc chuyển logic sang Apex.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1181,15 +1181,15 @@
       "episode_num": 3,
       "track_id": "eng-standup",
       "name": "Daily Standup, Sprint Updates & Unblocking Technical Issues",
-      "completed_count": 2,
+      "completed_count": 3,
       "total_count": 4,
-      "percent": 50,
+      "percent": 75,
       "next_lesson": {
-        "index": 3,
-        "id": "eng-mon-03",
+        "index": 4,
+        "id": "eng-mon-04",
         "level": "B2",
-        "title": "Xin hỗ trợ điều tra bug liên team (Cross-team Unblocking)",
-        "focus": "Cách nhờ đồng nghiệp review/hỗ trợ lịch sự nhưng có tính khẩn cấp phù hợp.",
+        "title": "Chủ động điều phối & cắt ngang lịch sự khi Standup bị lan man (Parking Lot)",
+        "focus": "Cụm từ chuyên nghiệp để đưa thảo luận sâu ra sau buổi standup.",
         "status": "next",
         "completed_date": ""
       },
@@ -1218,8 +1218,8 @@
           "level": "B2",
           "title": "Xin hỗ trợ điều tra bug liên team (Cross-team Unblocking)",
           "focus": "Cách nhờ đồng nghiệp review/hỗ trợ lịch sự nhưng có tính khẩn cấp phù hợp.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-28"
         },
         {
           "index": 4,
@@ -1227,7 +1227,7 @@
           "level": "B2",
           "title": "Chủ động điều phối & cắt ngang lịch sự khi Standup bị lan man (Parking Lot)",
           "focus": "Cụm từ chuyên nghiệp để đưa thảo luận sâu ra sau buổi standup.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         }
       ]
@@ -1444,15 +1444,31 @@
       "session": "morning",
       "episode_num": 4,
       "day_name": "Monday",
-      "title": "Prompt Caching & Model Routing: Cắt giảm 70% chi phí AI mà chất lượng không đổi",
-      "topic": "Prompt Caching & Model Routing"
+      "title": "Tập 4/4: Tối Ưu Hóa Chi Phí AI Cho Kỹ Sư Với Prompt Caching và Model Routing",
+      "topic": "Prompt Caching & Model Routing: Cách cắt giảm 70% chi phí AI mà chất lượng không giảm"
+    },
+    {
+      "date": "2026-12-28",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Monday",
+      "title": "Xin hỗ trợ điều tra bug liên team và unblock task technical trong Sprint",
+      "topic": "Cross-team Unblocking & Bug Investigation in Daily Standup"
+    },
+    {
+      "date": "2026-12-28",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Monday",
+      "title": "Salesforce Order of Execution & Trigger Frameworks: Giải Mã 20 Bước Vòng Đời Save Transaction Chuẩn CTA",
+      "topic": "Order of Execution & Trigger Frameworks chuẩn Enterprise (sf-sys-02)"
     },
     {
       "date": "2026-12-28",
       "session": "morning",
       "episode_num": 1,
       "day_name": "Monday",
-      "title": "Cron-Cast Morning: Làn sóng AI Agent vây hãm hạ tầng, Vốn mạo hiểm Việt Nam chạm đáy 9 năm và Chấn động Ngoại hạng Anh",
+      "title": "Cron-Cast Morning: Lệnh cấm chip AI, Đột phá Agent AI Doanh nghiệp & Vòng xoáy Ngoại hạng Anh",
       "topic": "Bản tin tổng hợp nóng công nghệ, kinh tế vĩ mô và bóng đá ngày 28/12/2026"
     },
     {

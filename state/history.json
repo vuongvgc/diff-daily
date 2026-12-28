@@ -695,16 +695,32 @@
       "session": "morning",
       "episode_num": 1,
       "day_name": "Monday",
-      "title": "Cron-Cast Morning: Làn sóng AI Agent vây hãm hạ tầng, Vốn mạo hiểm Việt Nam chạm đáy 9 năm và Chấn động Ngoại hạng Anh",
+      "title": "Cron-Cast Morning: Lệnh cấm chip AI, Đột phá Agent AI Doanh nghiệp & Vòng xoáy Ngoại hạng Anh",
       "topic": "Bản tin tổng hợp nóng công nghệ, kinh tế vĩ mô và bóng đá ngày 28/12/2026"
+    },
+    {
+      "date": "2026-12-28",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Monday",
+      "title": "Salesforce Order of Execution & Trigger Frameworks: Giải Mã 20 Bước Vòng Đời Save Transaction Chuẩn CTA",
+      "topic": "Order of Execution & Trigger Frameworks chuẩn Enterprise (sf-sys-02)"
+    },
+    {
+      "date": "2026-12-28",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Monday",
+      "title": "Xin hỗ trợ điều tra bug liên team và unblock task technical trong Sprint",
+      "topic": "Cross-team Unblocking & Bug Investigation in Daily Standup"
     },
     {
       "date": "2026-12-28",
       "session": "morning",
       "episode_num": 4,
       "day_name": "Monday",
-      "title": "Prompt Caching & Model Routing: Cắt giảm 70% chi phí AI mà chất lượng không đổi",
-      "topic": "Prompt Caching & Model Routing"
+      "title": "Tập 4/4: Tối Ưu Hóa Chi Phí AI Cho Kỹ Sư Với Prompt Caching và Model Routing",
+      "topic": "Prompt Caching & Model Routing: Cách cắt giảm 70% chi phí AI mà chất lượng không giảm"
     }
   ]
 }
