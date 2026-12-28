@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-28 07:34 ICT",
+  "generated_at": "2026-12-28 09:48 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -15,7 +15,7 @@ window.__DASHBOARD_DATA__ = {
     "ep3_percent": 85,
     "queue_count": 0,
     "episodes_generated": 91,
-    "rss_count": 27
+    "rss_count": 36
   },
   "weekly_schedule": [
     {
@@ -234,15 +234,17 @@ window.__DASHBOARD_DATA__ = {
         "next_lesson": null
       },
       "episode_4": {
-        "theme": "Điểm Sách Kinh Điển & Mental Models",
-        "description": "15 phút mổ xẻ sâu 1 ý tưởng đắt giá từ sách kinh điển về tư duy, chiến lược, tài chính hoặc kỹ nghệ phần mềm.",
+        "theme": "Thiết Kế Hệ Thống Thực Chiến & Kiến Trúc AI",
+        "description": "15 phút mổ xẻ 1 bài toán thiết kế hệ thống tổng quát (ngoài Salesforce): caching, queue, sharding, consistency, chịu lỗi và kiến trúc hệ thống AI; luôn nêu trade-offs, con số ước lượng và khi nào KHÔNG nên dùng.",
         "seed_topics": [
-          "The Psychology of Money (Morgan Housel): Biết đủ (Enough), sức mạnh lãi kép và sai lầm của sự so sánh",
-          "Good Strategy Bad Strategy (Richard Rumelt): Phân biệt chiến lược thật với danh sách mục tiêu sáo rỗng",
-          "The Staff Engineer's Path (Tanya Reilly): 3 trụ cột Big-Picture Thinking, Execution và Leveling Up",
-          "Thinking, Fast and Slow (Daniel Kahneman): Thiên kiến nhận thức (Cognitive Biases) hay bẫy kỹ sư khi estimate & debug",
-          "The Phoenix Project & Theory of Constraints: Tìm đúng cổ chai duy nhất đang kìm hãm cả tổ chức",
-          "Atomic Habits & Hệ thống hóa thói quen: Vì sao mục tiêu không giúp bạn tiến bộ bằng quy trình hàng ngày"
+          "Caching nhiều tầng: Cache-Aside, Write-Through, chống Cache Stampede và bài toán Cache Invalidation",
+          "Message Queue vs Event Streaming (RabbitMQ, SQS, Kafka): Chọn sao cho đúng và xử lý trùng lặp bằng Idempotency",
+          "Database Sharding & Replication: Chọn Shard Key, Hot Partition và cái giá thật của việc chia nhỏ dữ liệu",
+          "Thiết kế hệ thống LLM trong Production: Gateway, Streaming, Fallback nhiều model, Rate Limit và kiểm soát chi phí",
+          "Consistency trong hệ phân tán: CAP, PACELC, Saga và Outbox Pattern qua ví dụ đặt hàng - thanh toán",
+          "Thiết kế nền tảng AI Agents: Orchestration, Durable Execution, Tool Permission, Sandbox và Observability",
+          "Chịu lỗi ở quy mô lớn: Timeout, Retry với Jitter, Circuit Breaker, Bulkhead và Load Shedding",
+          "Dùng AI để thiết kế hệ thống: Từ yêu cầu mơ hồ đến Design Doc, phản biện Trade-offs và kiểm chứng ước lượng tải"
         ]
       }
     },
@@ -2203,6 +2205,11 @@ window.__DASHBOARD_DATA__ = {
           "max_items": 4
         },
         {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/feed.xml",
+          "max_items": 8
+        },
+        {
           "name": "VnExpress So Hoa",
           "url": "https://vnexpress.net/rss/so-hoa.rss",
           "max_items": 6
@@ -2241,6 +2248,58 @@ window.__DASHBOARD_DATA__ = {
         {
           "name": "Stripe Blog",
           "url": "https://stripe.com/blog/feed.rss",
+          "max_items": 4
+        },
+        {
+          "name": "Lobsters",
+          "url": "https://lobste.rs/rss",
+          "max_items": 5
+        }
+      ]
+    },
+    {
+      "key": "ai_engineering",
+      "label": "AI cho Công việc Kỹ sư",
+      "feeds": [
+        {
+          "name": "Latent Space",
+          "url": "https://www.latent.space/feed",
+          "max_items": 4
+        },
+        {
+          "name": "Pragmatic Engineer",
+          "url": "https://newsletter.pragmaticengineer.com/feed",
+          "max_items": 4
+        },
+        {
+          "name": "Addy Osmani (AI Coding)",
+          "url": "https://addyo.substack.com/feed",
+          "max_items": 3
+        },
+        {
+          "name": "DX Engineering Enablement",
+          "url": "https://newsletter.getdx.com/feed",
+          "max_items": 3
+        }
+      ]
+    },
+    {
+      "key": "system_design",
+      "label": "Thiết kế Hệ thống",
+      "feeds": [
+        {
+          "name": "ByteByteGo",
+          "url": "https://blog.bytebytego.com/feed",
+          "max_items": 4
+        },
+        {
+          "name": "System Design One",
+          "url": "https://newsletter.systemdesign.one/feed",
+          "max_items": 4
+        },
+        {
+          "name": "AWS Architecture Blog",
+          "url": "https://aws.amazon.com/blogs/architecture/feed/",
           "max_items": 4
         }
       ]
