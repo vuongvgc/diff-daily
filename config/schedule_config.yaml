@@ -80,6 +80,9 @@ rss_feeds:
     - name: "Google AI Blog"
       url: "https://blog.google/technology/ai/rss/"
       max_items: 4
+    - name: "Techmeme"
+      url: "https://www.techmeme.com/feed.xml"
+      max_items: 8
     - name: "VnExpress So Hoa"
       url: "https://vnexpress.net/rss/so-hoa.rss"
       max_items: 6
@@ -102,6 +105,35 @@ rss_feeds:
       max_items: 4
     - name: "Stripe Blog"
       url: "https://stripe.com/blog/feed.rss"
+      max_items: 4
+    - name: "Lobsters"
+      url: "https://lobste.rs/rss"
+      max_items: 5
+
+  # Weekly deep-dive newsletters: used by Episode 4 only (too infrequent for the 24h news episode)
+  ai_engineering:
+    - name: "Latent Space"
+      url: "https://www.latent.space/feed"
+      max_items: 4
+    - name: "Pragmatic Engineer"
+      url: "https://newsletter.pragmaticengineer.com/feed"
+      max_items: 4
+    - name: "Addy Osmani (AI Coding)"
+      url: "https://addyo.substack.com/feed"
+      max_items: 3
+    - name: "DX Engineering Enablement"
+      url: "https://newsletter.getdx.com/feed"
+      max_items: 3
+
+  system_design:
+    - name: "ByteByteGo"
+      url: "https://blog.bytebytego.com/feed"
+      max_items: 4
+    - name: "System Design One"
+      url: "https://newsletter.systemdesign.one/feed"
+      max_items: 4
+    - name: "AWS Architecture Blog"
+      url: "https://aws.amazon.com/blogs/architecture/feed/"
       max_items: 4
 
   salesforce:
@@ -189,7 +221,7 @@ days:
     episode_4:
       theme: "AI Thực Chiến & Năng Suất Kỹ Sư"
       description: "15 phút mổ xẻ 1 kỹ thuật/workflow AI ứng dụng ngay vào công việc: AI Coding Agents, Context Engineering, MCP và tự động hóa cá nhân."
-      rss_categories: ["tech_ai"]
+      rss_categories: ["ai_engineering", "tech_ai"]
       seed_topics:
         - "Context Engineering cho AI Coding Agents: Cách viết rules, skills và cấu trúc repo để AI code chuẩn như Senior"
         - "Model Context Protocol (MCP) thực chiến: Biến AI thành trợ lý thao tác trực tiếp trên Jira, GitHub, Slack và Database"
@@ -273,15 +305,18 @@ days:
       english_focus: "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về trình bày giải pháp kiến trúc, phân tích trade-offs và trả lời câu hỏi hóc búa từ khách hàng/Architect (level B1-B2)."
       relax_theme: "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh."
     episode_4:
-      theme: "Điểm Sách Kinh Điển & Mental Models"
-      description: "15 phút mổ xẻ sâu 1 ý tưởng đắt giá từ sách kinh điển về tư duy, chiến lược, tài chính hoặc kỹ nghệ phần mềm."
+      theme: "Thiết Kế Hệ Thống Thực Chiến & Kiến Trúc AI"
+      description: "15 phút mổ xẻ 1 bài toán thiết kế hệ thống tổng quát (ngoài Salesforce): caching, queue, sharding, consistency, chịu lỗi và kiến trúc hệ thống AI; luôn nêu trade-offs, con số ước lượng và khi nào KHÔNG nên dùng."
+      rss_categories: ["system_design", "ai_engineering"]
       seed_topics:
-        - "The Psychology of Money (Morgan Housel): Biết đủ (Enough), sức mạnh lãi kép và sai lầm của sự so sánh"
-        - "Good Strategy Bad Strategy (Richard Rumelt): Phân biệt chiến lược thật với danh sách mục tiêu sáo rỗng"
-        - "The Staff Engineer's Path (Tanya Reilly): 3 trụ cột Big-Picture Thinking, Execution và Leveling Up"
-        - "Thinking, Fast and Slow (Daniel Kahneman): Thiên kiến nhận thức (Cognitive Biases) hay bẫy kỹ sư khi estimate & debug"
-        - "The Phoenix Project & Theory of Constraints: Tìm đúng cổ chai duy nhất đang kìm hãm cả tổ chức"
-        - "Atomic Habits & Hệ thống hóa thói quen: Vì sao mục tiêu không giúp bạn tiến bộ bằng quy trình hàng ngày"
+        - "Caching nhiều tầng: Cache-Aside, Write-Through, chống Cache Stampede và bài toán Cache Invalidation"
+        - "Message Queue vs Event Streaming (RabbitMQ, SQS, Kafka): Chọn sao cho đúng và xử lý trùng lặp bằng Idempotency"
+        - "Database Sharding & Replication: Chọn Shard Key, Hot Partition và cái giá thật của việc chia nhỏ dữ liệu"
+        - "Thiết kế hệ thống LLM trong Production: Gateway, Streaming, Fallback nhiều model, Rate Limit và kiểm soát chi phí"
+        - "Consistency trong hệ phân tán: CAP, PACELC, Saga và Outbox Pattern qua ví dụ đặt hàng - thanh toán"
+        - "Thiết kế nền tảng AI Agents: Orchestration, Durable Execution, Tool Permission, Sandbox và Observability"
+        - "Chịu lỗi ở quy mô lớn: Timeout, Retry với Jitter, Circuit Breaker, Bulkhead và Load Shedding"
+        - "Dùng AI để thiết kế hệ thống: Từ yêu cầu mơ hồ đến Design Doc, phản biện Trade-offs và kiểm chứng ước lượng tải"
 
   Friday:
     vn_name: "Thứ 6"
@@ -303,7 +338,7 @@ days:
     episode_4:
       theme: "AI Architecture & Sản Phẩm AI Thực Chiến"
       description: "15 phút bóc tách kiến trúc phía sau các hệ thống AI hiện đại: RAG, Evals, Voice/Multimodal AI, Guardrails và xây side-project với AI."
-      rss_categories: ["tech_ai"]
+      rss_categories: ["ai_engineering", "system_design", "tech_ai"]
       seed_topics:
         - "Production RAG không bịa chuyện: Hybrid Search, Reranking, Chunking và Citation Grounding"
         - "LLM Evaluation (Evals): Cách xây bộ test tự động cho hệ thống AI không xác định trước khi lên Production"

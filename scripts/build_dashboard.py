@@ -41,6 +41,8 @@ DAY_ORDER = [
 RSS_CATEGORY_LABELS = {
     "tech_ai": "Công nghệ & AI",
     "software_engineering": "Kỹ thuật Phần mềm",
+    "ai_engineering": "AI cho Công việc Kỹ sư",
+    "system_design": "Thiết kế Hệ thống",
     "world_economy": "Kinh tế & Thế giới",
     "football": "Bóng đá (EPL / La Liga / Real Madrid)",
 }

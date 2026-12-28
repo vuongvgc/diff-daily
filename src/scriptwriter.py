@@ -363,7 +363,7 @@ Các chủ đề đã phát trước đây (TUYỆT ĐỐI KHÔNG LẶP LẠI N�
                 else ""
             )
             system_msg = (
-                "Bạn là nhà phân tích đa ngành sắc sảo (AI Engineering, Tài chính/Kinh doanh, Tech Leadership, Sách & Văn hóa kỹ sư). "
+                "Bạn là nhà phân tích đa ngành sắc sảo (AI Engineering, System Design, Tài chính/Kinh doanh, Tech Leadership, Sách & Văn hóa kỹ sư). "
                 "Nhiệm vụ: biên tập tập podcast 15 phút súc tích, giàu góc nhìn thực tế, dễ nghe và truyền cảm hứng cho 15 phút cuối chuyến lái xe."
             )
             brief = f"""
