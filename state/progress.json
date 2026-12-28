@@ -279,6 +279,13 @@
       "date": "2026-12-29",
       "title": "Giải thích lý do Refactor & thuyết phục team trả Tech Debt",
       "episode_num": 3
+    },
+    {
+      "lesson_id": "eng-tue-04",
+      "track_id": "eng-pr",
+      "date": "2026-12-29",
+      "title": "Review PR lớn & đề xuất chia nhỏ (Splitting PRs) hiệu quả",
+      "episode_num": 3
     }
   ]
 }

@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-29 02:21 ICT",
+  "generated_at": "2026-12-29 02:55 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -10,9 +10,9 @@ window.__DASHBOARD_DATA__ = {
     "ep2_done": 20,
     "ep2_total": 72,
     "ep2_percent": 28,
-    "ep3_done": 18,
+    "ep3_done": 19,
     "ep3_total": 20,
-    "ep3_percent": 90,
+    "ep3_percent": 95,
     "queue_count": 0,
     "episodes_generated": 94,
     "rss_count": 36
@@ -115,17 +115,9 @@ window.__DASHBOARD_DATA__ = {
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về góp ý PR/Apex/LWC code review, tranh luận kỹ thuật lịch sự và đề xuất refactor (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-pr",
-        "completed_count": 3,
+        "completed_count": 4,
         "total_count": 4,
-        "next_lesson": {
-          "index": 4,
-          "id": "eng-tue-04",
-          "level": "B2",
-          "title": "Review PR lớn & đề xuất chia nhỏ (Splitting PRs) hiệu quả",
-          "focus": "Cách yêu cầu tác giả tách PR mà không làm họ nản lòng.",
-          "status": "next",
-          "completed_date": ""
-        }
+        "next_lesson": null
       },
       "episode_4": {
         "theme": "Tài Chính Cá Nhân, Đầu Tư & Kinh Tế Vĩ Mô",
@@ -1240,18 +1232,10 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 3,
       "track_id": "eng-pr",
       "name": "Pull Request, Code Review & Architecture Feedback",
-      "completed_count": 3,
+      "completed_count": 4,
       "total_count": 4,
-      "percent": 75,
-      "next_lesson": {
-        "index": 4,
-        "id": "eng-tue-04",
-        "level": "B2",
-        "title": "Review PR lớn & đề xuất chia nhỏ (Splitting PRs) hiệu quả",
-        "focus": "Cách yêu cầu tác giả tách PR mà không làm họ nản lòng.",
-        "status": "next",
-        "completed_date": ""
-      },
+      "percent": 100,
+      "next_lesson": null,
       "lessons": [
         {
           "index": 1,
@@ -1286,8 +1270,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "B2",
           "title": "Review PR lớn & đề xuất chia nhỏ (Splitting PRs) hiệu quả",
           "focus": "Cách yêu cầu tác giả tách PR mà không làm họ nản lòng.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-29"
         }
       ]
     },
@@ -1446,24 +1430,24 @@ window.__DASHBOARD_DATA__ = {
       "session": "morning",
       "episode_num": 4,
       "day_name": "Tuesday",
-      "title": "Đọc Nhanh Báo Cáo Tài Chính Big Tech: Bẫy Cash Flow, SBC Và Biên Lợi Nhuận Cho Dân IT",
-      "topic": "Đọc nhanh báo cáo tài chính công ty công nghệ: Free Cash Flow, Stock-Based Compensation và biên lợi nhuận"
+      "title": "Lãi suất Fed, tỷ giá và dòng tiền toàn cầu: Dân IT cần hiểu gì để không bị lạm phát bào mòn thu nhập?",
+      "topic": "Lãi suất Fed, tỷ giá USD/VND, lạm phát nguyên liệu thô và chiến lược quản trị tài sản cá nhân dài hạn cho kỹ sư công nghệ"
     },
     {
       "date": "2026-12-29",
       "session": "morning",
       "episode_num": 3,
       "day_name": "Tuesday",
-      "title": "Giải thích lý do Refactor & thuyết phục team trả Tech Debt",
-      "topic": "Thuyết phục team trả Tech Debt và giải thích lý do refactor code trong Software/Salesforce project"
+      "title": "Tập 3/4 - Review PR lớn & Đề xuất chia nhỏ (Splitting PRs) hiệu quả",
+      "topic": "Splitting Large PRs and Code Review Feedback for B1-B2 Engineers"
     },
     {
       "date": "2026-12-29",
       "session": "morning",
       "episode_num": 1,
       "day_name": "Tuesday",
-      "title": "Cron-Cast Morning: Xung đột Cuba rung chuyển thị trường, OpenAI chuẩn bị IPO nghìn tỷ và Cơn sốt AI Agent doanh nghiệp",
-      "topic": "Tin nóng 24h công nghệ, kinh tế vĩ mô, địa chính trị và thể thao"
+      "title": "Cron-Cast Morning: Bản tin 20/2026-12-29 - Tập 1/4: Tin Nóng 24h & Nhịp Đập Công Nghệ",
+      "topic": "Bản tin tổng hợp 24h: Đột phá AI & Codex Cloud, lỗ hổng bảo mật Mistral/Ansible, vĩ mô & Không kích Cuba, cùng bức tranh Ngoại hạng Anh & Globe Soccer."
     },
     {
       "date": "2026-12-28",
