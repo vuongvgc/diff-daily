@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-27 23:16 ICT",
+  "generated_at": "2026-12-28 07:12 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -14,7 +14,7 @@ window.__DASHBOARD_DATA__ = {
     "ep3_total": 20,
     "ep3_percent": 80,
     "queue_count": 0,
-    "episodes_generated": 87,
+    "episodes_generated": 89,
     "rss_count": 27
   },
   "weekly_schedule": [
@@ -1439,6 +1439,22 @@ window.__DASHBOARD_DATA__ = {
   ],
   "topic_queue": [],
   "history": [
+    {
+      "date": "2026-12-28",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Monday",
+      "title": "Prompt Caching & Model Routing: Cắt giảm 70% chi phí AI mà chất lượng không đổi",
+      "topic": "Prompt Caching & Model Routing"
+    },
+    {
+      "date": "2026-12-28",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Monday",
+      "title": "Cron-Cast Morning: Làn sóng AI Agent vây hãm hạ tầng, Vốn mạo hiểm Việt Nam chạm đáy 9 năm và Chấn động Ngoại hạng Anh",
+      "topic": "Bản tin tổng hợp nóng công nghệ, kinh tế vĩ mô và bóng đá ngày 28/12/2026"
+    },
     {
       "date": "2026-12-27",
       "session": "morning",

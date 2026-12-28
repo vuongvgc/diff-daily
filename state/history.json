@@ -689,6 +689,22 @@
       "day_name": "Sunday",
       "title": "Chủ Nhật Nạp Năng Lượng: Bài Học Từ Sự Cố Công Nghệ Và Chiến Thuật Đỉnh Cao",
       "topic": "Phân tích các sự cố công nghệ lịch sử kết hợp chiến thuật bóng đá và tâm lý chuẩn bị năng lượng tuần mới"
+    },
+    {
+      "date": "2026-12-28",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Monday",
+      "title": "Cron-Cast Morning: Làn sóng AI Agent vây hãm hạ tầng, Vốn mạo hiểm Việt Nam chạm đáy 9 năm và Chấn động Ngoại hạng Anh",
+      "topic": "Bản tin tổng hợp nóng công nghệ, kinh tế vĩ mô và bóng đá ngày 28/12/2026"
+    },
+    {
+      "date": "2026-12-28",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Monday",
+      "title": "Prompt Caching & Model Routing: Cắt giảm 70% chi phí AI mà chất lượng không đổi",
+      "topic": "Prompt Caching & Model Routing"
     }
   ]
 }
