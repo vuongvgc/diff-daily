@@ -272,6 +272,13 @@
       "date": "2026-12-28",
       "title": "Xin hỗ trợ điều tra bug liên team (Cross-team Unblocking)",
       "episode_num": 3
+    },
+    {
+      "lesson_id": "eng-tue-03",
+      "track_id": "eng-pr",
+      "date": "2026-12-29",
+      "title": "Giải thích lý do Refactor & thuyết phục team trả Tech Debt",
+      "episode_num": 3
     }
   ]
 }

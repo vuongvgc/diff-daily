@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28 09:48 ICT",
+  "generated_at": "2026-12-29 02:21 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -10,11 +10,11 @@
     "ep2_done": 20,
     "ep2_total": 72,
     "ep2_percent": 28,
-    "ep3_done": 17,
+    "ep3_done": 18,
     "ep3_total": 20,
-    "ep3_percent": 85,
+    "ep3_percent": 90,
     "queue_count": 0,
-    "episodes_generated": 91,
+    "episodes_generated": 94,
     "rss_count": 36
   },
   "weekly_schedule": [
@@ -115,14 +115,14 @@
         "focus": "Luyện nghe & phản xạ hội thoại tiếng Anh dài (65-75% thời lượng là tiếng Anh) về góp ý PR/Apex/LWC code review, tranh luận kỹ thuật lịch sự và đề xuất refactor (level B1-B2).",
         "relax_theme": "Tổng kết cụm từ vàng & thử thách nghe hiểu nhanh bằng tiếng Anh.",
         "track_id": "eng-pr",
-        "completed_count": 2,
+        "completed_count": 3,
         "total_count": 4,
         "next_lesson": {
-          "index": 3,
-          "id": "eng-tue-03",
+          "index": 4,
+          "id": "eng-tue-04",
           "level": "B2",
-          "title": "Giải thích lý do Refactor & thuyết phục team trả Tech Debt",
-          "focus": "Nói về maintainability, blast radius và giảm rủi ro bug dài hạn.",
+          "title": "Review PR lớn & đề xuất chia nhỏ (Splitting PRs) hiệu quả",
+          "focus": "Cách yêu cầu tác giả tách PR mà không làm họ nản lòng.",
           "status": "next",
           "completed_date": ""
         }
@@ -1240,15 +1240,15 @@
       "episode_num": 3,
       "track_id": "eng-pr",
       "name": "Pull Request, Code Review & Architecture Feedback",
-      "completed_count": 2,
+      "completed_count": 3,
       "total_count": 4,
-      "percent": 50,
+      "percent": 75,
       "next_lesson": {
-        "index": 3,
-        "id": "eng-tue-03",
+        "index": 4,
+        "id": "eng-tue-04",
         "level": "B2",
-        "title": "Giải thích lý do Refactor & thuyết phục team trả Tech Debt",
-        "focus": "Nói về maintainability, blast radius và giảm rủi ro bug dài hạn.",
+        "title": "Review PR lớn & đề xuất chia nhỏ (Splitting PRs) hiệu quả",
+        "focus": "Cách yêu cầu tác giả tách PR mà không làm họ nản lòng.",
         "status": "next",
         "completed_date": ""
       },
@@ -1277,8 +1277,8 @@
           "level": "B2",
           "title": "Giải thích lý do Refactor & thuyết phục team trả Tech Debt",
           "focus": "Nói về maintainability, blast radius và giảm rủi ro bug dài hạn.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-29"
         },
         {
           "index": 4,
@@ -1286,7 +1286,7 @@
           "level": "B2",
           "title": "Review PR lớn & đề xuất chia nhỏ (Splitting PRs) hiệu quả",
           "focus": "Cách yêu cầu tác giả tách PR mà không làm họ nản lòng.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         }
       ]
@@ -1441,6 +1441,30 @@
   ],
   "topic_queue": [],
   "history": [
+    {
+      "date": "2026-12-29",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Tuesday",
+      "title": "Đọc Nhanh Báo Cáo Tài Chính Big Tech: Bẫy Cash Flow, SBC Và Biên Lợi Nhuận Cho Dân IT",
+      "topic": "Đọc nhanh báo cáo tài chính công ty công nghệ: Free Cash Flow, Stock-Based Compensation và biên lợi nhuận"
+    },
+    {
+      "date": "2026-12-29",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Tuesday",
+      "title": "Giải thích lý do Refactor & thuyết phục team trả Tech Debt",
+      "topic": "Thuyết phục team trả Tech Debt và giải thích lý do refactor code trong Software/Salesforce project"
+    },
+    {
+      "date": "2026-12-29",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Tuesday",
+      "title": "Cron-Cast Morning: Xung đột Cuba rung chuyển thị trường, OpenAI chuẩn bị IPO nghìn tỷ và Cơn sốt AI Agent doanh nghiệp",
+      "topic": "Tin nóng 24h công nghệ, kinh tế vĩ mô, địa chính trị và thể thao"
+    },
     {
       "date": "2026-12-28",
       "session": "morning",

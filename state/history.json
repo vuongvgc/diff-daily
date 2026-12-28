@@ -721,6 +721,30 @@
       "day_name": "Monday",
       "title": "Tập 4/4: Tối Ưu Hóa Chi Phí AI Cho Kỹ Sư Với Prompt Caching và Model Routing",
       "topic": "Prompt Caching & Model Routing: Cách cắt giảm 70% chi phí AI mà chất lượng không giảm"
+    },
+    {
+      "date": "2026-12-29",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Tuesday",
+      "title": "Cron-Cast Morning: Xung đột Cuba rung chuyển thị trường, OpenAI chuẩn bị IPO nghìn tỷ và Cơn sốt AI Agent doanh nghiệp",
+      "topic": "Tin nóng 24h công nghệ, kinh tế vĩ mô, địa chính trị và thể thao"
+    },
+    {
+      "date": "2026-12-29",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Tuesday",
+      "title": "Giải thích lý do Refactor & thuyết phục team trả Tech Debt",
+      "topic": "Thuyết phục team trả Tech Debt và giải thích lý do refactor code trong Software/Salesforce project"
+    },
+    {
+      "date": "2026-12-29",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Tuesday",
+      "title": "Đọc Nhanh Báo Cáo Tài Chính Big Tech: Bẫy Cash Flow, SBC Và Biên Lợi Nhuận Cho Dân IT",
+      "topic": "Đọc nhanh báo cáo tài chính công ty công nghệ: Free Cash Flow, Stock-Based Compensation và biên lợi nhuận"
     }
   ]
 }
