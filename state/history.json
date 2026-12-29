@@ -727,24 +727,24 @@
       "session": "morning",
       "episode_num": 1,
       "day_name": "Tuesday",
-      "title": "Cron-Cast Morning: Bản tin 20/2026-12-29 - Tập 1/4: Tin Nóng 24h & Nhịp Đập Công Nghệ",
-      "topic": "Bản tin tổng hợp 24h: Đột phá AI & Codex Cloud, lỗ hổng bảo mật Mistral/Ansible, vĩ mô & Không kích Cuba, cùng bức tranh Ngoại hạng Anh & Globe Soccer."
+      "title": "Cron-Cast Morning: Wall Street trượt dốc vì Mỹ tập kích Cuba, OpenAI tích hợp Codex Cloud và Apple Preview, cùng biến động chấn động Ngoại hạng Anh & La Liga",
+      "topic": "Bản tin tổng hợp nóng 24h: Địa chính trị Cuba kéo sập Wall Street, bảo mật AI và sự cố Ansible Galaxy, cùng chiến trường chuyển nhượng và danh hiệu bóng đá cuối năm 2026"
     },
     {
       "date": "2026-12-29",
       "session": "morning",
       "episode_num": 3,
       "day_name": "Tuesday",
-      "title": "Tập 3/4 - Review PR lớn & Đề xuất chia nhỏ (Splitting PRs) hiệu quả",
-      "topic": "Splitting Large PRs and Code Review Feedback for B1-B2 Engineers"
+      "title": "Tập 3: Xử Lý Architecture Feedback & Tối Ưu Hiệu Năng Trong Code Review",
+      "topic": "Handling Architecture Feedback and Governor Limit Bottlenecks in PR Reviews"
     },
     {
       "date": "2026-12-29",
       "session": "morning",
       "episode_num": 4,
       "day_name": "Tuesday",
-      "title": "Lãi suất Fed, tỷ giá và dòng tiền toàn cầu: Dân IT cần hiểu gì để không bị lạm phát bào mòn thu nhập?",
-      "topic": "Lãi suất Fed, tỷ giá USD/VND, lạm phát nguyên liệu thô và chiến lược quản trị tài sản cá nhân dài hạn cho kỹ sư công nghệ"
+      "title": "Đọc nhanh BCTC công nghệ: FCF, SBC và sự thật đằng sau biên lợi nhuận",
+      "topic": "Đọc nhanh báo cáo tài chính công ty công nghệ: Free Cash Flow, Stock-Based Compensation và biên lợi nhuận"
     }
   ]
 }
