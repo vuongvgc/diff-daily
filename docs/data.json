@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29 10:25 ICT",
+  "generated_at": "2026-12-29 10:57 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -1430,24 +1430,24 @@
       "session": "morning",
       "episode_num": 4,
       "day_name": "Tuesday",
-      "title": "Đọc nhanh BCTC công nghệ: FCF, SBC và sự thật đằng sau biên lợi nhuận",
-      "topic": "Đọc nhanh báo cáo tài chính công ty công nghệ: Free Cash Flow, Stock-Based Compensation và biên lợi nhuận"
+      "title": "Lãi suất Fed, Tỷ giá và Sức mua của Kỹ sư IT: Làm sao để tiền không bốc hơi?",
+      "topic": "Lãi suất Fed, tỷ giá và dòng tiền toàn cầu: Dân IT cần hiểu gì để không bị lạm phát bào mòn thu nhập?"
     },
     {
       "date": "2026-12-29",
       "session": "morning",
       "episode_num": 3,
       "day_name": "Tuesday",
-      "title": "Tập 3: Xử Lý Architecture Feedback & Tối Ưu Hiệu Năng Trong Code Review",
-      "topic": "Handling Architecture Feedback and Governor Limit Bottlenecks in PR Reviews"
+      "title": "Tập 3 - Tắm Tiếng Anh Công Sở: Thảo Luận Trade-offs Giữa LWC Performance và Apex Query Optimization trong PR Review",
+      "topic": "LWC Performance and Apex Query Optimization Trade-offs in PR Reviews"
     },
     {
       "date": "2026-12-29",
       "session": "morning",
       "episode_num": 1,
       "day_name": "Tuesday",
-      "title": "Cron-Cast Morning: Wall Street trượt dốc vì Mỹ tập kích Cuba, OpenAI tích hợp Codex Cloud và Apple Preview, cùng biến động chấn động Ngoại hạng Anh & La Liga",
-      "topic": "Bản tin tổng hợp nóng 24h: Địa chính trị Cuba kéo sập Wall Street, bảo mật AI và sự cố Ansible Galaxy, cùng chiến trường chuyển nhượng và danh hiệu bóng đá cuối năm 2026"
+      "title": "Cron-Cast Morning: Làn Sóng Rủi Ro AI, Khủng Hoảng Ansible Galaxy và Đại Chiến Cờ Vua Thế Giới",
+      "topic": "Bản tin tổng hợp nóng 24h: Rủi ro bảo mật AI tại Amazon và Anthropic, sự cố Red Hat Ansible Galaxy, địa chính trị Cuba đè nặng Wall Street và diễn biến nóng cuối năm từ Ngoại hạng Anh và cờ vua thế giới."
     },
     {
       "date": "2026-12-28",
