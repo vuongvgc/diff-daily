@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-30 08:48 ICT",
+  "generated_at": "2026-12-30 09:20 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -14,7 +14,7 @@ window.__DASHBOARD_DATA__ = {
     "ep3_total": 20,
     "ep3_percent": 95,
     "queue_count": 0,
-    "episodes_generated": 98,
+    "episodes_generated": 99,
     "rss_count": 36
   },
   "weekly_schedule": [
@@ -1430,8 +1430,8 @@ window.__DASHBOARD_DATA__ = {
       "session": "morning",
       "episode_num": 4,
       "day_name": "Wednesday",
-      "title": "Từ Senior Developer đến Solution Architect: Bỏ ngay thói quen 'ôm đồm' code",
-      "topic": "Chuyển dịch tư duy từ Senior Developer sang Solution/Technical Architect: Những thói quen cũ cần bỏ"
+      "title": "Ảnh hưởng không cần chức danh: Thuyết phục toàn công ty theo chuẩn kiến trúc mới",
+      "topic": "Influence without Authority trong Kiến trúc phần mềm"
     },
     {
       "date": "2026-12-30",
@@ -1440,6 +1440,14 @@ window.__DASHBOARD_DATA__ = {
       "day_name": "Wednesday",
       "title": "Tập 3: Xử Lý Sự Cố Production, Chiến Lược War Room và Kỹ Năng Giao Tiếp Dưới Áp Lực",
       "topic": "Production Incidents, Debugging & War Room Communication"
+    },
+    {
+      "date": "2026-12-30",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Wednesday",
+      "title": "Cron-Cast Morning: Lộ mã nguồn Gemini, Anthropic siết dữ liệu API & Man City khựng lại ở Ngoại hạng Anh",
+      "topic": "Bản tin tổng hợp công nghệ, kinh tế vĩ mô, an ninh mạng và bóng đá Ngoại hạng Anh"
     },
     {
       "date": "2026-12-29",

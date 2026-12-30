@@ -773,10 +773,18 @@
     {
       "date": "2026-12-30",
       "session": "morning",
+      "episode_num": 1,
+      "day_name": "Wednesday",
+      "title": "Cron-Cast Morning: Lộ mã nguồn Gemini, Anthropic siết dữ liệu API & Man City khựng lại ở Ngoại hạng Anh",
+      "topic": "Bản tin tổng hợp công nghệ, kinh tế vĩ mô, an ninh mạng và bóng đá Ngoại hạng Anh"
+    },
+    {
+      "date": "2026-12-30",
+      "session": "morning",
       "episode_num": 4,
       "day_name": "Wednesday",
-      "title": "Từ Senior Developer đến Solution Architect: Bỏ ngay thói quen 'ôm đồm' code",
-      "topic": "Chuyển dịch tư duy từ Senior Developer sang Solution/Technical Architect: Những thói quen cũ cần bỏ"
+      "title": "Ảnh hưởng không cần chức danh: Thuyết phục toàn công ty theo chuẩn kiến trúc mới",
+      "topic": "Influence without Authority trong Kiến trúc phần mềm"
     }
   ]
 }
