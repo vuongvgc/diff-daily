@@ -286,6 +286,13 @@
       "date": "2026-12-29",
       "title": "Review PR lớn & đề xuất chia nhỏ (Splitting PRs) hiệu quả",
       "episode_num": 3
+    },
+    {
+      "lesson_id": "sf-sec-06",
+      "track_id": "sf-sec",
+      "date": "2026-12-30",
+      "title": "Salesforce Identity & SSO: SAML 2.0, OpenID Connect (OIDC) & My Domain",
+      "episode_num": 2
     }
   ]
 }

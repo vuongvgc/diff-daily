@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30 23:27 ICT",
+  "generated_at": "2026-12-30 23:54 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 20,
+    "ep2_done": 21,
     "ep2_total": 72,
-    "ep2_percent": 28,
+    "ep2_percent": 29,
     "ep3_done": 19,
     "ep3_total": 20,
     "ep3_percent": 95,
     "queue_count": 0,
-    "episodes_generated": 100,
+    "episodes_generated": 101,
     "rss_count": 36
   },
   "weekly_schedule": [
@@ -150,14 +150,14 @@
         "description": "OWD, Role Hierarchy, Sharing Rules, Apex Managed Sharing, Implicit Sharing, Shield Encryption, Event Monitoring & Identity (SSO/OAuth 2.0).",
         "is_weekly_review": false,
         "track_id": "sf-sec",
-        "completed_count": 5,
+        "completed_count": 6,
         "total_count": 12,
         "next_lesson": {
-          "index": 6,
-          "id": "sf-sec-06",
+          "index": 7,
+          "id": "sf-sec-07",
           "level": "L2",
-          "title": "Salesforce Identity & SSO: SAML 2.0, OpenID Connect (OIDC) & My Domain",
-          "focus": "SP-Initiated vs IdP-Initiated SSO, JIT Provisioning và tích hợp với Okta / Entra ID (Azure AD).",
+          "title": "OAuth 2.0 Flows & External Client Apps trong tích hợp Salesforce",
+          "focus": "Chọn đúng flow: Client Credentials, JWT Bearer, Authorization Code + PKCE và lý do nên bỏ Username-Password Flow.",
           "status": "next",
           "completed_date": ""
         }
@@ -657,15 +657,15 @@
       "episode_num": 2,
       "track_id": "sf-sec",
       "name": "Salesforce Sharing, Visibility & Security Architecture",
-      "completed_count": 5,
+      "completed_count": 6,
       "total_count": 12,
-      "percent": 42,
+      "percent": 50,
       "next_lesson": {
-        "index": 6,
-        "id": "sf-sec-06",
+        "index": 7,
+        "id": "sf-sec-07",
         "level": "L2",
-        "title": "Salesforce Identity & SSO: SAML 2.0, OpenID Connect (OIDC) & My Domain",
-        "focus": "SP-Initiated vs IdP-Initiated SSO, JIT Provisioning và tích hợp với Okta / Entra ID (Azure AD).",
+        "title": "OAuth 2.0 Flows & External Client Apps trong tích hợp Salesforce",
+        "focus": "Chọn đúng flow: Client Credentials, JWT Bearer, Authorization Code + PKCE và lý do nên bỏ Username-Password Flow.",
         "status": "next",
         "completed_date": ""
       },
@@ -721,8 +721,8 @@
           "level": "L2",
           "title": "Salesforce Identity & SSO: SAML 2.0, OpenID Connect (OIDC) & My Domain",
           "focus": "SP-Initiated vs IdP-Initiated SSO, JIT Provisioning và tích hợp với Okta / Entra ID (Azure AD).",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-30"
         },
         {
           "index": 7,
@@ -730,7 +730,7 @@
           "level": "L2",
           "title": "OAuth 2.0 Flows & External Client Apps trong tích hợp Salesforce",
           "focus": "Chọn đúng flow: Client Credentials, JWT Bearer, Authorization Code + PKCE và lý do nên bỏ Username-Password Flow.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1448,6 +1448,14 @@
       "day_name": "Wednesday",
       "title": "Tập 3: Xử Lý Sự Cố Production & Giao Tiếp Trong War Room",
       "topic": "Production Incidents, Debugging & War Room Communication"
+    },
+    {
+      "date": "2026-12-30",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Wednesday",
+      "title": "Salesforce Identity & SSO: SAML 2.0, OpenID Connect & My Domain cho Enterprise Architect",
+      "topic": "Salesforce Identity & SSO: SAML 2.0, OpenID Connect (OIDC) & My Domain"
     },
     {
       "date": "2026-12-30",

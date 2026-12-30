@@ -793,6 +793,14 @@
       "day_name": "Wednesday",
       "title": "Tập 3: Xử Lý Sự Cố Production & Giao Tiếp Trong War Room",
       "topic": "Production Incidents, Debugging & War Room Communication"
+    },
+    {
+      "date": "2026-12-30",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Wednesday",
+      "title": "Salesforce Identity & SSO: SAML 2.0, OpenID Connect & My Domain cho Enterprise Architect",
+      "topic": "Salesforce Identity & SSO: SAML 2.0, OpenID Connect (OIDC) & My Domain"
     }
   ]
 }
