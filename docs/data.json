@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30 09:20 ICT",
+  "generated_at": "2026-12-30 23:27 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -14,7 +14,7 @@
     "ep3_total": 20,
     "ep3_percent": 95,
     "queue_count": 0,
-    "episodes_generated": 99,
+    "episodes_generated": 100,
     "rss_count": 36
   },
   "weekly_schedule": [
@@ -1439,6 +1439,14 @@
       "episode_num": 3,
       "day_name": "Wednesday",
       "title": "Tập 3: Xử Lý Sự Cố Production, Chiến Lược War Room và Kỹ Năng Giao Tiếp Dưới Áp Lực",
+      "topic": "Production Incidents, Debugging & War Room Communication"
+    },
+    {
+      "date": "2026-12-30",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Wednesday",
+      "title": "Tập 3: Xử Lý Sự Cố Production & Giao Tiếp Trong War Room",
       "topic": "Production Incidents, Debugging & War Room Communication"
     },
     {

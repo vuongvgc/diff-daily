@@ -785,6 +785,14 @@
       "day_name": "Wednesday",
       "title": "Ảnh hưởng không cần chức danh: Thuyết phục toàn công ty theo chuẩn kiến trúc mới",
       "topic": "Influence without Authority trong Kiến trúc phần mềm"
+    },
+    {
+      "date": "2026-12-30",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Wednesday",
+      "title": "Tập 3: Xử Lý Sự Cố Production & Giao Tiếp Trong War Room",
+      "topic": "Production Incidents, Debugging & War Room Communication"
     }
   ]
 }
