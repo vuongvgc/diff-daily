@@ -761,6 +761,22 @@
       "day_name": "Tuesday",
       "title": "Đọc nhanh BCTC công nghệ: Free Cash Flow, SBC và cạm bẫy biên lợi nhuận",
       "topic": "Đọc nhanh báo cáo tài chính công ty công nghệ: Free Cash Flow, Stock-Based Compensation và biên lợi nhuận"
+    },
+    {
+      "date": "2026-12-30",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Wednesday",
+      "title": "Tập 3: Xử Lý Sự Cố Production, Chiến Lược War Room và Kỹ Năng Giao Tiếp Dưới Áp Lực",
+      "topic": "Production Incidents, Debugging & War Room Communication"
+    },
+    {
+      "date": "2026-12-30",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Wednesday",
+      "title": "Từ Senior Developer đến Solution Architect: Bỏ ngay thói quen 'ôm đồm' code",
+      "topic": "Chuyển dịch tư duy từ Senior Developer sang Solution/Technical Architect: Những thói quen cũ cần bỏ"
     }
   ]
 }
