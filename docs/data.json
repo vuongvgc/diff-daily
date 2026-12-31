@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31 09:01 ICT",
+  "generated_at": "2026-12-31 23:42 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 22,
+    "ep2_done": 23,
     "ep2_total": 72,
-    "ep2_percent": 31,
+    "ep2_percent": 32,
     "ep3_done": 19,
     "ep3_total": 20,
     "ep3_percent": 95,
     "queue_count": 0,
-    "episodes_generated": 105,
+    "episodes_generated": 109,
     "rss_count": 36
   },
   "weekly_schedule": [
@@ -203,14 +203,14 @@
         "description": "Integration Patterns, Platform Events, Change Data Capture (CDC), Pub/Sub API (gRPC), MuleSoft, Named Credentials, External Services & Idempotency.",
         "is_weekly_review": false,
         "track_id": "sf-int",
-        "completed_count": 5,
+        "completed_count": 6,
         "total_count": 12,
         "next_lesson": {
-          "index": 6,
-          "id": "sf-int-06",
+          "index": 7,
+          "id": "sf-int-07",
           "level": "L2",
-          "title": "MuleSoft & API-Led Connectivity (System, Process, Experience APIs) quanh Salesforce",
-          "focus": "Khi nào cần Middleware/ESB (MuleSoft/Boomi) thay vì Point-to-Point integration để tránh kiến trúc mì Ý.",
+          "title": "Data Virtualization với Salesforce Connect (OData / Custom Apex Adapters)",
+          "focus": "Hiển thị dữ liệu ERP/SAP trực tiếp trong Salesforce mà không lưu bản sao — đánh đổi về reporting, sharing và latency.",
           "status": "next",
           "completed_date": ""
         }
@@ -786,15 +786,15 @@
       "episode_num": 2,
       "track_id": "sf-int",
       "name": "Salesforce Integration & Event-Driven Architecture",
-      "completed_count": 5,
+      "completed_count": 6,
       "total_count": 12,
-      "percent": 42,
+      "percent": 50,
       "next_lesson": {
-        "index": 6,
-        "id": "sf-int-06",
+        "index": 7,
+        "id": "sf-int-07",
         "level": "L2",
-        "title": "MuleSoft & API-Led Connectivity (System, Process, Experience APIs) quanh Salesforce",
-        "focus": "Khi nào cần Middleware/ESB (MuleSoft/Boomi) thay vì Point-to-Point integration để tránh kiến trúc mì Ý.",
+        "title": "Data Virtualization với Salesforce Connect (OData / Custom Apex Adapters)",
+        "focus": "Hiển thị dữ liệu ERP/SAP trực tiếp trong Salesforce mà không lưu bản sao — đánh đổi về reporting, sharing và latency.",
         "status": "next",
         "completed_date": ""
       },
@@ -850,8 +850,8 @@
           "level": "L2",
           "title": "MuleSoft & API-Led Connectivity (System, Process, Experience APIs) quanh Salesforce",
           "focus": "Khi nào cần Middleware/ESB (MuleSoft/Boomi) thay vì Point-to-Point integration để tránh kiến trúc mì Ý.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2026-12-31"
         },
         {
           "index": 7,
@@ -859,7 +859,7 @@
           "level": "L2",
           "title": "Data Virtualization với Salesforce Connect (OData / Custom Apex Adapters)",
           "focus": "Hiển thị dữ liệu ERP/SAP trực tiếp trong Salesforce mà không lưu bản sao — đánh đổi về reporting, sharing và latency.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1435,11 +1435,27 @@
     },
     {
       "date": "2026-12-31",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Thursday",
+      "title": "Thiết Kế Nền Tảng AI Agents: Orchestration, Durable Execution, Tool Permission, Sandbox và Observability",
+      "topic": "Thiết kế nền tảng AI Agents: Orchestration, Durable Execution, Tool Permission, Sandbox và Observability"
+    },
+    {
+      "date": "2026-12-31",
       "session": "morning",
       "episode_num": 3,
       "day_name": "Thursday",
       "title": "Tập 3: Architecture Design Review, Trade-offs và Client Discovery",
       "topic": "Architecture Design Review, Trade-offs & Client Discovery"
+    },
+    {
+      "date": "2026-12-31",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Thursday",
+      "title": "Tập 3: Luyện Nghe & Phản Xạ Tiếng Anh Công Sở — Architecture Design Review & Trade-offs",
+      "topic": "Software Architecture Design Review: Native Salesforce Integration vs Custom Middleware Trade-offs & Client Discovery"
     },
     {
       "date": "2026-12-31",
@@ -1451,11 +1467,27 @@
     },
     {
       "date": "2026-12-31",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Thursday",
+      "title": "Tập 6: MuleSoft & API-Led Connectivity — Giải Mã Kiến Trúc Ba Tầng Tránh Bẫy Tích Hợp Mì Ý Trong Doanh Nghiệp Lớn",
+      "topic": "MuleSoft & API-Led Connectivity (System, Process, Experience APIs) quanh Salesforce và Middleware vs Point-to-Point Architectural Trade-offs"
+    },
+    {
+      "date": "2026-12-31",
       "session": "morning",
       "episode_num": 1,
       "day_name": "Thursday",
       "title": "Cron-Cast Morning: Lỗ hổng mã hóa AI, sự cố Solana tại Coinbase và bản lề tài chính cuối năm 2026",
       "topic": "Tin nóng công nghệ, an ninh mạng, kinh tế vĩ mô và thể thao toàn cầu ngày 31/12/2026"
+    },
+    {
+      "date": "2026-12-31",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Thursday",
+      "title": "Cron-Cast Morning: Xcel Energy Chi 8 Tỷ Đô Năng Lượng AI, OpenAI Đốt Tiền Lịch Sử Và Lịch Thi Đấu Bão Lô Bóng Đá Cuối Năm",
+      "topic": "Bản tin tổng hợp nóng công nghệ, kinh tế vĩ mô, phần mềm và thể thao ngày 31/12/2026"
     },
     {
       "date": "2026-12-30",

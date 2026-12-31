@@ -833,6 +833,38 @@
       "day_name": "Thursday",
       "title": "Chịu Lỗi Ở Quy Mô Lớn: Timeout, Jitter, Circuit Breaker, Bulkhead và Load Shedding",
       "topic": "Chịu lỗi ở quy mô lớn: Timeout, Retry với Jitter, Circuit Breaker, Bulkhead và Load Shedding"
+    },
+    {
+      "date": "2026-12-31",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Thursday",
+      "title": "Cron-Cast Morning: Xcel Energy Chi 8 Tỷ Đô Năng Lượng AI, OpenAI Đốt Tiền Lịch Sử Và Lịch Thi Đấu Bão Lô Bóng Đá Cuối Năm",
+      "topic": "Bản tin tổng hợp nóng công nghệ, kinh tế vĩ mô, phần mềm và thể thao ngày 31/12/2026"
+    },
+    {
+      "date": "2026-12-31",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Thursday",
+      "title": "Tập 6: MuleSoft & API-Led Connectivity — Giải Mã Kiến Trúc Ba Tầng Tránh Bẫy Tích Hợp Mì Ý Trong Doanh Nghiệp Lớn",
+      "topic": "MuleSoft & API-Led Connectivity (System, Process, Experience APIs) quanh Salesforce và Middleware vs Point-to-Point Architectural Trade-offs"
+    },
+    {
+      "date": "2026-12-31",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Thursday",
+      "title": "Tập 3: Luyện Nghe & Phản Xạ Tiếng Anh Công Sở — Architecture Design Review & Trade-offs",
+      "topic": "Software Architecture Design Review: Native Salesforce Integration vs Custom Middleware Trade-offs & Client Discovery"
+    },
+    {
+      "date": "2026-12-31",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Thursday",
+      "title": "Thiết Kế Nền Tảng AI Agents: Orchestration, Durable Execution, Tool Permission, Sandbox và Observability",
+      "topic": "Thiết kế nền tảng AI Agents: Orchestration, Durable Execution, Tool Permission, Sandbox và Observability"
     }
   ]
 }
