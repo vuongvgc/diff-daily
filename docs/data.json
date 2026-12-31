@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31 08:29 ICT",
+  "generated_at": "2026-12-31 09:01 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -14,7 +14,7 @@
     "ep3_total": 20,
     "ep3_percent": 95,
     "queue_count": 0,
-    "episodes_generated": 104,
+    "episodes_generated": 105,
     "rss_count": 36
   },
   "weekly_schedule": [
@@ -1430,8 +1430,16 @@
       "session": "morning",
       "episode_num": 4,
       "day_name": "Thursday",
-      "title": "Thiết kế nền tảng AI Agents: Orchestration, Durable Execution, Tool Permission, Sandbox và Observability",
-      "topic": "Thiết kế nền tảng AI Agents: Orchestration, Durable Execution, Tool Permission, Sandbox và Observability"
+      "title": "Chịu Lỗi Ở Quy Mô Lớn: Timeout, Jitter, Circuit Breaker, Bulkhead và Load Shedding",
+      "topic": "Chịu lỗi ở quy mô lớn: Timeout, Retry với Jitter, Circuit Breaker, Bulkhead và Load Shedding"
+    },
+    {
+      "date": "2026-12-31",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Thursday",
+      "title": "Tập 3: Architecture Design Review, Trade-offs và Client Discovery",
+      "topic": "Architecture Design Review, Trade-offs & Client Discovery"
     },
     {
       "date": "2026-12-31",
@@ -1446,8 +1454,8 @@
       "session": "morning",
       "episode_num": 1,
       "day_name": "Thursday",
-      "title": "Cron-Cast Morning: Cơn Địa Chấn Giáng Sinh Của Coinbase, NSA Cảnh Báo An Ninh Lượng Tử Và Tâm Điểm Sân Cỏ Ngoại Hạng Anh",
-      "topic": "Bản tin tổng hợp nóng hổi 24h: Sự cố bảo mật Coinbase, cảnh báo thuật toán mã hóa của NSA, di dời hạ tầng dữ liệu Uber, kinh tế - tài chính toàn cầu cuối năm 2026 và vòng 18 Ngoại hạng Anh"
+      "title": "Cron-Cast Morning: Lỗ hổng mã hóa AI, sự cố Solana tại Coinbase và bản lề tài chính cuối năm 2026",
+      "topic": "Tin nóng công nghệ, an ninh mạng, kinh tế vĩ mô và thể thao toàn cầu ngày 31/12/2026"
     },
     {
       "date": "2026-12-30",
