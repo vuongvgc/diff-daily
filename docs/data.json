@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01 09:15 ICT",
+  "generated_at": "2027-01-02 00:32 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -14,7 +14,7 @@
     "ep3_total": 20,
     "ep3_percent": 95,
     "queue_count": 0,
-    "episodes_generated": 113,
+    "episodes_generated": 115,
     "rss_count": 36
   },
   "weekly_schedule": [
@@ -1425,6 +1425,22 @@
   ],
   "topic_queue": [],
   "history": [
+    {
+      "date": "2027-01-02",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Saturday",
+      "title": "Xe Hybrid, EV hay Xe Xăng Truyền Thống: Cuộc Đua Kiến Trúc Động Lực Học và Bài Toán Chi Phí Thực Tế",
+      "topic": "So sánh sâu kiến trúc truyền động, pin và chi phí vận hành thực tế giữa HEV/PHEV, EV và xe xăng"
+    },
+    {
+      "date": "2027-01-02",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Saturday",
+      "title": "Tập 2: CTA Scenario — Giải Bài Toán Chuyển Đổi Legacy Org Monolith Sang Unlocked Packages & Multi-Org Governance",
+      "topic": "CTA Scenario: Chuyển đổi từ Legacy Org Monolith sang Modular Unlocked Packages & Multi-Org Governance"
+    },
     {
       "date": "2027-01-01",
       "session": "morning",

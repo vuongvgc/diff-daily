@@ -897,6 +897,22 @@
       "day_name": "Friday",
       "title": "AI Security & Guardrails: Prompt Injection, Data Exfiltration và phòng thủ đa lớp cho doanh nghiệp",
       "topic": "AI Security & Guardrails: Prompt Injection, Data Exfiltration và phòng thủ đa lớp cho doanh nghiệp"
+    },
+    {
+      "date": "2027-01-02",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Saturday",
+      "title": "Tập 2: CTA Scenario — Giải Bài Toán Chuyển Đổi Legacy Org Monolith Sang Unlocked Packages & Multi-Org Governance",
+      "topic": "CTA Scenario: Chuyển đổi từ Legacy Org Monolith sang Modular Unlocked Packages & Multi-Org Governance"
+    },
+    {
+      "date": "2027-01-02",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Saturday",
+      "title": "Xe Hybrid, EV hay Xe Xăng Truyền Thống: Cuộc Đua Kiến Trúc Động Lực Học và Bài Toán Chi Phí Thực Tế",
+      "topic": "So sánh sâu kiến trúc truyền động, pin và chi phí vận hành thực tế giữa HEV/PHEV, EV và xe xăng"
     }
   ]
 }
