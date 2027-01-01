@@ -871,8 +871,16 @@
       "session": "morning",
       "episode_num": 1,
       "day_name": "Friday",
-      "title": "Cron-Cast Morning: Grok 5 Ra Mắt, Xạ Trị Tâm Anh 2.000 Tỷ, Làn Sóng Thuế Quan Ôtô 35% Và Chấn Thương Động Trời Của Endrick",
-      "topic": "Bản tin công nghệ, kinh tế vĩ mô và thể thao ngày 01/01/2027 với mật độ thông tin cao"
+      "title": "Cron-Cast Morning: XSPXSI Ra Mắt Grok 5, Mỹ Đẩy Thuế Ôtô Canada Lên 35% Và Kỳ Chuyển Nhượng Đông Bùng Nổ",
+      "topic": "Bản tin tổng hợp nóng 24h: AI frontier model (Grok 5), kiến trúc tự trị Salesforce, thuế quan thương mại Mỹ-Canada, và các bom tấn chuyển nhượng bóng đá châu Âu đầu năm 2027"
+    },
+    {
+      "date": "2027-01-01",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Friday",
+      "title": "Tập 26: Kiếm Thử & Đánh Giá Agentforce: Agentforce Testing Center và Guardrail Verification",
+      "topic": "Testing & Evaluating Agentforce: Agentforce Testing Center & Guardrail Verification"
     },
     {
       "date": "2027-01-01",
@@ -880,15 +888,15 @@
       "episode_num": 3,
       "day_name": "Friday",
       "title": "Tập 3: Stakeholder Alignment, Scope Negotiation & Executive Updates",
-      "topic": "Stakeholder Alignment, Scope Negotiation & Executive Updates"
+      "topic": "Stakeholder Alignment and Scope Negotiation in Software & Salesforce Projects"
     },
     {
       "date": "2027-01-01",
       "session": "morning",
       "episode_num": 4,
       "day_name": "Friday",
-      "title": "Tập 4: LLM Evaluation (Evals) - Xây Bộ Test Tự Động Cho Hệ Thống AI Không Xác Định Trước Khi Lên Production",
-      "topic": "LLM Evaluation (Evals): Cách xây bộ test tự động cho hệ thống AI không xác định trước khi lên Production"
+      "title": "AI Security & Guardrails: Prompt Injection, Data Exfiltration và phòng thủ đa lớp cho doanh nghiệp",
+      "topic": "AI Security & Guardrails: Prompt Injection, Data Exfiltration và phòng thủ đa lớp cho doanh nghiệp"
     }
   ]
 }

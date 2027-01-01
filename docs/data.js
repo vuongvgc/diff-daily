@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2027-01-01 08:51 ICT",
+  "generated_at": "2027-01-01 09:15 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -7,14 +7,14 @@ window.__DASHBOARD_DATA__ = {
     "repo_url": "https://github.com/vuongvgc/diff-daily"
   },
   "summary": {
-    "ep2_done": 23,
+    "ep2_done": 24,
     "ep2_total": 72,
-    "ep2_percent": 32,
+    "ep2_percent": 33,
     "ep3_done": 19,
     "ep3_total": 20,
     "ep3_percent": 95,
     "queue_count": 0,
-    "episodes_generated": 112,
+    "episodes_generated": 113,
     "rss_count": 36
   },
   "weekly_schedule": [
@@ -258,14 +258,14 @@ window.__DASHBOARD_DATA__ = {
         "description": "Apex Async Architecture, Agentforce (Atlas Reasoning Engine, Topics, Actions, Trust Layer), Data Cloud RAG và Enterprise CI/CD với Unlocked Packages.",
         "is_weekly_review": false,
         "track_id": "sf-ai",
-        "completed_count": 5,
+        "completed_count": 6,
         "total_count": 12,
         "next_lesson": {
-          "index": 6,
-          "id": "sf-ai-06",
+          "index": 7,
+          "id": "sf-ai-07",
           "level": "L2",
-          "title": "Testing & Evaluating Agentforce: Agentforce Testing Center & Guardrail Verification",
-          "focus": "Xây dựng bộ test tự động kiểm tra Topic Selection, Action Accuracy và phòng chống Prompt Injection trên Salesforce.",
+          "title": "Enterprise Salesforce DevOps: SFDX, Scratch Orgs, Dev Hub & Sandbox Strategy",
+          "focus": "Thiết kế luồng phát triển từ Scratch Org / Dev Sandbox -> Integration -> UAT -> Partial/Full Copy -> Production.",
           "status": "next",
           "completed_date": ""
         }
@@ -915,15 +915,15 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 2,
       "track_id": "sf-ai",
       "name": "Salesforce Async, Agentforce AI & Enterprise DevOps",
-      "completed_count": 5,
+      "completed_count": 6,
       "total_count": 12,
-      "percent": 42,
+      "percent": 50,
       "next_lesson": {
-        "index": 6,
-        "id": "sf-ai-06",
+        "index": 7,
+        "id": "sf-ai-07",
         "level": "L2",
-        "title": "Testing & Evaluating Agentforce: Agentforce Testing Center & Guardrail Verification",
-        "focus": "Xây dựng bộ test tự động kiểm tra Topic Selection, Action Accuracy và phòng chống Prompt Injection trên Salesforce.",
+        "title": "Enterprise Salesforce DevOps: SFDX, Scratch Orgs, Dev Hub & Sandbox Strategy",
+        "focus": "Thiết kế luồng phát triển từ Scratch Org / Dev Sandbox -> Integration -> UAT -> Partial/Full Copy -> Production.",
         "status": "next",
         "completed_date": ""
       },
@@ -979,8 +979,8 @@ window.__DASHBOARD_DATA__ = {
           "level": "L2",
           "title": "Testing & Evaluating Agentforce: Agentforce Testing Center & Guardrail Verification",
           "focus": "Xây dựng bộ test tự động kiểm tra Topic Selection, Action Accuracy và phòng chống Prompt Injection trên Salesforce.",
-          "status": "next",
-          "completed_date": ""
+          "status": "done",
+          "completed_date": "2027-01-01"
         },
         {
           "index": 7,
@@ -988,7 +988,7 @@ window.__DASHBOARD_DATA__ = {
           "level": "L2",
           "title": "Enterprise Salesforce DevOps: SFDX, Scratch Orgs, Dev Hub & Sandbox Strategy",
           "focus": "Thiết kế luồng phát triển từ Scratch Org / Dev Sandbox -> Integration -> UAT -> Partial/Full Copy -> Production.",
-          "status": "upcoming",
+          "status": "next",
           "completed_date": ""
         },
         {
@@ -1430,8 +1430,8 @@ window.__DASHBOARD_DATA__ = {
       "session": "morning",
       "episode_num": 4,
       "day_name": "Friday",
-      "title": "Tập 4: LLM Evaluation (Evals) - Xây Bộ Test Tự Động Cho Hệ Thống AI Không Xác Định Trước Khi Lên Production",
-      "topic": "LLM Evaluation (Evals): Cách xây bộ test tự động cho hệ thống AI không xác định trước khi lên Production"
+      "title": "AI Security & Guardrails: Prompt Injection, Data Exfiltration và phòng thủ đa lớp cho doanh nghiệp",
+      "topic": "AI Security & Guardrails: Prompt Injection, Data Exfiltration và phòng thủ đa lớp cho doanh nghiệp"
     },
     {
       "date": "2027-01-01",
@@ -1439,15 +1439,23 @@ window.__DASHBOARD_DATA__ = {
       "episode_num": 3,
       "day_name": "Friday",
       "title": "Tập 3: Stakeholder Alignment, Scope Negotiation & Executive Updates",
-      "topic": "Stakeholder Alignment, Scope Negotiation & Executive Updates"
+      "topic": "Stakeholder Alignment and Scope Negotiation in Software & Salesforce Projects"
+    },
+    {
+      "date": "2027-01-01",
+      "session": "morning",
+      "episode_num": 2,
+      "day_name": "Friday",
+      "title": "Tập 26: Kiếm Thử & Đánh Giá Agentforce: Agentforce Testing Center và Guardrail Verification",
+      "topic": "Testing & Evaluating Agentforce: Agentforce Testing Center & Guardrail Verification"
     },
     {
       "date": "2027-01-01",
       "session": "morning",
       "episode_num": 1,
       "day_name": "Friday",
-      "title": "Cron-Cast Morning: Grok 5 Ra Mắt, Xạ Trị Tâm Anh 2.000 Tỷ, Làn Sóng Thuế Quan Ôtô 35% Và Chấn Thương Động Trời Của Endrick",
-      "topic": "Bản tin công nghệ, kinh tế vĩ mô và thể thao ngày 01/01/2027 với mật độ thông tin cao"
+      "title": "Cron-Cast Morning: XSPXSI Ra Mắt Grok 5, Mỹ Đẩy Thuế Ôtô Canada Lên 35% Và Kỳ Chuyển Nhượng Đông Bùng Nổ",
+      "topic": "Bản tin tổng hợp nóng 24h: AI frontier model (Grok 5), kiến trúc tự trị Salesforce, thuế quan thương mại Mỹ-Canada, và các bom tấn chuyển nhượng bóng đá châu Âu đầu năm 2027"
     },
     {
       "date": "2026-12-31",

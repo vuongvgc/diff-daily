@@ -307,6 +307,13 @@
       "date": "2026-12-31",
       "title": "MuleSoft & API-Led Connectivity (System, Process, Experience APIs) quanh Salesforce",
       "episode_num": 2
+    },
+    {
+      "lesson_id": "sf-ai-06",
+      "track_id": "sf-ai",
+      "date": "2027-01-01",
+      "title": "Testing & Evaluating Agentforce: Agentforce Testing Center & Guardrail Verification",
+      "episode_num": 2
     }
   ]
 }
