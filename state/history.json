@@ -865,6 +865,30 @@
       "day_name": "Thursday",
       "title": "Thiết Kế Nền Tảng AI Agents: Orchestration, Durable Execution, Tool Permission, Sandbox và Observability",
       "topic": "Thiết kế nền tảng AI Agents: Orchestration, Durable Execution, Tool Permission, Sandbox và Observability"
+    },
+    {
+      "date": "2027-01-01",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Friday",
+      "title": "Cron-Cast Morning: Grok 5 Ra Mắt, Xạ Trị Tâm Anh 2.000 Tỷ, Làn Sóng Thuế Quan Ôtô 35% Và Chấn Thương Động Trời Của Endrick",
+      "topic": "Bản tin công nghệ, kinh tế vĩ mô và thể thao ngày 01/01/2027 với mật độ thông tin cao"
+    },
+    {
+      "date": "2027-01-01",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Friday",
+      "title": "Tập 3: Stakeholder Alignment, Scope Negotiation & Executive Updates",
+      "topic": "Stakeholder Alignment, Scope Negotiation & Executive Updates"
+    },
+    {
+      "date": "2027-01-01",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Friday",
+      "title": "Tập 4: LLM Evaluation (Evals) - Xây Bộ Test Tự Động Cho Hệ Thống AI Không Xác Định Trước Khi Lên Production",
+      "topic": "LLM Evaluation (Evals): Cách xây bộ test tự động cho hệ thống AI không xác định trước khi lên Production"
     }
   ]
 }

@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2026-12-31 23:42 ICT",
+  "generated_at": "2027-01-01 08:51 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -14,7 +14,7 @@ window.__DASHBOARD_DATA__ = {
     "ep3_total": 20,
     "ep3_percent": 95,
     "queue_count": 0,
-    "episodes_generated": 109,
+    "episodes_generated": 112,
     "rss_count": 36
   },
   "weekly_schedule": [
@@ -1425,6 +1425,30 @@ window.__DASHBOARD_DATA__ = {
   ],
   "topic_queue": [],
   "history": [
+    {
+      "date": "2027-01-01",
+      "session": "morning",
+      "episode_num": 4,
+      "day_name": "Friday",
+      "title": "Tập 4: LLM Evaluation (Evals) - Xây Bộ Test Tự Động Cho Hệ Thống AI Không Xác Định Trước Khi Lên Production",
+      "topic": "LLM Evaluation (Evals): Cách xây bộ test tự động cho hệ thống AI không xác định trước khi lên Production"
+    },
+    {
+      "date": "2027-01-01",
+      "session": "morning",
+      "episode_num": 3,
+      "day_name": "Friday",
+      "title": "Tập 3: Stakeholder Alignment, Scope Negotiation & Executive Updates",
+      "topic": "Stakeholder Alignment, Scope Negotiation & Executive Updates"
+    },
+    {
+      "date": "2027-01-01",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Friday",
+      "title": "Cron-Cast Morning: Grok 5 Ra Mắt, Xạ Trị Tâm Anh 2.000 Tỷ, Làn Sóng Thuế Quan Ôtô 35% Và Chấn Thương Động Trời Của Endrick",
+      "topic": "Bản tin công nghệ, kinh tế vĩ mô và thể thao ngày 01/01/2027 với mật độ thông tin cao"
+    },
     {
       "date": "2026-12-31",
       "session": "morning",
