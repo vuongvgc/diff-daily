@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2027-01-02 22:45 ICT",
+  "generated_at": "2027-01-02 23:13 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -14,7 +14,7 @@ window.__DASHBOARD_DATA__ = {
     "ep3_total": 20,
     "ep3_percent": 95,
     "queue_count": 0,
-    "episodes_generated": 119,
+    "episodes_generated": 121,
     "rss_count": 36
   },
   "weekly_schedule": [
@@ -1438,7 +1438,7 @@ window.__DASHBOARD_DATA__ = {
       "session": "afternoon",
       "episode_num": 4,
       "day_name": "Saturday",
-      "title": "Xe Hybrid, Điện Hay Xăng Truyền Thống: Bài Toán Chi Phí & Kiến Trúc Thực Tế",
+      "title": "Tập 4: Xe Hybrid, PHEV hay Xe Điện Pure EV? Phân Tích Cơ Khí, Pin Và Chi Phí Vận Hành Thực Tế",
       "topic": "So sánh sâu kiến trúc truyền động, pin và chi phí vận hành thực tế giữa HEV/PHEV, EV và xe xăng"
     },
     {
@@ -1467,11 +1467,27 @@ window.__DASHBOARD_DATA__ = {
     },
     {
       "date": "2027-01-02",
+      "session": "afternoon",
+      "episode_num": 2,
+      "day_name": "Saturday",
+      "title": "CTA Scenario: Kiến Trúc Salesforce Financial Services - Xử Lý Shield Encryption, LDV 100M+ Record và Real-time CDC trong Ngân Hàng Doanh Nghiệp",
+      "topic": "Giải đề CTA Scenario cho Ngân hàng/Bảo hiểm: Kết hợp Shield Compliance, Tối ưu LDV 100M bản ghi, CDC/Pub-Sub API qua MuleSoft API-Led và Testing Guardrails cho Agentforce"
+    },
+    {
+      "date": "2027-01-02",
       "session": "morning",
       "episode_num": 1,
       "day_name": "Saturday",
       "title": "Cron-Cast Morning: Xung Đột Mỹ-Iran Leo Thang, VC Startup Cán Mốc Lịch Sử 618.5 Tỷ USD & Biến Động Lớn Ngoại Hạng Anh",
       "topic": "Bản tin tổng hợp 24h: AI & Open-weight models, Vĩ mô quốc tế, Kỹ thuật phần mềm & Bảo mật Agentic, và Thể thao thế giới"
+    },
+    {
+      "date": "2027-01-02",
+      "session": "afternoon",
+      "episode_num": 1,
+      "day_name": "Saturday",
+      "title": "Cron-Cast Morning: Bão Giá Dầu Trung Đông, Kỷ Nguyên AI Unicorn và Địa Chấn Ngoại Hạng Anh",
+      "topic": "Bản tin tổng hợp nóng hổi 24h: AI Unicorn, Xung đột Trung Đông đẩy giá dầu lên cao, Kỹ thuật phần mềm & MCP SDK, Ngoại hạng Anh & Sự kiện thể thao quốc tế"
     },
     {
       "date": "2027-01-01",
