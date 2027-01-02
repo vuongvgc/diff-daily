@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2027-01-02 08:41 ICT",
+  "generated_at": "2027-01-02 22:45 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -14,7 +14,7 @@ window.__DASHBOARD_DATA__ = {
     "ep3_total": 20,
     "ep3_percent": 95,
     "queue_count": 0,
-    "episodes_generated": 117,
+    "episodes_generated": 119,
     "rss_count": 36
   },
   "weekly_schedule": [
@@ -1435,11 +1435,27 @@ window.__DASHBOARD_DATA__ = {
     },
     {
       "date": "2027-01-02",
+      "session": "afternoon",
+      "episode_num": 4,
+      "day_name": "Saturday",
+      "title": "Xe Hybrid, Điện Hay Xăng Truyền Thống: Bài Toán Chi Phí & Kiến Trúc Thực Tế",
+      "topic": "So sánh sâu kiến trúc truyền động, pin và chi phí vận hành thực tế giữa HEV/PHEV, EV và xe xăng"
+    },
+    {
+      "date": "2027-01-02",
       "session": "morning",
       "episode_num": 3,
       "day_name": "Saturday",
       "title": "Tập 3: Điểm Nhấn Công Nghệ Đầu Năm, Cuộc Chiến Trụ Hạng Nóng Bỏng & Thần Đồng J.J. Gabriel Đến Real Madrid",
       "topic": "Điểm tin công nghệ đầu năm 2027, chiến thuật Ngoại hạng Anh với Everton-Leeds và thương vụ J.J. Gabriel gia nhập Real Madrid"
+    },
+    {
+      "date": "2027-01-02",
+      "session": "afternoon",
+      "episode_num": 3,
+      "day_name": "Saturday",
+      "title": "Tập 3/4 — Cuối Tuần Thư Giãn, Công Nghệ & Chiến Thuật Bóng Đá",
+      "topic": "Đổi mới công nghệ AI, lệnh cấm mạng xã hội ở Hy Lạp, Man Utd thua Brighton và tình hình Real Madrid chuẩn bị đấu Getafe"
     },
     {
       "date": "2027-01-02",
