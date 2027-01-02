@@ -1,5 +1,5 @@
 window.__DASHBOARD_DATA__ = {
-  "generated_at": "2027-01-02 00:32 ICT",
+  "generated_at": "2027-01-02 08:41 ICT",
   "podcast": {
     "name": "Cron-Cast Morning",
     "schedule_time": "05:30 AM (UTC+7) hằng ngày",
@@ -14,7 +14,7 @@ window.__DASHBOARD_DATA__ = {
     "ep3_total": 20,
     "ep3_percent": 95,
     "queue_count": 0,
-    "episodes_generated": 115,
+    "episodes_generated": 117,
     "rss_count": 36
   },
   "weekly_schedule": [
@@ -1436,10 +1436,26 @@ window.__DASHBOARD_DATA__ = {
     {
       "date": "2027-01-02",
       "session": "morning",
+      "episode_num": 3,
+      "day_name": "Saturday",
+      "title": "Tập 3: Điểm Nhấn Công Nghệ Đầu Năm, Cuộc Chiến Trụ Hạng Nóng Bỏng & Thần Đồng J.J. Gabriel Đến Real Madrid",
+      "topic": "Điểm tin công nghệ đầu năm 2027, chiến thuật Ngoại hạng Anh với Everton-Leeds và thương vụ J.J. Gabriel gia nhập Real Madrid"
+    },
+    {
+      "date": "2027-01-02",
+      "session": "morning",
       "episode_num": 2,
       "day_name": "Saturday",
       "title": "Tập 2: CTA Scenario — Giải Bài Toán Chuyển Đổi Legacy Org Monolith Sang Unlocked Packages & Multi-Org Governance",
       "topic": "CTA Scenario: Chuyển đổi từ Legacy Org Monolith sang Modular Unlocked Packages & Multi-Org Governance"
+    },
+    {
+      "date": "2027-01-02",
+      "session": "morning",
+      "episode_num": 1,
+      "day_name": "Saturday",
+      "title": "Cron-Cast Morning: Xung Đột Mỹ-Iran Leo Thang, VC Startup Cán Mốc Lịch Sử 618.5 Tỷ USD & Biến Động Lớn Ngoại Hạng Anh",
+      "topic": "Bản tin tổng hợp 24h: AI & Open-weight models, Vĩ mô quốc tế, Kỹ thuật phần mềm & Bảo mật Agentic, và Thể thao thế giới"
     },
     {
       "date": "2027-01-01",
